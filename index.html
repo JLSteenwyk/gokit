@@ -6,12 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>gokit &mdash; gokit  documentation</title>
+<title>gokit — Gene Ontology enrichment on the command line</title>
+
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=b745eb55" />
 
   
+    <link rel="canonical" href="https://jlsteenwyk.com/gokit/" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
@@ -25,7 +27,30 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="About" href="about/index.html" /> 
+    <link rel="next" title="About" href="about/index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="help" type="text/plain" href="llms.txt" title="gokit documentation index">
+
+
+<meta name="description" content="gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.">
+<meta property="og:description" content="gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.">
+
+<meta property="og:title" content="gokit — Gene Ontology enrichment on the command line">
+<meta property="og:site_name" content="gokit">
+<meta property="og:url" content="https://jlsteenwyk.com/gokit/">
+<meta property="og:type" content="website">
+
+<meta property="og:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/realistic_direction_summary.png">
+<meta property="og:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
+
+<meta name="twitter:card" content="summary">
+
+<link rel="describedby" type="application/ld+json" href="software.jsonld">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://jlsteenwyk.com/gokit/#software", "@type": ["SoftwareApplication", "SoftwareSourceCode"], "applicationCategory": "ScienceApplication", "codeRepository": "https://github.com/JLSteenwyk/gokit", "description": "gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.", "downloadUrl": "https://pypi.org/project/gokit/", "image": "https://jlsteenwyk.com/gokit/_static/img/figures/realistic_direction_summary.png", "isAccessibleForFree": true, "license": "https://github.com/JLSteenwyk/gokit/blob/main/LICENSE.md", "maintainer": {"@id": "https://jlsteenwyk.com/#person", "@type": "Person", "name": "Jacob L. Steenwyk", "url": "https://jlsteenwyk.com/"}, "name": "gokit", "programmingLanguage": "Python", "runtimePlatform": "Python 3.10 or newer", "url": "https://jlsteenwyk.com/gokit/"}</script>
+
+
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -51,7 +76,7 @@
 <li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Advanced Usage</a></li>
 <li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
 <li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
@@ -81,7 +106,10 @@
   <section id="gokit">
 <h1>gokit<a class="headerlink" href="#gokit" title="Link to this heading"></a></h1>
 <hr class="docutils" />
-<p>gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis.</p>
+<p>gokit is a free, open-source command-line toolkit for Gene Ontology (GO) enrichment analysis.
+It uses Fisher’s exact test to find GO terms that are over- or underrepresented in a gene set,
+corrects for multiple testing and compares results across studies. It requires Python 3.10 or
+newer and reads id2gos, GAF, GPAD and NCBI gene2go files.</p>
 <section id="quick-start">
 <h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
 <p>These lines represent the simplest method to rapidly install and run gokit.</p>
@@ -152,21 +180,21 @@ deactivate
 </div>
 <p><strong>3) Example generated figures</strong></p>
 <figure class="align-default" id="id1">
-<a class="reference internal image-reference" href="../_static/img/figures/realistic_term_bar.png"><img alt="Example term bar figure generated by gokit" src="../_static/img/figures/realistic_term_bar.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="_images/realistic_term_bar.png"><img alt="Example term bar figure generated by gokit" src="_images/realistic_term_bar.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Larger term-bar figure generated from <code class="docutils literal notranslate"><span class="pre">examples/data/realistic_plots/all_studies.tsv</span></code>.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="id2">
-<a class="reference internal image-reference" href="../_static/img/figures/realistic_direction_summary.png"><img alt="Example directional summary figure generated by gokit" src="../_static/img/figures/realistic_direction_summary.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="_images/realistic_direction_summary.png"><img alt="Example directional summary figure generated by gokit" src="_images/realistic_direction_summary.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Larger direction-summary figure generated from <code class="docutils literal notranslate"><span class="pre">examples/data/realistic_plots/all_studies.tsv</span></code>.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="id3">
-<a class="reference internal image-reference" href="../_static/img/figures/realistic_semantic_network.png"><img alt="Example semantic network figure generated by gokit" src="../_static/img/figures/realistic_semantic_network.png" style="width: 100%;" />
+<a class="reference internal image-reference" href="_images/realistic_semantic_network.png"><img alt="Example semantic network figure generated by gokit" src="_images/realistic_semantic_network.png" style="width: 100%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">Larger semantic-network figure generated from <code class="docutils literal notranslate"><span class="pre">examples/data/realistic_plots/semantic_similarity.tsv</span></code>.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
@@ -195,8 +223,17 @@ deactivate
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a></li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-type-of-enrichment-analysis-does-gokit-perform">What type of enrichment analysis does gokit perform?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-association-file-formats-does-gokit-support">What association file formats does gokit support?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-multiple-testing-correction-methods-are-available">What multiple testing correction methods are available?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-semantic-similarity-metrics-are-supported">What semantic similarity metrics are supported?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#does-gokit-have-any-dependencies">Does gokit have any dependencies?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-download-the-gene-ontology-files">How do I download the Gene Ontology files?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#i-am-having-trouble-installing-gokit-what-should-i-do">I am having trouble installing gokit, what should I do?</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <hr class="docutils" />

@@ -1,0 +1,18 @@
+# gokit
+
+> gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.
+
+## Documentation
+
+- [gokit — Gene Ontology enrichment on the command line](https://jlsteenwyk.com/gokit/): gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.
+- [GO enrichment options, input formats and plots — gokit](https://jlsteenwyk.com/gokit/advanced/): Run single or batch GO enrichment with Fisher's exact test, compare studies by semantic similarity, validate inputs, make plots and look up options.
+- [Gene Ontology enrichment FAQ — gokit](https://jlsteenwyk.com/gokit/frequently_asked_questions/): Which test does gokit use, which association files can it read and which multiple testing corrections does it offer? Find answers and install help.
+- [About gokit — GO enrichment and semantic similarity](https://jlsteenwyk.com/gokit/about/): Learn what gokit covers, from overrepresentation analysis and semantic similarity to plots and GAF, GPAD, id2gos and gene2go files.
+- [gokit release notes](https://jlsteenwyk.com/gokit/change_log/): Track changes to gokit enrichment analysis, multiple testing correction, association file formats, semantic similarity and plotting.
+- [Related genomics tools — gokit](https://jlsteenwyk.com/gokit/other_software/): Find tools that produce or build on gene sets, including OrthoHMM for orthogroups, ClustKIT for protein clusters and PhyKIT for evolutionary analysis.
+
+## Software and citation
+
+- [Source code](https://github.com/JLSteenwyk/gokit)
+- [Python package](https://pypi.org/project/gokit/)
+- [Software metadata](https://jlsteenwyk.com/gokit/software.jsonld)
