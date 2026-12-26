@@ -117,6 +117,9 @@ def review(source: Path, dest: Path):
     parts["word/document.xml"] = as_xml(document)
     footer = ET.Element(W + "ftr")
     line = child(footer, "p")
+    # Keep line numbers in the body. LibreOffice otherwise counts the footer
+    # paragraph as a numbered line and duplicates the page number at left.
+    child(child(line, "pPr"), "suppressLineNumbers")
     child(child(line, "pPr"), "jc", val="right")
     run = child(line, "r")
     child(child(run, "rPr"), "sz", val=18)

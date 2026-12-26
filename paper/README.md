@@ -36,6 +36,8 @@ The command rebuilds the tables and figures from these matched observations and 
 
 ## Inspect and revise
 
+- [File consistency checks](scripts/check_exports.py) compare the displayed Word cells to Table 1, the embedded images to the generated PNGs, the equation and page fields to their expected structures and the TIFF metadata to the export settings. If Poppler utilities are on the path, the script also checks PDF font embedding and inspects text in the reading copy. Run `python paper/scripts/check_exports.py` to repeat these checks without rendering.
+
 - [Supporting methods and tables](supplementary/README.md) explain parameter choices, limitations and column definitions. The [figure guide](figures/README.md) links the graphics to their data.
 - [Numerical source ledger](results/claims.tsv) maps the variables to observations and operations. [Rendered values](results/manuscript_values.tsv) retains their order and rounding. The equations, thresholds, versions and design constants are specified in [the protocol](../benchmarks/PROTOCOL.md), [data inventory](../benchmarks/DATA.md) and linked scripts.
 - [Citation audit](REFERENCE_AUDIT.md) and [reference ledger](results/citations.tsv) identify primary sources, verification steps and metadata exceptions. `python paper/scripts/verify_references.py --refresh` checks the 33 registered DOIs and 18 MEDLINE records online.

@@ -150,6 +150,7 @@ def main():
         run(SCRIPTS / "verify_references.py", "--bib-only")
     else:
         run(SCRIPTS / "render.py", *(["--offline"] if options.offline else []))
+        run(SCRIPTS / "check_exports.py")
     if not options.render_only:
         subprocess.run(
             [
