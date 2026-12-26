@@ -82,3 +82,7 @@ Explanations now verify alternative, family, namespace, ID policy, input format 
 ### Interpreter and package checks
 
 Ran `python tools/test_interpreters.py .venv/bin/python .venv-test-*/bin/python` with isolated temporary directories and warnings raised as errors. All five Python versions passed all 155 tests. See `benchmarks/results/tests.tsv` for measured module coverage. Built both distributions, validated the citation file and distribution metadata, installed the wheel separately and ran the tutorial from the unpacked sdist. Added independent references, wheel and strict docs jobs to CI. Checks are local. No hosted CI or public release was triggered.
+
+### Coverage sensitivity
+
+Added the post hoc question to the protocol and ran `python benchmarks/coverage_sensitivity.py`. The denominators changed for both fly studies. An independent comparison of selected IDs in the two saved tables identified the sole lost term. No primary thresholds or rankings changed.
