@@ -1,7 +1,15 @@
 # gokit research branch
 
-The workspace root contains `GOKIT_MASTER_PLAN.md`. This repository is on local branch `research/reproducible-enrichment` from [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). Use the repository root for all documented commands.
+All nine phases of the workspace `GOKIT_MASTER_PLAN.md` are complete for local maintainer review. The 16 [completion criteria](docs/COMPLETION.md) link to the evidence. Work is on `research/reproducible-enrichment` based on [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). The local development version is 0.2.0.dev0. The upstream branch has not been changed.
 
-## Review status
+## Start here
 
-Phases 1–8 are implemented. Phase 9 yielded additional regression tests and external reader checks. The tests and release artifacts passed. All three performance series and the finished paper are recorded. The final checks cover fresh package reconstruction and the local delivery files. The [evidence index](docs/COMPLETION.md), [review](docs/CRITICAL_REVIEW.md), [work log](WORKLOG.md) and [outstanding tasks](TODO.md) describe the local state. Check Git status, the latest log entries and the links before resuming. Do not push, publish, archive externally or submit without explicit authorization.
+- [Scientific results](BENCHMARK_STATUS.md), [article](paper/manuscript.pdf), [manuscript status](MANUSCRIPT_STATUS.md) and [clean reconstruction](paper/results/REPRODUCTION.md).
+- [Migration guide](docs/migration.rst) for changes to the tests, identifiers and propagation. [Offline example](examples/mini/) for a first run.
+- [Four-perspective review](docs/CRITICAL_REVIEW.md), [known issues](KNOWN_ISSUES.md), [decisions](DECISIONS.md) and [work log](WORKLOG.md).
+
+## Resuming
+
+Check `git status --short --branch` and `git log -3 --oneline` in the checkout. Review [the checklist](TODO.md) and [research instructions](paper/README.md) before any further changes. A source ZIP has no Git history. The full local bundle includes the baseline needed for the optional historical comparison.
+
+The remaining decisions belong to the maintainers and investigators. Review the methods and interpretations, migration implications, authorship, declarations, licensing and archival plans. The [venue assessment](paper/VENUE.md) covers these points. No external action has been taken on this branch. Obtain explicit approval before pushing, publishing, depositing materials externally or submitting.

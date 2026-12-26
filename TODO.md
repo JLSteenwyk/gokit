@@ -10,6 +10,6 @@
 - [x] Exercise five Python versions, strict documentation builds, citation metadata and real installations.
 - [x] Draft the article, figures, supporting methods and tables. Verify citations, numbers and file formats.
 - [x] Review from four perspectives and resolve the scientific, numerical and packaging findings.
-- [ ] Record final reconstruction hashes and verify the local delivery package.
+- [x] Record final reconstruction hashes and verify the local delivery package.
 
 Scientific follow-ups are listed in the [roadmap](docs/DEVELOPMENT_ROADMAP.md). Human review and authorization for external action remain outside the local milestone.
