@@ -11,13 +11,20 @@ its study count. A gene counts at most once for a given term, even when
 there are several evidence codes, paths or direct annotations. Genes lacking
 any annotations contribute to :math:`N` and possibly :math:`n`.
 
-.. math::
+.. list-table:: Counts for one term
+   :header-rows: 1
+   :stub-columns: 1
+   :class: term-counts
 
-   \begin{array}{c|cc}
-                   & \mathrm{with\ term} & \mathrm{without\ term}\\
-   \mathrm{study}  & x   & n-x \\
-   \mathrm{remainder} & K-x & N-K-n+x
-   \end{array}
+   * - Genes
+     - With term
+     - Without term
+   * - Study
+     - :math:`x`
+     - :math:`n-x`
+   * - Remainder
+     - :math:`K-x`
+     - :math:`N-K-n+x`
 
 The expected count under uniform sampling without replacement is
 :math:`nK/N`. Fold enrichment is :math:`(x/n)/(K/N)`. Direction is
@@ -30,7 +37,7 @@ can make uniform selection implausible. Define eligibility before the
 study list and preserve that rule. Use an analysis that models selection
 probabilities if required. See the
 `GO guide <https://geneontology.org/docs/go-enrichment-analysis/>`_
-and `Young et al. <https://doi.org/10.1186/gb-2010-11-2-r14>`_.
+and `Young et al. (2010) <https://doi.org/10.1186/gb-2010-11-2-r14>`_.
 
 Fisher alternatives and precision
 ---------------------------------

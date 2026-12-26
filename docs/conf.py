@@ -48,7 +48,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from gokit import __version__  # noqa: E402
 
 version = release = __version__
-extensions = ["sphinx.ext.githubpages", "sphinx.ext.autodoc", "discovery", "command_help"]
+extensions = [
+    "sphinx.ext.githubpages",
+    "sphinx.ext.autodoc",
+    "discovery",
+    "command_help",
+    "native_math",
+]
+html_math_renderer = "native"
 html_baseurl = discovery.BASE
 html_title = discovery.NAME + " documentation"
 
@@ -94,7 +101,7 @@ html_theme = "sphinx_rtd_theme"
 # documentation.
 #
 html_theme_options = {
-    "logo_only": True,
+    "logo_only": False,
 }
 # html_logo = "_static/img/gokit_logo.png"
 html_show_sourcelink = False

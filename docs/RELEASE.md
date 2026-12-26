@@ -18,12 +18,15 @@ python -m build --outdir build/review
 python -m twine check --strict build/review/*
 ```
 
-In a Python 3.12 documentation environment run the following.
+In a Python 3.12 documentation environment, build the manual and verify local links and HTML assets. The methods page uses native MathML for offline reading in a modern browser.
 
 ```bash
 python -m pip install -r docs/requirements.txt
 sphinx-build -E -W --keep-going docs build/site
+python tools/check_site.py build/site
 ```
+
+For a local HTML archive, add `-D html_show_search_summary=0` to the Sphinx command. This keeps full-text search and result links available when the browser opens `index.html` directly and blocks requests for snippets from other local pages. The hosted build can retain snippets. Recheck the assembled archive with `tools/check_site.py`.
 
 Check `cffconvert --validate` in its own environment. Inspect both archives for unwanted files. The wheel should contain the CLI, library and license. The source distribution should also include the offline tutorial. The larger research bundle and original benchmark data are separate from the installable distributions.
 

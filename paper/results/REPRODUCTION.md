@@ -1,6 +1,6 @@
 # Clean reconstruction record
 
-On 26 December 2026, three fresh installations of the local research branch ran the [reconstruction command](../README.md). Each started in a separate directory with a new Python environment and empty analysis directory. All three used the same host and research dependencies. The [software source](../../src/gokit/) last changed at `6afff5a`. The analysis, manuscript, export checks and workbook in this delivery correspond to `87cf8c9da33ee943325de60c7ce51fe962216ba8`. Later commits add review records.
+On 26 December 2026, three fresh installations of the local research branch ran the [reconstruction command](../README.md). Each started in a separate directory with a new Python environment and empty analysis directory. All three used the same host and research dependencies. The [software source](../../src/gokit/) last changed at `6afff5a`. The analysis, manuscript, export checks and workbook in this delivery correspond to `87cf8c9da33ee943325de60c7ce51fe962216ba8`. Later commits update review records and the offline documentation.
 
 | Revision | Starting material | Scientific files with identical SHA-256 | Outcome |
 |---|---|---:|---|
