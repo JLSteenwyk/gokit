@@ -13,10 +13,13 @@ semantic_seeds	3	semantic_seeds.tsv	Distinct interpreter hash seeds
 merges	940	linkage.tsv	Average-linkage merges
 trees	100	linkage.tsv	Distinct validation matrices
 linkage_error	2.220446049250313e-16	linkage.tsv	Maximum absolute height discrepancy
-tests	167	tests.tsv	Passing tests per interpreter
+tests	172	tests.tsv	Passing tests per interpreter
 test_versions	5	tests.tsv	Distinct interpreter runs
 coverage	94.68	tests.tsv	Minimum overall line coverage
 critical	93.29	tests.tsv	Minimum module coverage
+reader_rows	2089	readers.json	Raw rows in both positive excerpts
+reader_pairs	1436	readers.json	Distinct positive pairs within each file
+negated_pairs	3	readers.json	Shared negative control pairs
 distinct_margins	3328	exact.json	Full enumeration, all policies and filters
 support_points	396248	exact.json	Full enumeration, all policies and filters
 max_abs_bh	1.1102230246251565e-16	exact.json	Full enumeration, all policies and filters

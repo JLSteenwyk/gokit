@@ -24,6 +24,7 @@ export PYTHONHASHSEED=437 MPLBACKEND=Agg
 python benchmarks/validate_numeric.py --out "$GOKIT_BENCH_RESULTS"
 python benchmarks/validate_semantic.py --out "$GOKIT_BENCH_RESULTS"
 python benchmarks/validate_clusters.py
+python benchmarks/validate_readers.py
 python benchmarks/prepare_public.py
 python benchmarks/run_public.py
 python benchmarks/coverage_sensitivity.py
@@ -57,6 +58,7 @@ The short smoke test exercises the current CLI and result identity on synthetic 
 |---|---|
 | `fisher.tsv`, `corrections.tsv`, `numeric.json` | Per-engine probabilities and errors, threshold flags and R version. The grid repeats two worked tables. |
 | `semantic.tsv`, `semantic_seeds.*`, `semantic.json` | All five metric/policy combinations on nine sets, reference sensitivity to three interpreter hash orders. |
+| `readers.json` | External GAF and GPAD excerpts checked against GOATOOLS and separate controls for negation. |
 | `linkage.tsv` | Average-linkage child indices, sizes and heights for 100 test matrices with SciPy reference heights. |
 | `public_inputs.json`, `public.tsv.gz`, `public.json` | Derived input hashes, matching margins and unrounded gokit and reference values, selected identifiers, GO evidence and relation policies. |
 | `coverage.tsv.gz`, `coverage.json`, `exact.json` | Restricted fly denominators, all rows and independent integer enumeration with rational BH. |

@@ -1,0 +1,60 @@
+{
+  "excerpts": {
+    "mgi.gaf": {
+      "duplicate_pairs": 2,
+      "goatools_header_diagnostic": true,
+      "policies": {
+        "all": {
+          "pairs": 103,
+          "sha256": "afd535503b6045623f8ecf30a05ac89c883422566fd10c81b9d0cca2f60278f2"
+        },
+        "drop_ISO": {
+          "pairs": 10,
+          "sha256": "dff7ac8ce2a4b060b856b2d861541b1819e9a9b0e3f1a043a9c633f4d55c11b7"
+        },
+        "keep_ISO": {
+          "pairs": 93,
+          "sha256": "72863d02f3553f1949f2837929e628f3d30f73ae10f568b46a9d9c4b218dd5e7"
+        }
+      },
+      "rows": 105,
+      "version": "2.2"
+    },
+    "truncated-pombase.gpad": {
+      "duplicate_pairs": 651,
+      "goatools_header_diagnostic": false,
+      "policies": {
+        "all": {
+          "pairs": 1333,
+          "sha256": "712ce807c8f2d7d685a136ffc3eb9cb77ec3907fa0ed1994d9edfaabea1b07e9"
+        },
+        "drop_ECO:0000266": {
+          "pairs": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "keep_ECO:0000266": {
+          "pairs": 1333,
+          "sha256": "712ce807c8f2d7d685a136ffc3eb9cb77ec3907fa0ed1994d9edfaabea1b07e9"
+        }
+      },
+      "rows": 1984,
+      "version": "1.2"
+    }
+  },
+  "negation": {
+    "gorules_test_errors.gaf": {
+      "negated": 3,
+      "negative_only_pairs": 0,
+      "negative_pairs_sha256": "771785141bb56dee57b8ccf9f8c4b8193dfacbd7411a7306939f516c1a854e87",
+      "separate_positive_retained": 3,
+      "version": "2.2"
+    },
+    "gorules_test_errors.gpad": {
+      "negated": 3,
+      "negative_only_pairs": 0,
+      "negative_pairs_sha256": "771785141bb56dee57b8ccf9f8c4b8193dfacbd7411a7306939f516c1a854e87",
+      "separate_positive_retained": 3,
+      "version": "2.0"
+    }
+  }
+}

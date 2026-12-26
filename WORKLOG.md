@@ -134,3 +134,9 @@ A direct API probe with margins 110, 40, 23 and 14 exposed an overflow when exac
 ### Reference checks after arithmetic changes
 
 Ran the reference comparisons in optimized Python mode after replacing three removable assertions with exceptions. All 6,978 Fisher evaluations and 5,805 adjusted probabilities were numerically identical to their recorded gokit values. The only file changes were four cells in the correction ledger, where 0 and 1 are now serialized as 0.0 and 1.0. The semantic and hash-seed data also matched byte for byte. Defined the final timing analysis before inspecting the repeated trials. Preserve the initial series and two complete repeats, using final-code observations in the article.
+
+### External annotation fixtures and revised matrix
+
+After the scalar correction all 172 tests passed without skips or warnings under the five supported CPython versions. Overall line coverage was 94.68%, from 93.29% to 100% in the seven critical modules. The first clean reconstruction at 5e4edd3 matched all 19 original scientific records.
+
+Used Ontobio excerpts for an independent GAF 2.2 and GPAD 1.2 reader comparison. GOATOOLS and gokit agreed on all 1,436 distinct pairs, including matching behavior under inclusion and exclusion of the specified evidence. GOATOOLS issued a nonstandard GAF header diagnostic and read all 105 data rows. Confirmed that each format in the GO Consortium's paired error files contributed zero isolated negative memberships and retained all three separately supported positives. Ran the four-file check online and offline. Added an explicit GPAD stream context to avoid an upstream file-handle warning. The integrated driver now verifies 20 generated files.

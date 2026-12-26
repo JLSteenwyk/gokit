@@ -20,9 +20,9 @@ from benchlib import DOWNLOADS, GO, PACKAGES, PUBLIC, RESULTS, SOURCE, save_json
 ASPECTS = {"BP": "biological_process", "CC": "cellular_component", "MF": "molecular_function"}
 
 
-def fetch(offline=False):
+def fetch(offline=False, *, sources=SOURCE):
     DOWNLOADS.mkdir(parents=True, exist_ok=True)
-    for name, spec in SOURCE.items():
+    for name, spec in sources.items():
         path = DOWNLOADS / name
         if path.exists():
             if sha256(path) != spec["sha256"]:

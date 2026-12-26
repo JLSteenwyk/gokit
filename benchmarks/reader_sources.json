@@ -1,0 +1,42 @@
+{
+  "mgi.gaf": {
+    "sha256": "6e87df7a8c2b9b3f182d03b56c5921bd29870c74287a8365ebed3aae58540087",
+    "urls": [
+      "https://raw.githubusercontent.com/biolink/ontobio/9f46dbc9576d1b28b108e3d06e8266963362a2d8/tests/resources/mgi.gaf"
+    ],
+    "revision_date": "2024-12-16",
+    "repository_license": "BSD-3-Clause",
+    "header": "!gaf-version: 2.2",
+    "role": "positive memberships"
+  },
+  "truncated-pombase.gpad": {
+    "sha256": "0d4554574a72a04f0ededf0b127ea30cd035fa2737b5741a6ddfd4538d4e827a",
+    "urls": [
+      "https://raw.githubusercontent.com/biolink/ontobio/9f46dbc9576d1b28b108e3d06e8266963362a2d8/tests/resources/truncated-pombase.gpad"
+    ],
+    "revision_date": "2024-12-16",
+    "repository_license": "BSD-3-Clause",
+    "header": "!gpa-version: 1.2",
+    "role": "positive memberships"
+  },
+  "gorules_test_errors.gaf": {
+    "sha256": "de73d51d7e8459bec74226940cfb0eb44c60e5dfc864aa519a069dfa1df367ef",
+    "urls": [
+      "https://raw.githubusercontent.com/geneontology/go-site/ff15d0bb36f4815c2cf5678bb95237e8e3693dfc/docs/gorules_test_errors.gaf"
+    ],
+    "revision_date": "2026-12-23",
+    "repository_license": "BSD-3-Clause",
+    "header": "!gaf-version: 2.2",
+    "role": "negation control"
+  },
+  "gorules_test_errors.gpad": {
+    "sha256": "a2ebaba51082687bd79dab2055856f276c101d5b74a6b8dadd2e515cf093716d",
+    "urls": [
+      "https://raw.githubusercontent.com/geneontology/go-site/ff15d0bb36f4815c2cf5678bb95237e8e3693dfc/docs/gorules_test_errors.gpad"
+    ],
+    "revision_date": "2026-12-23",
+    "repository_license": "BSD-3-Clause",
+    "header": "!gpad-version: 2.0",
+    "role": "negation control"
+  }
+}

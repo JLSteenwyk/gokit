@@ -150,6 +150,25 @@ class Evidence:
         self.save("coverage", tests.total_pct.min(), "tests.tsv", "Minimum overall line coverage")
         self.save("critical", tests.iloc[:, 6:].min().min(), "tests.tsv", "Minimum module coverage")
 
+    def readers(self):
+        report = load("readers")
+        summaries = list(report["excerpts"].values())
+        controls = list(report["negation"].values())
+        require(len(summaries) == len(controls) == 2, "Missing reader control")
+        source = "readers.json"
+        total = sum(r["rows"] for r in summaries)
+        distinct = sum(r["policies"]["all"]["pairs"] for r in summaries)
+        require(total == distinct + sum(r["duplicate_pairs"] for r in summaries), "Pair counts")
+        self.save("reader_rows", total, source, "Raw rows in both positive excerpts")
+        self.save("reader_pairs", distinct, source, "Distinct positive pairs within each file")
+        require(
+            all(c["negative_only_pairs"] == 0 for c in controls)
+            and all(c["negated"] == c["separate_positive_retained"] for c in controls)
+            and len({c["negative_pairs_sha256"] for c in controls}) == 1,
+            "Negation examples must match and have separate positive evidence",
+        )
+        self.save("negated_pairs", controls[0]["negated"], source, "Shared negative control pairs")
+
     def public(self):
         main, restricted = read("public.tsv.gz"), read("coverage.tsv.gz")
         summary, inputs = load("public"), load("public_inputs")
@@ -586,6 +605,7 @@ class Evidence:
 
     def build(self):
         self.numeric()
+        self.readers()
         self.public()
         self.simulation()
         self.timings()
