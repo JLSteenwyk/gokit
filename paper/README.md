@@ -34,6 +34,8 @@ The full command verifies 20 regenerated files, reading gzip files uncompressed.
 
 The command rebuilds the tables and figures from these matched observations and the original timing trials. Observed execution times, profiling measurements and the five-interpreter matrix are experimental records. Their summaries are checked against the records. Fresh time measurements remain separate because host load and hardware differ. See [benchmark instructions](../benchmarks/README.md) for repetition and [release checks](../docs/RELEASE.md) for the interpreter matrix.
 
+The [clean reconstruction record](results/REPRODUCTION.md) includes digests for all 29 generated outputs and both observed outcomes of the secondary reference comparison.
+
 ## Inspect and revise
 
 - [The review workbook](tables/gokit-tables.xlsx) contains a linked contents page and ten filterable tables. The [workbook script](scripts/workbook.py) verifies all data cells using a second spreadsheet library. Tab-delimited sources remain authoritative for full precision. Use `python paper/scripts/workbook.py` to assemble just this file.
