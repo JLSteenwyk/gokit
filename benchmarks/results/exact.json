@@ -1,0 +1,82 @@
+{
+  "distinct_margins": 3328,
+  "families": {
+    "annotated/fly/higher": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.1678402473518672e-16,
+      "rows": 10552,
+      "selected": 39
+    },
+    "annotated/fly/lower": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.2140959479465113e-16,
+      "rows": 10552,
+      "selected": 27
+    },
+    "isa/fly/higher": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.2097694162590376e-16,
+      "rows": 10552,
+      "selected": 39
+    },
+    "isa/fly/lower": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.1066821940452307e-16,
+      "rows": 10552,
+      "selected": 28
+    },
+    "isa/plant/chloroplast": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.2181667395358928e-16,
+      "rows": 9274,
+      "selected": 188
+    },
+    "isa/plant/mitochondrial": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.282797452926332e-16,
+      "rows": 9274,
+      "selected": 118
+    },
+    "isa/yeast/mitochondrial": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.2102938002670627e-16,
+      "rows": 8061,
+      "selected": 79
+    },
+    "part/fly/higher": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.3537164989789415e-16,
+      "rows": 10746,
+      "selected": 61
+    },
+    "part/fly/lower": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.0430218864418808e-16,
+      "rows": 10746,
+      "selected": 54
+    },
+    "part/plant/chloroplast": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.147244458953108e-16,
+      "rows": 9375,
+      "selected": 202
+    },
+    "part/plant/mitochondrial": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.838576327028283e-16,
+      "rows": 9375,
+      "selected": 127
+    },
+    "part/yeast/mitochondrial": {
+      "max_abs_bh": 1.1102230246251565e-16,
+      "max_rel_bh": 2.1430360158595308e-16,
+      "rows": 8128,
+      "selected": 90
+    }
+  },
+  "max_abs_bh": 1.1102230246251565e-16,
+  "max_rel_bh": 2.838576327028283e-16,
+  "rational_decision_matches": 117187,
+  "rounded_raw_matches": 117187,
+  "support_points": 396248
+}

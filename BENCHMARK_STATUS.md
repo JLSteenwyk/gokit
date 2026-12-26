@@ -15,3 +15,5 @@ All 140 independent child processes for the main performance comparison complete
 The warning-strict local test matrix covers 3.10.13 through 3.14.7 with optional columnar I/O. Coverage is 94.45% overall and 92.95–100% across six designated critical modules. The research environment uses separately pinned dependencies.
 
 A post hoc fly analysis restricted both studies and their population to genes with any active direct annotation. Higher and lower lists retained 201 and 199 of 250 genes and the population retained 6,758 of 8,148. All 21,104 original numerator counts and term IDs matched. GOATOOLS agreed for all restricted rows. One of the 67 original signed findings, GO:0071840 in the lower list, moved from BH 0.03008 to 0.06484. No new selections. See `coverage.json` and `coverage.tsv.gz`.
+
+The integer and rational reference matches all raw probabilities after final rounding and all adjusted decisions for the two public policies and the coverage diagnostic. Details by family are in `benchmarks/results/exact.json`. This check addresses the shared SciPy and statsmodels dependencies of the external library comparisons.

@@ -90,3 +90,7 @@ Added the post hoc question to the protocol and ran `python benchmarks/coverage_
 ### Source checks
 
 Reviewed the software and AI policies of the candidate journals and the GO attribution policy. Resolved the original publication date for Fisher, the issue date for the GO update, and the package-version and creator discrepancies in the Bioconductor records. `python paper/scripts/verify_references.py --registry --bib-only` matched all 35 citations, including 32 registered DOIs and 18 MEDLINE records.
+
+### Independent exact reference
+
+`python benchmarks/audit_exact.py` enumerated 396,248 support points in 3,328 distinct margin combinations using binomial coefficients from scratch. Every rounded two-sided probability and decision agreed in 117,187 rows over 12 families. The largest discrepancy from the rational BH envelope was 1.1102230246251565e-16 in absolute value. The standalone audit avoids the production recurrence, SciPy and GOATOOLS.
