@@ -102,7 +102,7 @@ def ontology():
         with GO.open("w", encoding="utf-8", newline="\n") as f:
             print(
                 "format-version: 1.2\ndata-version: releases/2025-07-22\n"
-                "remark: Derived from GO.db 3.22.0 by gokit, active terms only, "
+                "remark: Derived from GO.db 3.22.0 by gokit, active terms and obsolete IDs, "
                 "is_a and part_of. Gene Ontology Consortium, CC BY 4.0.\n",
                 file=f,
             )
@@ -117,6 +117,20 @@ def ontology():
                     sep="\n",
                     file=f,
                 )
+            for go, name, ns in db.execute(
+                "SELECT go_id, term, ontology FROM go_obsolete ORDER BY go_id"
+            ):
+                print(
+                    "[Term]",
+                    "id: " + go,
+                    "name: " + name,
+                    "namespace: " + ASPECTS[ns],
+                    "is_obsolete: true",
+                    "",
+                    sep="\n",
+                    file=f,
+                )
+                stats["obsolete_ids"] += 1
     return {"dates": dates, **stats, "sha256": sha256(GO)}
 
 

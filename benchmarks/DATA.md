@@ -14,3 +14,5 @@ Use the matching [plant](https://doi.org/10.18129/B9.bioc.org.At.tair.db), [fly]
 - Plant. [TAIR nomenclature](https://pmc.ncbi.nlm.nih.gov/articles/PMC4545719/) identifies chloroplast and mitochondrial loci. Select these IDs by their prefixes.
 - Yeast. The package lists 16 nuclear chromosomes and chrM. Its chromosome 17 includes [Q0045/COX1](https://pathway.yeastgenome.org/gene?id=Q0045&orgid=YEAST) at mitochondrial coordinates 13,818–26,701. Restrict the population to systematic names with a gene record and chromosome assignment.
 - Organellar annotations are connected to the selection criterion. This is a positive-control example subject to circularity. Species have separate denominators, gene catalogues and annotation practices. Shared IDs describe labels and do not establish conserved effects.
+
+During independent matching, one yeast association for YDR248C used the retired identifier GO:0046177. The export includes GO.db obsolete records marked `is_obsolete: true` for diagnostic purposes. They contribute no active nodes, edges or counts. The public runner records the excluded pair and would stop for any unaccounted-for identifier.

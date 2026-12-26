@@ -77,9 +77,10 @@
     "excluded_positively regulates": 2608,
     "excluded_regulates": 2980,
     "isa": 61720,
+    "obsolete_ids": 8581,
     "outside_aspect_or_root": 3,
     "part of": 6598,
-    "sha256": "4835f547eb746c4619d2caf9fc29b6a9f86a36870a139035bd9ed094de1b25dc"
+    "sha256": "1409eac19c6932dd60733e0d150abcd72e053c5ddabb6335442c398f6586c4be"
   },
   "plant": {
     "annotated": 25315,
