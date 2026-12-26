@@ -70,3 +70,7 @@ The suite passed 142 tests with 92% total coverage, 95% statistics, 100% enrichm
 ### Traceability check
 
 `python benchmarks/validate_replay.py` independently verified all five explanations against GOATOOLS. Of 240 study–term hits, 209 were direct and 31 inherited only. The script verified each relationship along the 41 nonempty witness paths. Replacing one unannotated fly gene with another eligible but unannotated ID yielded the identical 21,104-row numeric table. The original manifest correctly rejected the changed input. Source and table hashes are in `benchmarks/results/traceability.json`.
+
+### Reporting and trace consistency
+
+Explanations now verify alternative, family, namespace, ID policy, input format and ontology header consistency. The Markdown report reads any verified primary format, keeps top rows in bounded memory and explicitly protects the inputs and output files. Sixteen report and explanation tests passed. Added heatmap filter safeguards, numeric checks for plots, explicit network scores, visual scaling for unbounded Resnik values, effective layout settings and HTTPS downloads with staging against interruption. Fourteen figure, comparison and download tests passed.

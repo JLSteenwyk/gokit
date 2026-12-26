@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 from pathlib import Path
 
 from gokit.cli.common import require_existing_file
@@ -59,6 +60,14 @@ def run(args: argparse.Namespace) -> int:
     input_path = require_existing_file(args.input, "input")
     out_path = resolve_output_path(Path(args.out), args.format)
 
+    if out_path.resolve() == input_path.resolve():
+        raise ValueError("Choose a figure path different from the input")
+    if not 0 <= args.alpha <= 1 or args.top_n < 1 or args.max_edges < 1:
+        raise ValueError("Check --alpha, --top-n and --max-edges")
+    if args.min_similarity < 0 or not math.isfinite(args.min_similarity):
+        raise ValueError("Similarity thresholds must be finite and nonnegative")
+    if args.kind == "study-heatmap" and (args.direction != "both" or args.study_id):
+        raise ValueError("Heatmaps require multiple studies with both directions available")
     try:
         if args.kind == "semantic-network":
             ids, pairwise = read_similarity_matrix(input_path)

@@ -7,6 +7,7 @@ import sys
 from collections import Counter
 from contextlib import ExitStack
 from dataclasses import asdict
+from math import isfinite
 from pathlib import Path
 
 from gokit.cli.common import parse_csv_list
@@ -148,6 +149,8 @@ def _check_options(args):
         raise ValueError("Resampling is unavailable. Use --method for analytic correction.")
     if args.semantic_top_k < 0 or args.plot_top_n < 1 or args.plot_max_edges < 1:
         raise ValueError("Check --semantic-top-k, --plot-top-n and --plot-max-edges")
+    if not isfinite(args.plot_min_similarity) or args.plot_min_similarity < 0:
+        raise ValueError("Similarity thresholds must be finite and nonnegative")
     if args.plot_alpha is None:
         args.plot_alpha = args.alpha
     for value in (args.alpha, args.plot_alpha, args.semantic_min_padjsig):
@@ -353,6 +356,11 @@ def run(args: argparse.Namespace) -> int:
         },
         "plots": plots,
         "plot_alpha": args.plot_alpha,
+        "plot_format": args.plot_format,
+        "plot_top_n": args.plot_top_n,
+        "plot_min_similarity": args.plot_min_similarity,
+        "plot_max_edges": args.plot_max_edges,
+        "network_layout_seed": 13 if "semantic-network" in plots else None,
         "compare_terms": args.compare_terms,
         "group_identical": args.group_identical,
     }

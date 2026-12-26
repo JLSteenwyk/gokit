@@ -44,6 +44,8 @@ def read_enrichment_tsv(path: Path) -> list[PlotRow]:
             p_adj_raw = _pick(raw, "p_adjusted")
             if not p_adj_raw:
                 continue
+            if direction not in {"over", "under", "equal"} or not 0 <= float(p_adj_raw) <= 1:
+                raise ValueError(f"Invalid direction or adjusted probability for {go_id}")
             rows.append(
                 PlotRow(
                     go_id=go_id,
@@ -62,24 +64,27 @@ def read_similarity_matrix(path: Path) -> tuple[list[str], dict[tuple[str, str],
         header = next(reader, [])
         if len(header) < 2 or header[0] != "study_id":
             raise ValueError("Similarity matrix must start with 'study_id' header.")
-        ids = [x.strip() for x in header[1:] if x.strip()]
+        ids = [x.strip() for x in header[1:]]
+        if not all(ids) or len(ids) != len(set(ids)):
+            raise ValueError("Similarity matrix needs unique column IDs")
         pairwise: dict[tuple[str, str], float] = {}
+        seen = set()
         for row in reader:
             if not row:
                 continue
-            row_id = row[0].strip()
-            if not row_id:
-                continue
-            vals = row[1:]
-            for idx, raw in enumerate(vals):
-                if idx >= len(ids):
-                    break
-                col_id = ids[idx]
-                try:
-                    score = float(raw)
-                except ValueError:
-                    continue
-                pairwise[(row_id, col_id)] = score
+            key = row[0].strip()
+            if key in seen or key not in ids or len(row) != len(header):
+                raise ValueError("Bad similarity matrix row")
+            seen.add(key)
+            for col, raw in zip(ids, row[1:], strict=True):
+                value = float(raw)
+                if not math.isfinite(value) or value < 0:
+                    raise ValueError("Similarity must be finite and nonnegative")
+                if pairwise.get((col, key), value) != value:
+                    raise ValueError("Expected a symmetric similarity matrix")
+                pairwise[key, col] = value
+        if len(seen) != len(ids):
+            raise ValueError("Incomplete similarity matrix")
         return ids, pairwise
 
 
@@ -244,7 +249,8 @@ def render_term_bar(
 
     plt = _require_matplotlib()
     c = _colors()
-    labels = [f"{r.go_id} ({r.namespace})" for r in chosen]
+    batch = len({r.study_id for r in rows}) > 1
+    labels = [(f"{r.study_id} · " if batch else "") + f"{r.go_id} ({r.namespace})" for r in chosen]
     values = [score_row(r) for r in chosen]
     colors = [c[r.direction] for r in chosen]
 
@@ -322,14 +328,16 @@ def render_semantic_network(
         graph.add_edge(edge.study_a, edge.study_b, weight=edge.score)
 
     pos = nx.spring_layout(graph, weight="weight", seed=13)
+    # Resnik scores can exceed one. Scale appearance only and label raw weights.
+    scale = max(1.0, max(edge.score for edge in edges))
     node_sizes: list[float] = []
     for node in graph.nodes:
         weights = [graph[node][nbr]["weight"] for nbr in graph.neighbors(node)]
         mean_w = (sum(weights) / len(weights)) if weights else 0.0
-        node_sizes.append(900 + 2400 * mean_w)
+        node_sizes.append(900 + 2400 * mean_w / scale)
 
-    edge_widths = [1.0 + 5.0 * graph[u][v]["weight"] for u, v in graph.edges]
-    edge_alpha = [0.25 + 0.6 * graph[u][v]["weight"] for u, v in graph.edges]
+    edge_widths = [1.0 + 5.0 * graph[u][v]["weight"] / scale for u, v in graph.edges]
+    edge_alpha = [0.25 + 0.6 * graph[u][v]["weight"] / scale for u, v in graph.edges]
 
     fig, ax = plt.subplots(figsize=(9, 7))
     fig.patch.set_facecolor(c["bg"])
@@ -350,6 +358,15 @@ def render_semantic_network(
             width=w,
             alpha=min(max(a, 0.0), 1.0),
             edge_color=c["over"],
+            ax=ax,
+        )
+    if len(edges) <= 12:
+        nx.draw_networkx_edge_labels(
+            graph,
+            pos,
+            edge_labels={(u, v): f"{d['weight']:.2f}" for u, v, d in graph.edges(data=True)},
+            font_size=9,
+            rotate=False,
             ax=ax,
         )
     nx.draw_networkx_nodes(
@@ -407,7 +424,7 @@ def render_direction_summary(
     ax.set_xticks(x)
     ax.set_xticklabels(namespaces)
     ax.set_ylabel(
-        f"Significant terms (p_adjusted <= {alpha})",
+        f"Selected rows (adjusted p ≤ {alpha:g})",
         color=c["text"],
         fontsize=11,
         fontweight="bold",
@@ -418,6 +435,7 @@ def render_direction_summary(
         title=title or "Directional GO Summary",
         subtitle="Significant term counts by namespace and direction",
     )
+    ax.set_ylim(0, max(max(over), max(under)) * 1.25)
     ax.legend(frameon=False, loc="upper right", fontsize=10)
 
     for bar in list(over_bars) + list(under_bars):

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import urlretrieve
 
-GO_BASIC_URL = "http://current.geneontology.org/ontology/go-basic.obo"
-GOSLIM_GENERIC_URL = "http://current.geneontology.org/ontology/subsets/goslim_generic.obo"
+GO_BASIC_URL = "https://current.geneontology.org/ontology/go-basic.obo"
+GOSLIM_GENERIC_URL = "https://current.geneontology.org/ontology/subsets/goslim_generic.obo"
 
 
 def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -18,7 +19,12 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
 
 def _download(url: str, dst: Path) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
-    urlretrieve(url, dst)  # noqa: S310 - explicit trusted endpoint for CLI utility
+    with TemporaryDirectory(dir=dst.parent) as tmp:
+        partial = Path(tmp) / dst.name
+        urlretrieve(url, partial)
+        if not partial.stat().st_size:
+            raise ValueError(f"No content downloaded from {url}")
+        partial.replace(dst)
 
 
 def run(args: argparse.Namespace) -> int:

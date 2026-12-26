@@ -17,3 +17,17 @@ def test_download_writes_expected_files(tmp_path: Path, monkeypatch) -> None:
     assert rc == 0
     assert (tmp_path / "go-basic.obo").exists()
     assert (tmp_path / "goslim_generic.obo").exists()
+
+
+def test_interruption_preserves_existing_files(tmp_path, monkeypatch):
+    old = tmp_path / "go-basic.obo"
+    old.write_text("original")
+
+    def fail(url, dst):
+        assert url.startswith("https://")
+        Path(dst).write_text("partial")
+        raise OSError("transfer interrupted")
+
+    monkeypatch.setattr(download, "urlretrieve", fail)
+    assert main(["download", "--out-dir", str(tmp_path)]) == 1
+    assert old.read_text() == "original"

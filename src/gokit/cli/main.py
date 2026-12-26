@@ -12,7 +12,7 @@ from gokit.cli import download, enrich, explain, plot, report, validate
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gokit", description="GO enrichment toolkit")
-    parser.add_argument("--version",action="version",version=f"%(prog)s {__version__}")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     enrich.register_parser(subparsers)
