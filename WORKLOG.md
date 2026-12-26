@@ -86,3 +86,7 @@ Ran `python tools/test_interpreters.py .venv/bin/python .venv-test-*/bin/python`
 ### Coverage sensitivity
 
 Added the post hoc question to the protocol and ran `python benchmarks/coverage_sensitivity.py`. The denominators changed for both fly studies. An independent comparison of selected IDs in the two saved tables identified the sole lost term. No primary thresholds or rankings changed.
+
+### Source checks
+
+Reviewed the software and AI policies of the candidate journals and the GO attribution policy. Resolved the original publication date for Fisher, the issue date for the GO update, and the package-version and creator discrepancies in the Bioconductor records. `python paper/scripts/verify_references.py --registry --bib-only` matched all 35 citations, including 32 registered DOIs and 18 MEDLINE records.
