@@ -8,3 +8,6 @@
 
 - `both` and `two-sided` mean probability-ordered Fisher inference. `legacy` reproduces the selected-tail rule and `legacy-over` the prior hit-only family. Standard alternatives label effect direction from integer cross products, including `equal`. Use the whole selected population-supported family, including zero-study hits, once per study.
 - Canonicalize row and column margins to minimize the support and sum integer hypergeometric weights with exact tie inclusion. Round once at the final division. A bounded lookup stores only final probabilities. See `benchmarks/PROTOCOL.md` for validation criteria.
+
+- 0.2.0.dev0 is a local development identifier. Hatch reads it directly from `src/gokit/__init__.py`. No release is created. Manifests store paths relative to their directory and separate normalized settings from the original argument vector. Dry runs use the same input preparation but skip inference.
+- Count unannotated background genes in denominators. Allow completely unannotated studies as potential depletion examples with a warning if the population has usable annotations. Reject empty overlap with the population or unusable background mappings. String-to-integer autodetection must improve overlap without dropping or merging population or association keys.

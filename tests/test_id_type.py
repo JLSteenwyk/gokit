@@ -146,7 +146,6 @@ def test_enrich_with_gene2go_str_id_type_can_drop_overlap(tmp_path: Path) -> Non
             "tsv",
         ]
     )
-    assert rc == 0
-    lines = out.with_suffix(".tsv").read_text(encoding="utf-8").strip().splitlines()
-    # Header only expected because IDs do not match without int normalization.
-    assert len(lines) == 1
+    # A reference population with no matched annotations is a validation error.
+    assert rc == 1
+    assert not out.with_suffix(".tsv").exists()

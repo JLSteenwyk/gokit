@@ -46,6 +46,10 @@ def infer_id_mode(population_genes: set[str], assoc_keys: set[str]) -> str:
     assoc_int = normalize_gene_set(assoc_keys, "int")
     overlap_int = len(pop_int.intersection(assoc_int))
 
-    if overlap_int > overlap_str:
+    if (
+        overlap_int > overlap_str
+        and len(pop_int) == len(pop_str)
+        and len(assoc_int) == len(assoc_str)
+    ):
         return "int"
     return "str"

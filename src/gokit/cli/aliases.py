@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Sequence
 
 from gokit.cli.main import main
@@ -9,7 +10,9 @@ from gokit.cli.main import main
 
 def _run_with(subcommand: str, argv: Sequence[str] | None = None) -> int:
     args = [subcommand]
-    if argv is not None:
+    if argv is None:
+        args.extend(sys.argv[1:])
+    else:
         args.extend(argv)
     return main(args)
 

@@ -9,7 +9,7 @@ from gokit.core.enrichment import EnrichmentResult
 from gokit.core.semantic import PairwiseSemanticSummary
 
 
-def write_tsv(path: Path, results: list[EnrichmentResult]) -> None:
+def write_tsv(path: Path, results: list[EnrichmentResult], *, legacy: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
         handle.write(
@@ -26,8 +26,8 @@ def write_tsv(path: Path, results: list[EnrichmentResult]) -> None:
                         str(row.study_n),
                         str(row.pop_count),
                         str(row.pop_n),
-                        f"{row.p_uncorrected:.6g}",
-                        f"{row.p_adjusted:.6g}",
+                        f"{row.p_uncorrected:.6g}" if legacy else repr(row.p_uncorrected),
+                        f"{row.p_adjusted:.6g}" if legacy else repr(row.p_adjusted),
                     ]
                 )
                 + "\n"
@@ -56,7 +56,9 @@ def write_jsonl(path: Path, results: list[EnrichmentResult]) -> None:
             handle.write(json.dumps(payload, sort_keys=True) + "\n")
 
 
-def write_combined_tsv(path: Path, rows: list[tuple[str, EnrichmentResult]]) -> None:
+def write_combined_tsv(
+    path: Path, rows: list[tuple[str, EnrichmentResult]], *, legacy: bool = False
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
         handle.write(
@@ -74,8 +76,8 @@ def write_combined_tsv(path: Path, rows: list[tuple[str, EnrichmentResult]]) -> 
                         str(row.study_n),
                         str(row.pop_count),
                         str(row.pop_n),
-                        f"{row.p_uncorrected:.6g}",
-                        f"{row.p_adjusted:.6g}",
+                        f"{row.p_uncorrected:.6g}" if legacy else repr(row.p_uncorrected),
+                        f"{row.p_adjusted:.6g}" if legacy else repr(row.p_adjusted),
                     ]
                 )
                 + "\n"
@@ -88,6 +90,8 @@ def write_combined_jsonl(path: Path, rows: list[tuple[str, EnrichmentResult]]) -
         for study_id, row in rows:
             payload = {
                 "study_id": study_id,
+                **({"study_items": sorted(row.study_items)} if row.study_items is not None else {}),
+                **({"pop_items": sorted(row.pop_items)} if row.pop_items is not None else {}),
                 "go_id": row.go_id,
                 "namespace": row.namespace,
                 "direction": row.direction,
@@ -167,8 +171,7 @@ def write_grouped_summary_single(path: Path, results: list[EnrichmentResult], al
             over_sig = sum(1 for r in rows if r.direction == "over" and r.p_adjusted <= alpha)
             under_sig = sum(1 for r in rows if r.direction == "under" and r.p_adjusted <= alpha)
             handle.write(
-                f"{ns}\t{len(rows)}\t{over}\t{under}\t"
-                f"{sig}\t{over_sig}\t{under_sig}\t{alpha}\n"
+                f"{ns}\t{len(rows)}\t{over}\t{under}\t{sig}\t{over_sig}\t{under_sig}\t{alpha}\n"
             )
 
 
@@ -187,7 +190,7 @@ def write_grouped_summary_batch(
             "study_id\tnamespace\ttotal_terms\tover_terms\tunder_terms\t"
             "significant_terms\tover_significant_terms\tunder_significant_terms\talpha\n"
         )
-        for (study_id, ns) in sorted(grouped):
+        for study_id, ns in sorted(grouped):
             vals = grouped[(study_id, ns)]
             sig = sum(1 for r in vals if r.p_adjusted <= alpha)
             over = sum(1 for r in vals if r.direction == "over")

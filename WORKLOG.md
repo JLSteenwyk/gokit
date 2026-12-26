@@ -26,3 +26,9 @@ Five statistical regressions failed on the old implementation. The suite now che
 ## Reference comparison
 
 Ran `python benchmarks/validate_numeric.py` using base R 4.3.3, SciPy 1.15.3 and statsmodels 0.15.0. The first run flagged two exact one-in-twenty cases. Inspection verified the values analytically. A rerun retained both in `benchmarks/results/numeric.json` and tested for any additional disagreements. All 6,978 raw and 5,805 correction calculations fell inside the original numeric criteria.
+
+## C4 and H1 · Shared validation and provenance
+
+All 41 new preflight tests initially failed. A common input path now computes coverage and losses for actual member files before a run. The analysis CLI stages outputs, writes a schema 2 manifest only after successful computation and records effective options, file hashes, source revision and versions. Installed aliases now pass command-line arguments through. Updated the header-only ontology test to supply a valid term and changed the old disjoint-background expectation to a validation failure. Reinstalled the editable build as 0.2.0.dev0. The first full run passed 112 tests. Added extra checks for mixed IDs, write failures and ambiguous paths. Next implement semantic validation and result replay.
+
+Full C4/H1 verification passed 118 tests with 89% overall coverage. Individual statistical and parsing modules exceeded 90%. Checked that installed gk_enrich passes arguments and that failed writers leave prior tables untouched.

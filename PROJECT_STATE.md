@@ -4,4 +4,4 @@ Local branch `research/reproducible-enrichment`, based on [05ab697](https://gith
 
 ## Current milestone
 
-Baseline reproduced. Review and roadmap complete. Reproduce the parser failures with new tests. Use `git status`, `git log -5`, `TODO.md` and `WORKLOG.md` to resume. Local Python environments are untracked.
+Reader, graph, inference, validation and schema 2 provenance changes passed 118 tests. Next complete semantic validation, row replay, descriptive comparisons and external evidence. Use git status and the work log to resume.

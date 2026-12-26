@@ -1,36 +1,41 @@
-"""validate subcommand."""
+"""Inspect effective input membership using the same parser as enrichment."""
 
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 
-from gokit.cli.common import require_existing_file
+from gokit.cli.inputs import parse_inputs, register_inputs, warn
+from gokit.core.inputs import prepare_inputs
 
 
 def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
-    parser = subparsers.add_parser("validate", help="Validate enrichment inputs")
-    parser.add_argument("--study", required=True)
-    parser.add_argument("--population", required=True)
-    parser.add_argument("--assoc", required=True)
-    parser.add_argument("--obo", default="go-basic.obo")
+    parser = subparsers.add_parser(
+        "validate", help="Check gene IDs, annotation and ontology coverage"
+    )
+    register_inputs(parser)
+    parser.add_argument("--json", action="store_true", help="Emit machine-readable diagnostics")
     parser.set_defaults(func=run)
 
 
 def run(args: argparse.Namespace) -> int:
-    checks = [
-        ("study", args.study),
-        ("population", args.population),
-        ("association", args.assoc),
-        ("obo", args.obo),
-    ]
-
-    failed = False
-    for label, raw_path in checks:
-        try:
-            checked = require_existing_file(raw_path, label)
-            print(f"OK   {label:<10} {checked}")
-        except (FileNotFoundError, ValueError) as exc:
-            print(f"FAIL {label:<10} {exc}")
-            failed = True
-
-    return 1 if failed else 0
+    files, settings = parse_inputs(args)
+    info = prepare_inputs(files, settings, Path(args.cache_dir)).diagnostics
+    if args.json:
+        print(json.dumps(info, indent=2, sort_keys=True))
+    else:
+        warn(info)
+        assoc = info["association"]
+        print(
+            f"Gene IDs: {info['id_mode']}. Source: {assoc['format']}. "
+            f"Negated rows excluded: {assoc.get('negated', 0)}. "
+            f"Evidence-filtered rows: {assoc.get('filtered', 0)}."
+        )
+        for label, row in [("population", info["population"]), *info["studies"].items()]:
+            print(
+                f"{label}: {row['effective']} effective IDs, "
+                f"{row['annotated']} annotated ({row['annotated'] / row['effective']:.1%})"
+            )
+        print(f"Eligible GO terms: {info['population']['eligible_terms']}")
+    return 0

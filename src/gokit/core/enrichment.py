@@ -32,7 +32,7 @@ _NS_MAP = {
 }
 
 
-def _canonical_ns(ns: str | None) -> str:
+def canonical_namespace(ns: str | None) -> str:
     if ns is None:
         return "NA"
     return _NS_MAP.get(ns, ns)
@@ -88,7 +88,7 @@ class OraRunner:
 
         results = []
         for term, pop_count in self.go_to_pop_count.items():
-            namespace = _canonical_ns(self.go_to_namespace.get(term))
+            namespace = canonical_namespace(self.go_to_namespace.get(term))
             if namespace_filter != "all" and namespace != namespace_filter:
                 continue
             hits = counts[term]

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gokit"
-version = "0.1.7"
+dynamic = ["version"]
 description = "Command-line toolkit for GO enrichment analysis"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -67,6 +67,9 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.hatch.version]
+path = "src/gokit/__init__.py"
 
 [tool.hatch.build.targets.sdist]
 exclude = [

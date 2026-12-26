@@ -44,7 +44,7 @@ def test_enrich_writes_manifest(tmp_path: Path) -> None:
     _write(study, "gene1\ngene2\n")
     _write(population, "gene1\ngene2\ngene3\n")
     _write(assoc, "gene1\tGO:0008150\n")
-    _write(obo, "format-version: 1.2\n")
+    _write(obo, "format-version: 1.2\n\n[Term]\nid: GO:0008150\nnamespace: biological_process\n")
 
     out_prefix = tmp_path / "results" / "goea"
     rc = main(
@@ -70,6 +70,6 @@ def test_enrich_writes_manifest(tmp_path: Path) -> None:
     assert manifest_path.exists()
 
     payload = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assert payload["schema_version"] == "1"
+    assert payload["schema_version"] == "2"
     assert payload["command"] == "gokit enrich"
     assert len(payload["inputs"]) == 4
