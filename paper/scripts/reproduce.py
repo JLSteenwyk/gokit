@@ -151,6 +151,7 @@ def main():
     else:
         run(SCRIPTS / "render.py", *(["--offline"] if options.offline else []))
         run(SCRIPTS / "check_exports.py")
+    run(SCRIPTS / "workbook.py")
     if not options.render_only:
         subprocess.run(
             [

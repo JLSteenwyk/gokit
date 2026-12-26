@@ -164,3 +164,7 @@ The final render checked 249 derived values, 91 numerical insertions, 36 referen
 ### Publication export quality
 
 Confirmed the package artifacts rebuilt byte for byte. The citation audit again matched 33 DOI and 18 MEDLINE records. LibreOffice displayed a second page number at left by counting the footer as a document line. Applied line numbering to the body alone and checked all 18 rendered review pages for a single page field. Added an independent export check for embedded PDF fonts, figure formats, exact PNG content inside Word, native mathematics, the editable table's cells against Table 1 and a body-only line count. The revised file passed. These changes affect export and verification only.
+
+### Review tables
+
+Added a linked and filterable workbook containing Table 1 and nine supporting tables. A second library opened the generated workbook and checked all 2,351 data cells against the sources. Verified frozen panes and links, rendered through LibreOffice, inspected the contents and a data sheet, and rebuilt byte for byte. The full-precision TSV files remain the basis for numerical verification. The reproduction command and CI generate and check the workbook.

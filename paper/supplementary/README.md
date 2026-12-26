@@ -2,6 +2,8 @@
 
 The [article](../manuscript.md), [validation protocol](../../benchmarks/PROTOCOL.md) and [source record](../../benchmarks/DATA.md) define the analyses. The tables below are tab-delimited UTF-8 files. `NA` marks a quantity outside the scope of a particular design. [Reproduction instructions](../README.md) include the one-command build.
 
+The [review workbook](../tables/gokit-tables.xlsx) combines the main table and each supporting table with filters. Table S5b reports the paired contrasts. For numerical work read the original TSV files, preserving literal text such as the `null` scenario. For pandas, specify `keep_default_na=False, na_values=["NA"]`.
+
 ## S1 Methods. Verification design
 
 ### Input transformation
