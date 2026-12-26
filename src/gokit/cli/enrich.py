@@ -297,7 +297,9 @@ def run(args: argparse.Namespace) -> int:
         pop_genes = normalize_gene_set(pop_genes_raw, id_mode)
         gene_to_go = normalize_assoc_keys(gene_to_go_raw, id_mode)
 
-        obo_cached = load_or_build_obo_cache(obo, Path(args.cache_dir))
+        obo_cached = load_or_build_obo_cache(
+            obo, Path(args.cache_dir), relationships=relationships
+        )
         obo_meta = obo_cached.meta
 
         if not args.no_propagate_counts:

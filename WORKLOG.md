@@ -14,3 +14,7 @@ Reviewed eight documented workflows against primary sources, recorded audit find
 ## C1 · Associations
 
 Nine new regression cases failed against the original readers, including the end-to-end GPAD example with and without propagation. Added version-aware field selection, negative-row exclusion, source-specific evidence filters, optional ID qualification, gzip support and malformed-record accounting. Existing 1.x-style split records with the old `!gpa-version: 2.0` spelling are counted separately. The first full run passed 56 tests. Additional malformed layout checks followed. Next task is typed ontology closure and cache behavior.
+
+## C2 · Ontology
+
+Eight new graph tests initially failed. Built a typed graph for is_a and explicitly requested part_of, checked aliases and obsolete terms, and used topological order to compute closure or report a cycle. Cached names, edge types and IDs with content and policy keys, atomic replacement and recovery from malformed JSON. Cross-aspect edges are counted for diagnostics. The focused graph suite passed with 96% coverage of OBO and cache code. Ruff and all 66 tests passed. Preparation will apply the ID and diagnostic policy.
