@@ -26,3 +26,9 @@ goslim_generic.obo
 
 # Local audit runner script
 audit.sh
+
+# Local validation environments and reports
+.venv-*/
+.coverage*
+coverage.xml
+.hypothesis/

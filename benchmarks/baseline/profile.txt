@@ -1,0 +1,25 @@
+3000 rows returned by profile_runner.py
+         344471 function calls (344467 primitive calls) in 6.612 seconds
+
+   Ordered by: internal time
+   List reduced from 49 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   104271    5.223    0.000    5.223    0.000 {built-in method math.comb}
+    34757    0.336    0.000    5.559    0.000 stats.py:8(_hypergeom_pmf)
+    24823    0.157    0.000    0.254    0.000 random.py:239(_randbelow_with_getrandbits)
+     3003    0.150    0.000    0.504    0.000 random.py:406(sample)
+    48720    0.110    0.000    0.110    0.000 {method 'add' of 'set' objects}
+     1440    0.096    0.000    5.174    0.004 stats.py:17(fisher_right_tail)
+        3    0.087    0.029    5.936    1.979 enrichment.py:61(run_study)
+        1    0.076    0.076    0.149    0.149 enrichment.py:54(_build_go_to_pop_count)
+    25713    0.051    0.000    0.051    0.000 {method 'getrandbits' of '_random.Random' objects}
+    24823    0.047    0.000    0.047    0.000 {method 'bit_length' of 'int' objects}
+    15720    0.041    0.000    0.041    0.000 {method 'get' of 'dict' objects}
+    12000    0.028    0.000    0.028    0.000 {built-in method builtins.min}
+     1560    0.027    0.000    0.537    0.000 stats.py:33(fisher_left_tail)
+        3    0.019    0.006    0.050    0.017 stats.py:52(bh_adjust)
+     9000    0.019    0.000    0.019    0.000 {method 'append' of 'list' objects}
+
+
+

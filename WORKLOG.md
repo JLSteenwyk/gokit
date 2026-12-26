@@ -1,0 +1,8 @@
+# Work log
+
+## 2026-12-26 · Reference checkout
+
+- Cloned JLSteenwyk/gokit into `gokit/`. Recorded upstream revision `05ab697d18b13b410a650d895ecebbf68af8f9a3` and inspected tags, GitHub releases, all issues and pull requests, docs, CI, tests and implementation.
+- Ran `uv venv --python 3.10 .venv`, activated the environment, then `uv pip install -e '.[dev]' scipy==1.15.3 statsmodels`. Ruff passed. `python -m pytest -ra --cov=src/gokit --cov-report=term-missing` passed 47 tests on Python 3.10.13 with 82% statement coverage. See `benchmarks/baseline/coverage.txt`.
+- `python benchmarks/baseline/probe_gokit.py` reproduced the preliminary JSON byte for byte. `python benchmarks/profile_runner.py` showed 104,271 calls to math.comb. Baseline results are in `benchmarks/baseline/`.
+- Installed research dependencies in the local environment, including GOATOOLS 1.6.11. Used a separate Python 3.12 environment for documentation. The host also provides R 4.3.3.
