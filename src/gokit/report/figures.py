@@ -138,7 +138,9 @@ def summarize_direction_counts(
         if row.p_adjusted > alpha:
             continue
         ns = row.namespace
-        direction = row.direction if row.direction in {"over", "under"} else "over"
+        if row.direction not in {"over", "under"}:
+            continue
+        direction = row.direction
         bucket = summary.setdefault(ns, {"over": 0, "under": 0})
         bucket[direction] += 1
     return summary
@@ -156,10 +158,19 @@ def _require_matplotlib():
 
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
+        from pypubfigs import theme_simple
+
+        theme_simple()
+        plt.rcParams.update(
+            {
+                "font.family": "DejaVu Sans",
+                "font.sans-serif": ["DejaVu Sans"],
+                "pdf.fonttype": 42,
+                "svg.fonttype": "none",
+            }
+        )
     except Exception as exc:  # pragma: no cover - environment dependent
-        raise RuntimeError(
-            "Figure generation requires matplotlib to be installed."
-        ) from exc
+        raise RuntimeError("Figure generation requires matplotlib to be installed.") from exc
     return plt
 
 
@@ -167,39 +178,26 @@ def _require_networkx():
     try:
         import networkx as nx
     except Exception as exc:  # pragma: no cover - environment dependent
-        raise RuntimeError(
-            "Semantic network plotting requires networkx to be installed."
-        ) from exc
+        raise RuntimeError("Semantic network plotting requires networkx to be installed.") from exc
     return nx
 
 
 def _colors() -> dict[str, str]:
-    # Prefer curated publication palettes from pypubfigs.
-    try:
-        from pypubfigs import friendly_pal
+    from pypubfigs import friendly_pal
 
-        pal = friendly_pal("wong_eight")
-        return {
-            "bg": "#F6F8F8",
-            "panel": "#FFFFFF",
-            "grid": "#DCE4E1",
-            "text": "#20312D",
-            "title": "#0F1B18",
-            "label": "#1E2E2A",
-            "over": pal[2],   # green-ish
-            "under": pal[5],  # orange-red
-        }
-    except Exception:
-        return {
-            "bg": "#F6F8F8",
-            "panel": "#FFFFFF",
-            "grid": "#DCE4E1",
-            "text": "#20312D",
-            "title": "#0F1B18",
-            "label": "#1E2E2A",
-            "over": "#0A7A65",
-            "under": "#D94841",
-        }
+    over, under, _ = friendly_pal("contrast_three")
+    text = friendly_pal("wong_eight")[-1]
+    return {
+        "bg": "white",
+        "panel": "white",
+        "grid": text,
+        "text": text,
+        "title": text,
+        "label": text,
+        "over": over,
+        "under": under,
+        "equal": friendly_pal("cividis_eight")[3],
+    }
 
 
 def _style_axes(ax, *, title: str, subtitle: str = "") -> None:
@@ -209,7 +207,7 @@ def _style_axes(ax, *, title: str, subtitle: str = "") -> None:
     ax.set_facecolor(c["panel"])
     for spine in ax.spines.values():
         spine.set_visible(False)
-    ax.grid(axis="x", color=c["grid"], linewidth=0.8, alpha=0.9)
+    ax.grid(axis="x", color=c["grid"], linewidth=0.6, alpha=0.1)
     ax.set_axisbelow(True)
     ax.tick_params(colors=c["text"], labelsize=10)
 
@@ -248,36 +246,48 @@ def render_term_bar(
     c = _colors()
     labels = [f"{r.go_id} ({r.namespace})" for r in chosen]
     values = [score_row(r) for r in chosen]
-    colors = [c["over"] if r.direction == "over" else c["under"] for r in chosen]
+    colors = [c[r.direction] for r in chosen]
 
     fig_h = max(4.0, min(12.0, 1.8 + 0.35 * len(chosen)))
     fig, ax = plt.subplots(figsize=(10, fig_h))
     y = list(range(len(chosen)))
-    ax.barh(y, values, color=colors)
+    bars = ax.barh(y, values, color=colors)
+    for bar, row in zip(bars, chosen, strict=True):
+        if row.direction == "under":
+            bar.set_hatch("//")
+    ax.set_xlim(0, max(1.0, max(values) * 1.2))
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
     ax.invert_yaxis()
-    ax.set_xlabel("-log10(p_adjusted)", color=c["text"], fontsize=11, fontweight="bold")
+    ax.set_xlabel("−log₁₀(adjusted p)", color=c["text"], fontsize=11, fontweight="bold")
     ax.set_ylabel("GO term", color=c["text"], fontsize=11, fontweight="bold")
     _style_axes(
         ax,
         title=title or "Top GO Signals",
-        subtitle="Enriched and purifying terms ranked by adjusted significance",
+        subtitle="Terms ranked by adjusted p-value",
     )
 
-    # Add value labels for rapid scan in announcement-style visuals.
     for yi, val in enumerate(values):
         ax.text(val + 0.03, yi, f"{val:.2f}", va="center", ha="left", fontsize=9, color=c["label"])
     from matplotlib.patches import Patch
 
     handles = [
-        Patch(color=c["over"], label="Over-enriched"),
-        Patch(color=c["under"], label="Under-enriched"),
+        Patch(color=c["over"], label="Overrepresented"),
+        Patch(color=c["under"], label="Underrepresented", hatch="//"),
     ]
-    ax.legend(handles=handles, frameon=False, loc="lower right", fontsize=9)
+    if any(r.direction == "equal" for r in chosen):
+        handles.append(Patch(color=c["equal"], label="Equal to expectation"))
+    ax.legend(
+        handles=handles,
+        frameon=False,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.14),
+        ncol=len(handles),
+        fontsize=9,
+    )
     fig.tight_layout()
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, dpi=200, bbox_inches="tight")
+    fig.savefig(out, dpi=320, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -355,7 +365,7 @@ def render_semantic_network(
 
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(out, dpi=220, bbox_inches="tight")
+    fig.savefig(out, dpi=320, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -391,6 +401,7 @@ def render_direction_summary(
         under,
         width=width,
         label="under",
+        hatch="//",
         color=c["under"],
     )
     ax.set_xticks(x)
@@ -422,5 +433,95 @@ def render_direction_summary(
         )
     fig.tight_layout()
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out, dpi=200, bbox_inches="tight")
+    fig.savefig(out, dpi=320, bbox_inches="tight")
+    plt.close(fig)
+
+
+def render_study_heatmap(
+    rows: list[PlotRow], *, out: Path, top_n: int = 20, alpha: float = 0.05, title: str = ""
+) -> None:
+    """Rank terms by minimum adjusted p. Signs and intensity encode direction and p."""
+    from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+
+    ids = list(dict.fromkeys(r.study_id for r in rows))
+    if len(ids) < 2 or None in ids:
+        raise ValueError("study-heatmap requires at least two distinct study IDs")
+    by_key = {(r.go_id, r.study_id): r for r in rows}
+    if len(by_key) != len(rows):
+        raise ValueError("Duplicate term and study in heatmap input")
+    selected = [r for r in rows if r.direction != "equal" and r.p_adjusted <= alpha]
+    terms = list(dict.fromkeys(r.go_id for r in top_rows(selected, len(selected))))[:top_n]
+    if not terms:
+        raise ValueError("No significant terms in this comparison")
+    plt = _require_matplotlib()
+    c = _colors()
+    values = []
+    labels = []
+    for term in terms:
+        line = []
+        symbols = []
+        for sid in ids:
+            row = by_key.get((term, sid))
+            if row is None or row.direction == "equal" or row.p_adjusted > alpha:
+                line.append(0.0)
+                symbols.append("NA" if row is None else "·")
+            else:
+                over = row.direction == "over"
+                line.append(score_row(row) * (1 if over else -1))
+                symbols.append("+" if over else "−")
+        values.append(line)
+        labels.append(symbols)
+    cap = max(1.0, max(abs(x) for row in values for x in row))
+    cmap = LinearSegmentedColormap.from_list("direction", [c["under"], "white", c["over"]])
+    fig, ax = plt.subplots(
+        figsize=(max(5.8, 0.6 * len(ids) + 3), max(3.2, len(terms) * 0.32 + 2.3)),
+        layout="constrained",
+    )
+    im = ax.imshow(
+        values,
+        cmap=cmap,
+        norm=TwoSlopeNorm(vmin=-cap, vcenter=0, vmax=cap),
+        aspect="auto",
+        interpolation="nearest",
+    )
+    rotate = max(map(len, ids)) > 8 or len(ids) > 5
+    ax.set_xticks(
+        range(len(ids)),
+        ids,
+        rotation=35 if rotate else 0,
+        ha="right" if rotate else "center",
+        fontsize=9,
+    )
+    ax.set_yticks(range(len(terms)), terms, fontsize=9)
+    ax.grid(False)
+    ax.set_xticks([i - 0.5 for i in range(1, len(ids))], minor=True)
+    ax.set_yticks([i - 0.5 for i in range(1, len(terms))], minor=True)
+    ax.tick_params(which="minor", length=0)
+    ax.grid(which="minor", linewidth=1.0, color="white")
+    for y, symbols in enumerate(labels):
+        for x, symbol in enumerate(symbols):
+            bg = im.cmap(im.norm(values[y][x]))
+            dark = (0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]) < 0.53
+            ax.text(
+                x,
+                y,
+                symbol,
+                color="white" if dark else c["text"],
+                fontsize=10,
+                fontweight="bold",
+                ha="center",
+                va="center",
+            )
+    ax.set_title(
+        (title or "Enrichment by study") + f"  (adjusted p ≤ {alpha:g})",
+        loc="left",
+        fontsize=11,
+        pad=10,
+    )
+    ax.set_xlabel("+ over    − under    · not selected    NA untested", fontsize=8)
+    bar = fig.colorbar(im, ax=ax, shrink=0.85, pad=0.04)
+    bar.set_label("Signed −log₁₀(adjusted p)", fontsize=9)
+    bar.ax.tick_params(labelsize=8)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=320, bbox_inches="tight")
     plt.close(fig)

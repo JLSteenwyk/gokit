@@ -14,3 +14,6 @@
 
 - Replay verifies the declared primary table and original inputs, then checks every statistic in the selected study's family. Hashes detect changes relative to a trusted manifest. They do not authenticate an untrusted run. Each original assigned term contributing to the selected GO row has one deterministic shortest witness path. Alternate paths are not enumerated.
 - For semantic sets, ancestor expansion changes Jaccard membership only. Lin and Resnik use propagated population frequencies, including when ORA is direct-only. Wang uses maximum path products (is_a 0.8 and part_of 0.6). Aggregate term scores by the pooled mean of all row and column maxima. An empty set contributes no similarity evidence.
+
+- Use exact equality of the tested population member sets within each aspect for optional display grouping. All corresponding study memberships and directions then coincide. Choose the term with most ancestors, breaking ties by GO ID. Preserve every original row in the correction and in a separate mapping. Broader similarity clustering remains exploratory.
+- A comparison's scope counts selections of either sign. Show signs separately, distinguish untested from unselected and report no test of differences between studies.

@@ -13,6 +13,7 @@ from gokit.report.figures import (
     read_similarity_matrix,
     render_direction_summary,
     render_semantic_network,
+    render_study_heatmap,
     render_term_bar,
     resolve_output_path,
 )
@@ -26,7 +27,7 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
     parser.add_argument(
         "--kind",
         default="term-bar",
-        choices=["term-bar", "direction-summary", "semantic-network"],
+        choices=["term-bar", "direction-summary", "semantic-network", "study-heatmap"],
     )
     parser.add_argument("--top-n", type=int, default=20, help="Top terms to plot for term-bar")
     parser.add_argument(
@@ -89,7 +90,11 @@ def run(args: argparse.Namespace) -> int:
             if not rows:
                 print("No rows remain after applying plot filters.")
                 return 1
-            if args.kind == "term-bar":
+            if args.kind == "study-heatmap":
+                render_study_heatmap(
+                    rows, out=out_path, top_n=args.top_n, alpha=args.alpha, title=args.title
+                )
+            elif args.kind == "term-bar":
                 render_term_bar(rows, out=out_path, top_n=args.top_n, title=args.title)
             else:
                 render_direction_summary(rows, out=out_path, alpha=args.alpha, title=args.title)

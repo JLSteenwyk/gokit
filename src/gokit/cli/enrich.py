@@ -21,6 +21,7 @@ from gokit.core.semantic import (
     pairwise_semantic_summary,
 )
 from gokit.report.artifacts import OutputSet
+from gokit.report.comparison import write_comparison, write_identical_groups
 from gokit.report.parquet_writer import write_combined_parquet, write_results_parquet
 from gokit.report.writers import (
     write_combined_jsonl,
@@ -62,6 +63,16 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
     parser.add_argument("--out", required=True, help="Output prefix path")
     parser.add_argument("--out-formats", default="tsv,jsonl", help="Comma-separated output formats")
     parser.add_argument(
+        "--compare-terms",
+        action="store_true",
+        help="Write a descriptive direction matrix for significant terms, batch only",
+    )
+    parser.add_argument(
+        "--group-identical",
+        action="store_true",
+        help="Group terms with exactly matching population membership for display",
+    )
+    parser.add_argument(
         "--compare-semantic",
         action="store_true",
         help="In batch mode, compute ontology-aware pairwise similarity between enriched term sets",
@@ -101,7 +112,7 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
         default="",
         help=(
             "Comma-separated plot kinds to emit after enrichment "
-            "(term-bar,direction-summary,semantic-network)"
+            "(term-bar,direction-summary,semantic-network,study-heatmap)"
         ),
     )
     parser.add_argument(
@@ -111,7 +122,7 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
     )
     parser.add_argument("--plot-format", default="png", choices=["png", "svg", "pdf"])
     parser.add_argument("--plot-top-n", type=int, default=20)
-    parser.add_argument("--plot-alpha", type=float, default=0.05)
+    parser.add_argument("--plot-alpha", type=float, help="Plot threshold (default: --alpha)")
     parser.add_argument("--plot-min-similarity", type=float, default=0.2)
     parser.add_argument("--plot-max-edges", type=int, default=100)
     parser.add_argument("--dry-run", action="store_true", help="Validate and emit manifest only")
@@ -123,10 +134,12 @@ def _check_options(args):
     plots = list(dict.fromkeys(parse_csv_list(args.emit_plots)))
     if not formats or set(formats) - {"tsv", "jsonl", "parquet"}:
         raise ValueError("Select output formats from tsv,jsonl,parquet")
-    if set(plots) - {"term-bar", "direction-summary", "semantic-network"}:
+    if set(plots) - {"term-bar", "direction-summary", "semantic-network", "study-heatmap"}:
         raise ValueError("Unsupported plot kind")
     if args.semantic_direction is None:
         args.semantic_direction = "under" if args.test_direction == "under" else "over"
+    if (args.compare_terms or "study-heatmap" in plots) and not args.studies:
+        raise ValueError("Term comparison and study-heatmap require --studies")
     if args.compare_semantic and not args.studies:
         raise ValueError("--compare-semantic requires --studies")
     if "semantic-network" in plots and not args.compare_semantic:
@@ -135,6 +148,8 @@ def _check_options(args):
         raise ValueError("Resampling is unavailable. Use --method for analytic correction.")
     if args.semantic_top_k < 0 or args.plot_top_n < 1 or args.plot_max_edges < 1:
         raise ValueError("Check --semantic-top-k, --plot-top-n and --plot-max-edges")
+    if args.plot_alpha is None:
+        args.plot_alpha = args.alpha
     for value in (args.alpha, args.plot_alpha, args.semantic_min_padjsig):
         if value is not None and not 0 <= value <= 1:
             raise ValueError("Significance thresholds must lie in [0, 1]")
@@ -234,17 +249,21 @@ def _plots(outputs, prefix, grouped, pairwise, plots, args):
         build_similarity_edges,
         render_direction_summary,
         render_semantic_network,
+        render_study_heatmap,
         render_term_bar,
     )
 
     base = prefix if args.studies else prefix.parent
     directory = Path(args.plot_dir) if args.plot_dir else base / "figures"
+    all_rows = []
     for name, rows in grouped.items():
         if not rows:
             continue
         data = [
             PlotRow(row.go_id, row.namespace, row.direction, row.p_adjusted, name) for row in rows
         ]
+        if "study-heatmap" in plots:
+            all_rows.extend(data)
         stem = name if args.studies else prefix.name
         if "term-bar" in plots:
             render_term_bar(
@@ -253,6 +272,9 @@ def _plots(outputs, prefix, grouped, pairwise, plots, args):
                 top_n=args.plot_top_n,
             )
         if "direction-summary" in plots:
+            if not any(r.direction != "equal" and r.p_adjusted <= args.plot_alpha for r in data):
+                print(f"WARNING: no significant directional terms for {name}", file=sys.stderr)
+                continue
             render_direction_summary(
                 data,
                 out=outputs.path(
@@ -260,6 +282,18 @@ def _plots(outputs, prefix, grouped, pairwise, plots, args):
                 ),
                 alpha=args.plot_alpha,
             )
+    if "study-heatmap" in plots:
+        if len({r.study_id for r in all_rows}) >= 2 and any(
+            r.direction != "equal" and r.p_adjusted <= args.plot_alpha for r in all_rows
+        ):
+            render_study_heatmap(
+                all_rows,
+                out=outputs.path("heatmap", directory / f"study_heatmap.{args.plot_format}"),
+                top_n=args.plot_top_n,
+                alpha=args.plot_alpha,
+            )
+        else:
+            print("WARNING: insufficient studies or significant terms for heatmap", file=sys.stderr)
     if "semantic-network" in plots:
         ids = list(grouped)
         if not pairwise or not build_similarity_edges(
@@ -320,6 +354,9 @@ def run(args: argparse.Namespace) -> int:
             "max_adjusted_p": args.semantic_min_padjsig,
         },
         "plots": plots,
+        "plot_alpha": args.plot_alpha,
+        "compare_terms": args.compare_terms,
+        "group_identical": args.group_identical,
     }
     with ExitStack() as stack:
         outputs = OutputSet(stack, list(files.values()), manifest_path)
@@ -342,6 +379,20 @@ def run(args: argparse.Namespace) -> int:
                 print(f"WARNING: {message}", file=sys.stderr)
                 manifest.notes += " " + message
             _tables(outputs, prefix, grouped, formats, args)
+            if args.compare_terms:
+                write_comparison(
+                    outputs.path("comparison", prefix / "term_comparison.tsv"),
+                    grouped,
+                    prepared.graph.names,
+                    args.alpha,
+                )
+            if args.group_identical:
+                groups_path = (
+                    prefix / "term_groups.tsv"
+                    if args.studies
+                    else Path(f"{prefix}.term_groups.tsv")
+                )
+                write_identical_groups(outputs.path("groups", groups_path), grouped, prepared)
             scores = (
                 _semantic(outputs, prefix, grouped, prepared, args) if args.compare_semantic else {}
             )

@@ -4,4 +4,4 @@ Local branch `research/reproducible-enrichment`, based on [05ab697](https://gith
 
 ## Current milestone
 
-Reader, graph, inference, validation and schema 2 provenance changes passed 118 tests. Next complete semantic validation, row replay, descriptive comparisons and external evidence. Use git status and the work log to resume.
+Phases 1–4 are implemented, with 135 passing tests, independent numeric and semantic checks and schema 2 replay. Run the public comparisons, performance and statistical experiments next. Continue with packaging, documentation, manuscript and critical review. Check `git status`, `TODO.md`, `WORKLOG.md` and the separate benchmark and manuscript logs before resuming.

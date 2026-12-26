@@ -40,3 +40,7 @@ Three tests exposed ancestor double expansion, direction-dependent tie handling 
 ## H2 · Result replay
 
 A new `gokit explain` resolves schema 2 manifests, checks the selected table and all source digests, rebuilds the graph independently and recomputes the full selected family. It emits counts, expectation, fold enrichment and direct or inherited study evidence. JSON handles TSV, Parquet and JSONL runs. Standalone rows and output-only verification report limits explicitly. Report lookup now finds prefix manifests and displays coverage. Verified movement of a run tree, changes to an input, tampering with a different row and an absent input. All 130 tests passed with 91% overall coverage.
+
+### Directional comparisons and display groups
+
+The three-study test distinguishes shared, unique, opposite-direction and nonsignificant observations, checks the retained correction family and exercises three plot formats. The comparison table includes GO IDs and labels. A heatmap uses signs as well as color. Fixed missing subscript glyphs after inspecting the PDF rendered by pdftoppm. `python -m pytest --tb=short` passed all 135 tests. `ruff check src tests` passed.
