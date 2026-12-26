@@ -133,6 +133,16 @@ class Evidence:
             "semantic_seeds.tsv",
             "Distinct interpreter hash seeds",
         )
+        linkage = read("linkage.tsv")
+        trees = linkage.groupby(["studies", "replicate"])
+        require(
+            all(len(x) == n - 1 and x["size"].iloc[-1] == n for (n, _), x in trees), "Cluster size"
+        )
+        delta = (linkage.distance - linkage.scipy_distance).abs().max()
+        require(delta <= 1e-14, "Linkage height")
+        self.save("merges", len(linkage), "linkage.tsv", "Average-linkage merges")
+        self.save("trees", len(trees), "linkage.tsv", "Distinct validation matrices")
+        self.save("linkage_error", delta, "linkage.tsv", "Maximum absolute height discrepancy")
         tests = read("tests.tsv")
         require(tests.passed.nunique() == 1 and (tests.skipped == 0).all(), "Test matrix")
         self.save("tests", tests.passed.min(), "tests.tsv", "Passing tests per interpreter")

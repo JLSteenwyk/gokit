@@ -6,8 +6,10 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
+from gokit.core.clustering import average_linkage
 from gokit.core.enrichment import EnrichmentResult
 from gokit.core.inputs import PreparedRun
+from gokit.core.semantic import StudyTermSet
 
 
 def write_comparison(
@@ -76,3 +78,20 @@ def write_identical_groups(
                     len(members[term]),
                 ]
             )
+
+
+def write_clusters(path: Path, studies: list[StudyTermSet], scores: dict[tuple[str, str], float]):
+    """Write leaves, average-linkage merges and explicit exclusions from clustering."""
+    active = [s.study_id for s in studies if s.go_ids]
+    leaves, merges = average_linkage(active, scores)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
+        writer.writerow(["type", "node", "study_id", "left", "right", "dissimilarity", "size"])
+        for index, name in enumerate(leaves):
+            writer.writerow(["leaf", index, name, "", "", "", 1])
+        for index, merge in enumerate(merges, len(leaves)):
+            writer.writerow(
+                ["merge", index, "", merge.left, merge.right, merge.distance, merge.size]
+            )
+        for name in sorted(s.study_id for s in studies if not s.go_ids):
+            writer.writerow(["excluded_empty", "", name, "", "", "", 0])

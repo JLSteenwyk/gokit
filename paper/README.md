@@ -30,7 +30,7 @@ The first run downloads the six [identified data sources](../benchmarks/sources.
 | `--render-only` | Recompute summaries and render the article from the existing observations. Use with `--offline` for a fast check. |
 | `--remeasure` | Also execute seven new timing blocks under the run's `timings/` directory. Requires Linux and Git history including the upstream baseline. |
 
-The full command verifies the content of 18 regenerated files, reading gzip files uncompressed. It rebuilds the tables and figures from these matched observations and the original timing trials. Observed execution times, profiling measurements and the five-interpreter matrix are experimental records. Their summaries are checked against the records. Fresh time measurements remain separate because host load and hardware differ. See [benchmark instructions](../benchmarks/README.md) for repetition and [release checks](../docs/RELEASE.md) for the interpreter matrix.
+The full command verifies the content of 19 regenerated files, reading gzip files uncompressed. It rebuilds the tables and figures from these matched observations and the original timing trials. Observed execution times, profiling measurements and the five-interpreter matrix are experimental records. Their summaries are checked against the records. Fresh time measurements remain separate because host load and hardware differ. See [benchmark instructions](../benchmarks/README.md) for repetition and [release checks](../docs/RELEASE.md) for the interpreter matrix.
 
 ## Inspect and revise
 

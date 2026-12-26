@@ -9,7 +9,7 @@ common=(--population "$d/population.txt" --assoc "$d/positive.tsv"
 gokit validate --studies "$d/studies.tsv" "${common[@]}" --json > "$out/coverage.json"
 gokit enrich --study "$d/a.txt" "${common[@]}" --out "$out/single"
 gokit enrich --studies "$d/studies.tsv" "${common[@]}" --out "$out/batch" \
-    --compare-terms --group-identical --compare-semantic --semantic-min-padjsig 0.05
+    --compare-terms --group-identical --compare-semantic --semantic-min-padjsig 0.05 --cluster-studies
 gokit explain --run "$out/batch" --study-id set_a --go-id GO:9900001 --json \
     > "$out/assembly.json"
 gokit report --run "$out/batch"

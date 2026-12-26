@@ -100,9 +100,10 @@ make the rows comparable. Each study has a separate adjustment.
 
    gokit enrich --studies "$d/studies.tsv" "${common[@]}" \
      --out "$out/batch" --compare-terms --group-identical \
-     --compare-semantic --semantic-min-padjsig 0.05
+     --compare-semantic --semantic-min-padjsig 0.05 --cluster-studies
    cat "$out/batch/term_comparison.tsv"
    cat "$out/batch/semantic_pair_summary.tsv"
+   cat "$out/batch/study_clusters.tsv"
    gokit report --run "$out/batch"
 
 * Transport (``GO:9900005``) is overrepresented in all three studies.
@@ -116,6 +117,9 @@ make the rows comparable. Each study has a separate adjustment.
   terms in their expanded union, giving Jaccard similarity 0.20.
   Set B and the mixed study have identical expanded sets despite
   having different raw selections. See :doc:`methods`.
+* Read the leaf indices in ``study_clusters.tsv``. Mixed (0) and set B (2)
+  merge at zero dissimilarity. Their group (3) joins set A (1) at 0.8.
+  If a study has no selected terms, look for ``excluded_empty``.
 * Differences in significant terms can result from unequal sample sizes
   or sampling error. To establish a difference, fit a model or use a
   test designed for the comparison and the dependence between lists.

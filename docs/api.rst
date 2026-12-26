@@ -69,3 +69,7 @@ for Wang similarity.
 .. autoclass:: gokit.core.semantic.StudyTermSet
 
 .. autofunction:: gokit.core.semantic.pairwise_semantic_similarity
+
+.. autoclass:: gokit.core.clustering.Merge
+
+.. autofunction:: gokit.core.clustering.average_linkage

@@ -65,3 +65,7 @@ As an additional correctness check, enumerate every feasible overlap for each di
 ## Reference summation order
 
 During a clean reconstruction, the 225 gokit scores and all study results matched bit for bit. The reference column differed in 30 Wang cases by at most 3.33 × 10^-16. The GOATOOLS 1.6.11 implementation sums contributions from an unordered intersection. Now run semantic comparisons under Python hash seeds 437, 0 and 99, retaining seed 437 as the primary ledger. Require exact stability of gokit scores, record the corresponding reference variations, and enforce the original numerical tolerance in every process. The first unseeded ledger remains in the local history at commit 3635646. No probabilities or raw observations were rounded to force agreement.
+
+## Study clustering check
+
+For the optional average-linkage output added in review, compare merge membership, group size and dissimilarity against [SciPy linkage](https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.cluster.hierarchy.linkage.html) on 20 continuous random symmetric matrices at each of 2, 3, 5, 12 and 30 studies (generator seed 7757). Require identical unordered child indices and sizes and a height discrepancy at most 10^-14. Check ties against the stated lexical rule independently because implementations can order them differently. Test empty profile exclusion, profile selection and reconstruction from the stored matrix separately. This check concerns descriptive study clustering and has no effect on any individual term test.

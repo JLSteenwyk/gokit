@@ -13,3 +13,5 @@ The saved witness table and per-observation ledgers now drive `paper/scripts/evi
 Three figures now cover the path and biological example, the statistical diagnostic and simulations, and timing with peak RSS. Checked rendered PDFs, embedded Arial fonts, RGB TIFF sizes and 600 dpi resolution. The script enforces full inclusion of timing replicates.
 
 The first full research draft is available in `paper/manuscript.pdf` and `paper/manuscript.docx`. Its [supporting methods](paper/supplementary/README.md) accompany all seven supplemental tables. Human review and public archival are pending. A clean run matched 18 scientific files after the semantic reference correction. Repeat the complete driver after final scientific and technical review.
+
+Added the validated clustering option to the implementation and supplemental comparison. Rebuild the rendered documents after final checks. The reproduction driver now compares 19 generated files.

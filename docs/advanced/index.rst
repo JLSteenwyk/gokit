@@ -119,6 +119,9 @@ overrides the default.
   or all when every study selects the term. The signs need not agree.
 * ``--group-identical`` writes ``term_groups.tsv`` or
   ``<prefix>.term_groups.tsv`` for a single study. All tests remain.
+* ``--cluster-studies`` with ``--compare-semantic`` adds average-linkage
+  merges in ``study_clusters.tsv`` for Jaccard, Lin and Wang. Empty
+  profiles are excluded explicitly. See :doc:`../methods`.
 * ``--compare-semantic`` writes ``semantic_similarity.tsv``,
   ``semantic_pair_summary.tsv`` and ``semantic_top_pairs.tsv`` if any
   terms pass. The last file is header-only for Jaccard. The display

@@ -54,12 +54,12 @@ d=examples/mini
 gokit enrich --studies "$d/studies.tsv" --population "$d/population.txt" \
   --assoc "$d/positive.tsv" --obo "$d/toy.obo" --relationships is_a,part_of \
   --out results/batch --compare-terms --group-identical \
-  --compare-semantic --semantic-min-padjsig 0.05
+  --compare-semantic --semantic-min-padjsig 0.05 --cluster-studies
 gokit plot --input results/batch/all_studies.tsv --kind study-heatmap \
   --out results/studies.pdf
 ```
 
-The table `term_comparison.tsv` distinguishes overrepresentation, depletion, unselected rows (`.`) and untested terms (`NA`). A difference in selection is descriptive. It does not test for a difference between studies. `term_groups.tsv` maps terms with exactly the same annotated population members within an aspect to a single display representative. It preserves all tests.
+The table `term_comparison.tsv` distinguishes overrepresentation, depletion, unselected rows (`.`) and untested terms (`NA`). A difference in selection is descriptive. It does not test for a difference between studies. `term_groups.tsv` maps terms with exactly the same annotated population members within an aspect to a single display representative. It preserves all tests. `study_clusters.tsv` records an average-linkage hierarchy for nonempty Jaccard, Lin or Wang profiles. [See how to interpret the merges](docs/methods.rst).
 
 ## Analysis choices
 

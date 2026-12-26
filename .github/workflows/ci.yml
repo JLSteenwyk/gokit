@@ -57,6 +57,7 @@ jobs:
         run: |
           python benchmarks/validate_numeric.py --out benchmark_results/reference
           python benchmarks/validate_semantic.py --out benchmark_results/reference
+          GOKIT_BENCH_RESULTS=benchmark_results/reference python benchmarks/validate_clusters.py
           python benchmarks/run_performance.py --smoke --reps 2
 
   wheel:

@@ -109,12 +109,15 @@ def write_similarity_matrix(
     path: Path,
     study_ids: list[str],
     pairwise: dict[tuple[str, str], float],
+    *,
+    legacy: bool = False,
 ) -> None:
+    precision = ".6f" if legacy else ""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
         handle.write("study_id\t" + "\t".join(study_ids) + "\n")
         for row_id in study_ids:
-            vals = [f"{pairwise.get((row_id, col_id), 0.0):.6f}" for col_id in study_ids]
+            vals = [f"{pairwise.get((row_id, col_id), 0.0):{precision}}" for col_id in study_ids]
             handle.write(row_id + "\t" + "\t".join(vals) + "\n")
 
 
@@ -122,7 +125,10 @@ def write_similarity_top_pairs(
     path: Path,
     top_pairs: dict[tuple[str, str], list[tuple[str, str, float]]],
     study_ids: list[str],
+    *,
+    legacy: bool = False,
 ) -> None:
+    precision = ".6f" if legacy else ""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
         handle.write("study_a\tstudy_b\trank\tgo_a\tgo_b\tscore\n")
@@ -132,10 +138,16 @@ def write_similarity_top_pairs(
                     continue
                 rows = top_pairs.get((a, b), [])
                 for rank, (ga, gb, score) in enumerate(rows, start=1):
-                    handle.write(f"{a}\t{b}\t{rank}\t{ga}\t{gb}\t{score:.6f}\n")
+                    handle.write(f"{a}\t{b}\t{rank}\t{ga}\t{gb}\t{score:{precision}}\n")
 
 
-def write_semantic_pair_summary(path: Path, rows: list[PairwiseSemanticSummary]) -> None:
+def write_semantic_pair_summary(
+    path: Path,
+    rows: list[PairwiseSemanticSummary],
+    *,
+    legacy: bool = False,
+) -> None:
+    precision = ".6f" if legacy else ""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
         handle.write(
@@ -148,7 +160,7 @@ def write_semantic_pair_summary(path: Path, rows: list[PairwiseSemanticSummary])
                 f"{r.study_a}\t{r.study_b}\t{r.raw_a_terms}\t{r.raw_b_terms}\t"
                 f"{r.raw_overlap_terms}\t{r.raw_union_terms}\t{r.expanded_a_terms}\t"
                 f"{r.expanded_b_terms}\t{r.expanded_overlap_terms}\t{r.expanded_union_terms}\t"
-                f"{r.similarity_score:.6f}\n"
+                f"{r.similarity_score:{precision}}\n"
             )
 
 

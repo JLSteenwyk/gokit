@@ -79,6 +79,7 @@ def run_analyses(folder, offline, remeasure):
     )
     run(BENCHMARKS / "validate_numeric.py", "--out", isolated)
     run(BENCHMARKS / "validate_semantic.py", "--out", isolated)
+    run(BENCHMARKS / "validate_clusters.py")
     run(BENCHMARKS / "prepare_public.py", *(["--offline"] if offline else []))
     for script in (
         "run_public",

@@ -110,3 +110,7 @@ Cloned 3635646 from local Git without hard links, installed the pinned dependenc
 ### Research draft
 
 Rendered a short article in Markdown, LaTeX, eight-page PDF and editable Word formats. The Word copy includes a native table, editable equations, continuous line numbers and page numbers. LibreOffice opened the document and rendered all pages. The PDF uses embedded fonts and captions next to the three figures. Checked 36 references, 230 derived quantities and 82 numerical insertions in the text. Added supporting methods, seven supplementary tables, figure sources and a single local reconstruction command.
+
+### Study clustering review
+
+Extended the comparative workflow with deterministic average linkage for nonempty bounded profiles and full-precision semantic tables. Wrote eight tests including explicit all-pair comparisons, permutation-invariant ties, exclusions and CLI round trips. Nineteen existing comparison and integration tests passed. `python benchmarks/validate_clusters.py` matched SciPy on 940 merges across 100 untied matrices. The maximum height difference was 2.22 × 10^-16. The offline example merged mixed and set B at zero dissimilarity, then set A at 0.8. Verified the tutorial, Ruff and fresh warning-strict Sphinx build.

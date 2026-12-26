@@ -19,3 +19,5 @@ A post hoc fly analysis restricted both studies and their population to genes wi
 The integer and rational reference matches all raw probabilities after final rounding and all adjusted decisions for the two public policies and the coverage diagnostic. Details by family are in `benchmarks/results/exact.json`. This check addresses the shared SciPy and statsmodels dependencies of the external library comparisons.
 
 Semantic verification now records all 225 pairs at hash seeds 437, 0 and 99. The gokit column is identical for every seed. External Wang summation order accounts for changes of at most 3.33 × 10^-16 relative to the fixed seed. See `semantic_seeds.json` and `semantic_seeds.tsv`. The original unseeded reference is retained in history.
+
+`linkage.tsv` records 940 matched average-linkage merges from 100 matrices. The comparison checks sizes and child indices exactly and dissimilarities within 10^-14. All passed.

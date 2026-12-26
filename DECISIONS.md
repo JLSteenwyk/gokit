@@ -20,3 +20,7 @@
 
 - Integer two-sided summation can subtract the strictly more probable central interval by unimodality of hypergeometric weights. The subtraction precedes division, preventing loss of small tail probabilities to cancellation. Use the shorter tail for prespecified one-sided tests. Cache up to 16,384 returned probabilities and 128 denominators for canonical support widths at most 16,384.
 - Cache schema 3 protects a compact, non-executable JSON payload with a leading 32-byte SHA-256 digest. It detects accidental corruption and is disposable. A checksum attached to its own data does not authenticate origin. Full explanations rebuild from the identified sources.
+
+### Study clustering
+
+Add opt-in average linkage for bounded similarities. Exclude empty profiles from the tree, identify them explicitly in the output and preserve lexical tie ordering. Omit Resnik because 1 minus a score above one is negative. Keep the unsummarized similarity table at round-trip precision. This supports reproducible exploration across studies. Semantic clustering of GO terms with a cut threshold remains distinct and out of the publication scope.

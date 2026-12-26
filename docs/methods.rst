@@ -176,3 +176,42 @@ A termwise comparison of sets of sizes :math:`u` and :math:`v` may require
 :math:`uv` scores. Limit the semantic input lists intentionally. Item lists
 can dominate storage. The default tables omit them and replay computes
 supporting evidence on request.
+
+Clustering study profiles
+-------------------------
+
+Use ``--cluster-studies`` with ``--compare-semantic`` to write
+``study_clusters.tsv``. Specify the subset of terms, direction and
+maximum adjusted probability before interpreting the tree.
+Jaccard, Lin and Wang similarities support dissimilarity
+:math:`d(i,j)=1-s(i,j)`. Resnik can exceed one and is excluded.
+Empty profiles provide no evidence of similarity. They are listed
+separately, with status ``excluded_empty`` and no node index.
+
+The tree uses average linkage. If :math:`A` and :math:`B` merge,
+the dissimilarity of their union to a third group :math:`C` is
+
+.. math::
+
+   d(A\cup B,C) =
+   \frac{|A|\,d(A,C) + |B|\,d(B,C)}{|A|+|B|}.
+
+Each pair of original studies therefore contributes equal weight.
+At each step choose the smallest dissimilarity. Equal distances use
+the two groups' smallest study IDs in lexical order. Tied merges can
+appear in another order in other software. This procedure defines a
+descriptive hierarchy. The heights are dissimilarities and convey
+no uncertainty or significance. A tree with identical profiles may
+have zero-height merges.
+
+Read the ``leaf`` rows first. Node numbers start at zero in lexical
+study order. Each subsequent ``merge`` row points to two existing
+nodes and reports the average dissimilarity and combined study count.
+The last merge spans the nonempty profiles. With fewer than two such
+profiles, no merge is possible. The table uses the full precision of
+the saved similarity matrix, including when a legacy test is requested.
+The priority queue needs quadratic storage and at most
+:math:`O(n^2\log n)` time for :math:`n` studies after computing
+similarities. See the
+`SciPy average-linkage specification <https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.cluster.hierarchy.linkage.html>`_
+for a comparator.

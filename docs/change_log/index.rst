@@ -15,6 +15,8 @@ Change log
   tables, identical-member mappings and a signed heatmap.
 * Defined semantic set aggregation, propagated information content and
   handling of empty sets. Added independent reference checks.
+* Added optional average-linkage clustering of nonempty studies and
+  full-precision similarity tables for current workflows.
 * Added per-input and per-output checksums, effective settings, a common
   version source and a portable schema 2 manifest. Upgraded the graph cache.
 * Added public and synthetic benchmarks, a reproducible tutorial and API

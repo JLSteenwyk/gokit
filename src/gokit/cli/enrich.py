@@ -22,7 +22,7 @@ from gokit.core.semantic import (
     pairwise_semantic_summary,
 )
 from gokit.report.artifacts import OutputSet
-from gokit.report.comparison import write_comparison, write_identical_groups
+from gokit.report.comparison import write_clusters, write_comparison, write_identical_groups
 from gokit.report.parquet_writer import write_combined_parquet, write_results_parquet
 from gokit.report.writers import (
     write_combined_jsonl,
@@ -77,6 +77,11 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
         "--compare-semantic",
         action="store_true",
         help="In batch mode, compute ontology-aware pairwise similarity between enriched term sets",
+    )
+    parser.add_argument(
+        "--cluster-studies",
+        action="store_true",
+        help="Write average-linkage merges for nonempty profiles with --compare-semantic",
     )
     parser.add_argument(
         "--semantic-direction",
@@ -143,6 +148,10 @@ def _check_options(args):
         raise ValueError("Term comparison and study-heatmap require --studies")
     if args.compare_semantic and not args.studies:
         raise ValueError("--compare-semantic requires --studies")
+    if args.cluster_studies and not args.compare_semantic:
+        raise ValueError("--cluster-studies requires --compare-semantic")
+    if args.cluster_studies and args.semantic_metric == "resnik":
+        raise ValueError("--cluster-studies requires bounded similarity. Use jaccard, lin or wang")
     if "semantic-network" in plots and not args.compare_semantic:
         raise ValueError("semantic-network requires --compare-semantic")
     if args.fdr_resamples:
@@ -210,7 +219,18 @@ def _semantic(outputs, prefix, grouped, prepared: PreparedRun, args):
             and (args.semantic_min_padjsig is None or r.p_adjusted <= args.semantic_min_padjsig)
         }
         sets.append(StudyTermSet(sid, selected))
+
+    def cluster(scores):
+        if args.cluster_studies:
+            if sum(bool(s.go_ids) for s in sets) < 2:
+                print(
+                    "WARNING: fewer than two nonempty studies, no clustering merges",
+                    file=sys.stderr,
+                )
+            write_clusters(outputs.path("clusters", prefix / "study_clusters.tsv"), sets, scores)
+
     if not any(s.go_ids for s in sets):
+        cluster({})
         print("WARNING: no terms remain after semantic filtering", file=sys.stderr)
         return {}
     if not all(s.go_ids for s in sets):
@@ -233,15 +253,17 @@ def _semantic(outputs, prefix, grouped, prepared: PreparedRun, args):
         top_k=args.semantic_top_k,
     )
     summary = pairwise_semantic_summary(sets, graph.go_to_ancestors, pairwise)
+    cluster(pairwise)
+    legacy = args.test_direction.startswith("legacy") and not args.cluster_studies
     ids = list(grouped)
     write_similarity_matrix(
-        outputs.path("similarity", prefix / "semantic_similarity.tsv"), ids, pairwise
+        outputs.path("similarity", prefix / "semantic_similarity.tsv"), ids, pairwise, legacy=legacy
     )
     write_similarity_top_pairs(
-        outputs.path("term_pairs", prefix / "semantic_top_pairs.tsv"), pairs, ids
+        outputs.path("term_pairs", prefix / "semantic_top_pairs.tsv"), pairs, ids, legacy=legacy
     )
     write_semantic_pair_summary(
-        outputs.path("pairs", prefix / "semantic_pair_summary.tsv"), summary
+        outputs.path("pairs", prefix / "semantic_pair_summary.tsv"), summary, legacy=legacy
     )
     return pairwise
 
@@ -348,6 +370,7 @@ def run(args: argparse.Namespace) -> int:
         "store_items": args.store_items,
         "semantic": {
             "enabled": args.compare_semantic,
+            "clustering": "average_linkage" if args.cluster_studies else None,
             "direction": args.semantic_direction,
             "metric": args.semantic_metric,
             "namespace": args.semantic_namespace,
