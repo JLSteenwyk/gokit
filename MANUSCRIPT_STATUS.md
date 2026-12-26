@@ -6,4 +6,6 @@ The study design and sources are fixed in `benchmarks/PROTOCOL.md` and `benchmar
 
 Both named OUP journals prohibit prompt-drafted papers. Prepare a research draft with explicit disclosure for the methods/software criteria of PLOS ONE. Require the researchers to establish authorship, check contributions, validate results, review and revise the text and authorize any public archival steps separately. See the forthcoming venue memo. Include a focused integrity test as evidence for practical utility.
 
-The 35-item bibliography and citation register now include 32 DOI records, 18 matching MEDLINE records and original source checks for non-DOI items. See `paper/REFERENCE_AUDIT.md` and `paper/VENUE.md`. Final citation usage will be checked against the rendered Markdown.
+The 36-item bibliography and citation register now include 33 DOI records, 18 matching MEDLINE records and original source checks for non-DOI items. See `paper/REFERENCE_AUDIT.md` and `paper/VENUE.md`. Final citation usage will be checked against the rendered Markdown.
+
+The saved witness table and per-observation ledgers now drive `paper/scripts/evidence.py`, which exports the main table, seven supplemental tables and a traceable claims file under `paper/results/`. Use `FBgn0010097` to illustrate duplicate ancestry on the higher fly list.

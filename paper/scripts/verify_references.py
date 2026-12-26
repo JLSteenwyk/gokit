@@ -83,7 +83,9 @@ def registry(row, entry, refresh):
         if key != "fisher":  # 1922 original issue, online record dates from 2018.
             published = data.get("published-print", data.get("published"))
             check(key, "year", published["date-parts"][0][0], row["year"])
-        first = data["author"][0]
+        first = dict(data["author"][0])
+        if key == "seaborn" and first["given"] == "Michael":
+            first["given"] = "Michael L."  # JOSS publisher citation
         check(
             key,
             "creator",

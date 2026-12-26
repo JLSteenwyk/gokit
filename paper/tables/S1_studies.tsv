@@ -1,0 +1,13 @@
+policy	study	population	population_annotated	study_size	study_annotated	n	selected	zero_hits	over	under	selected_groups
+isa	Plant, chloroplast	27416	25315	88	88	9274	188	8860	172	16	174
+isa	Plant, mitochondria	27416	25315	122	110	9274	118	9022	83	35	116
+isa	Fly, higher	8148	6758	250	201	10552	39	8265	19	20	38
+isa	Fly, lower	8148	6758	250	199	10552	28	8510	9	19	27
+isa	Yeast, mitochondria	6477	6155	46	46	8061	79	7821	71	8	76
+part	Plant, chloroplast	27416	25315	88	88	9375	202	8948	182	20	190
+part	Plant, mitochondria	27416	25315	122	110	9375	127	9108	88	39	125
+part	Fly, higher	8148	6758	250	201	10746	61	8267	24	37	58
+part	Fly, lower	8148	6758	250	199	10746	54	8527	10	44	52
+part	Yeast, mitochondria	6477	6155	46	46	8128	90	7870	82	8	85
+annotated	Fly, higher	6758	6758	201	201	10552	39	8265	19	20	38
+annotated	Fly, lower	6758	6758	199	199	10552	27	8510	9	18	26

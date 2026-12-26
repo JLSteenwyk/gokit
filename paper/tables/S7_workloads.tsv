@@ -1,0 +1,8 @@
+case	depth	direct_per_gene	n_studies	parents	population	seed	study_size	terms	memberships
+batch	4.0	5.0	8	1.0	5000	491.0	250	2000	NA
+branched	6.0	7.0	4	2.0	16000	494.0	400	5000	NA
+fly	NA	NA	2	NA	8148	NA	[250, 250]	39906	317096.0
+historical	NA	8.0	3	NA	3000	427.0	240	1000	NA
+medium	4.0	5.0	1	1.0	5000	491.0	250	2000	NA
+plant	NA	NA	2	NA	27416	NA	[88, 122]	39906	707422.0
+small	2.0	3.0	1	1.0	1000	488.0	60	300	NA

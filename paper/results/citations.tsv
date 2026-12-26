@@ -34,3 +34,4 @@ pasilla	Source of processed counts and sample sheet	10.18129/B9.bioc.pasilla		20
 tair	Plant genome identifiers and TAIR	10.1002/dvg.22877	26201819	2015	The Arabidopsis information resource: Making and mining the “gold standard” annotated reference plant genome	Berardini, Tanya Z.	474--485	https://pubmed.ncbi.nlm.nih.gov/26201819/
 hunter	Matplotlib figure rendering	10.1109/MCSE.2007.55		2007	Matplotlib: A 2D Graphics Environment	Hunter, John D.	90--95	https://doi.org/10.1109/MCSE.2007.55
 ggpubfigs	Palette and theme source for pypubfigs	10.1128/MRA.00871-21	34734767	2021	ggpubfigs: Colorblind-Friendly Color Palettes and ggplot2 Graphic System Extensions for Publication-Quality Scientific Figures	Steenwyk, Jacob L.	e00871-21	https://pubmed.ncbi.nlm.nih.gov/34734767/
+seaborn	Theme engine used by pypubfigs	10.21105/joss.03021		2021	seaborn: statistical data visualization	Waskom, Michael L.	3021	https://joss.theoj.org/papers/10.21105/joss.03021

@@ -20,6 +20,7 @@ from benchlib import (
     save_json,
     sha256,
     single_thread,
+    table,
 )
 from goatools.obo_parser import GODag
 from run_public import CLI
@@ -29,7 +30,7 @@ def explain(prefix, study, term):
     return [*CLI, "explain", "--run", prefix, "--study-id", study, "--go-id", term, "--json"]
 
 
-def verify(dag, org, study, target, direct):
+def verify(dag, org, study, target, direct, paths):
     sid = study
     prefix = WORK / "runs" / "isa" / org
     row = json.loads(subprocess.check_output(explain(prefix, sid, target), env=single_thread()))
@@ -62,6 +63,21 @@ def verify(dag, org, study, target, direct):
             node = end
         if node != target:
             raise ValueError(f"Path does not explain {target}")
+    for gene, associations in sorted(witnesses.items()):
+        for term in associations:
+            chain = [term] + [end for _, _, end in row["paths"][term]]
+            paths.append(
+                [
+                    org,
+                    study,
+                    gene,
+                    target,
+                    term,
+                    len(chain) - 1,
+                    " is_a ".join(chain),
+                    " is_a ".join(dag[t].name for t in chain),
+                ]
+            )
     direct_n = sum(target in ids for ids in witnesses.values())
     return {
         "species": org,
@@ -165,7 +181,7 @@ def main():
             rank = (float(r["bh"]), float(r["p"]), r["GO"])
             if key not in top or rank < top[key]:
                 top[key] = rank
-    verified = []
+    verified, paths = [], []
     for org in PACKAGES:
         direct = defaultdict(set)
         for line in (PUBLIC / org / "direct.tsv").read_text().splitlines():
@@ -173,10 +189,15 @@ def main():
             direct[gene].update(dag[t].id for t in terms.split(";") if t in dag)
         for (label, study), (_, _, term) in sorted(top.items()):
             if label == org:
-                r = verify(dag, org, study, term, direct)
+                r = verify(dag, org, study, term, direct, paths)
                 print(org, study, term, r["direct"], r["inherited_only"], flush=True)
                 verified.append(r)
     report = {"replays": verified, "input_substitution": substitute(top["fly", "higher"][2])}
+    with table(
+        RESULTS / "paths.tsv",
+        ["species", "study", "gene", "target", "source", "steps", "go_path", "name_path"],
+    ) as f:
+        f.writerows(paths)
     save_json(RESULTS / "traceability.json", report)
 
 

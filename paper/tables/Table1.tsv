@@ -1,0 +1,6 @@
+study	population	study_size	n	zero_hits	over	under	selected_groups
+Fly, higher	8148	250	10552	8265	19	20	38
+Fly, lower	8148	250	10552	8510	9	19	27
+Plant, chloroplast	27416	88	9274	8860	172	16	174
+Plant, mitochondria	27416	122	9274	9022	83	35	116
+Yeast, mitochondria	6477	46	8061	7821	71	8	76

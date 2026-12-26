@@ -94,3 +94,7 @@ Reviewed the software and AI policies of the candidate journals and the GO attri
 ### Independent exact reference
 
 `python benchmarks/audit_exact.py` enumerated 396,248 support points in 3,328 distinct margin combinations using binomial coefficients from scratch. Every rounded two-sided probability and decision agreed in 117,187 rows over 12 families. The largest discrepancy from the rational BH envelope was 1.1102230246251565e-16 in absolute value. The standalone audit avoids the production recurrence, SciPy and GOATOOLS.
+
+### Manuscript evidence and witnesses
+
+Replayed all five selected terms and recorded every gene and source term with a typed path in `benchmarks/results/paths.tsv`. There were 251 sources across 240 counted hits. `python -W error paper/scripts/evidence.py` independently aggregated the paired results, signed label sets, trial summaries, Monte Carlo errors, Wilson intervals, timing distributions and replay counts. The 2,326 Fisher table instances include 2,324 distinct tables. Twelve R two-sided sums exceeded one by one binary64 step, preserved verbatim. The reference audit also checks the Seaborn paper because pypubfigs uses its theme function.

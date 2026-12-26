@@ -1,0 +1,221 @@
+key	value	source	derivation
+fisher	6978	fisher.tsv	Number of results per reference
+r_high	12	fisher.tsv	R sum one ULP above 1
+fisher_error	1.5543122344752192e-15	fisher.tsv	Maximum absolute discrepancy
+boundary	2	fisher.tsv	Raw cutoff mismatches per reference
+tables	2324	fisher.tsv	Distinct contingency tables
+table_inputs	2326	fisher.tsv	Table instances including repeats
+corrections	5805	corrections.tsv	Number of results per reference
+corrections_error	4.440892098500626e-16	corrections.tsv	Maximum absolute discrepancy
+semantic	225	semantic.tsv	All metric and term-set pairs
+semantic_error	4.440892098500626e-16	semantic.tsv	Maximum absolute discrepancy
+tests	155	tests.tsv	Passing tests per interpreter
+test_versions	5	tests.tsv	Distinct interpreter runs
+coverage	94.45	tests.tsv	Minimum overall line coverage
+critical	92.95	tests.tsv	Minimum module coverage
+distinct_margins	3328	exact.json	Full enumeration, all policies and filters
+support_points	396248	exact.json	Full enumeration, all policies and filters
+max_abs_bh	1.1102230246251565e-16	exact.json	Full enumeration, all policies and filters
+rational_decision_matches	117187	exact.json	Full enumeration, all policies and filters
+public	96083	public.tsv.gz	Paired rows over both propagation policies
+restricted	21104	coverage.tsv.gz	Annotated-only analysis
+public_error	1.5543122344752192e-15	public.tsv.gz	Maximum absolute error in raw or adjusted values
+go_active_terms	39906	public_inputs.json	GO.db derived graph
+go_isa	61720	public_inputs.json	GO.db derived graph
+go_part_of	6598	public_inputs.json	GO.db derived graph
+go_alt_ids	3324	public_inputs.json	GO.db derived graph
+go_obsolete_ids	8581	public_inputs.json	GO.db derived graph
+fly_original_genes	14599	public_inputs.json	Fly original_genes
+fly_population	8148	public_inputs.json	Fly population
+fly_annotated	6758	public_inputs.json	Fly annotated
+fly_missing_gene_ids	667	public_inputs.json	Fly missing_gene_ids
+isa_n	47713	public.tsv.gz	isa sum of study n
+isa_zero_hits	42478	public.tsv.gz	isa sum of study zero_hits
+isa_selected	452	public.tsv.gz	isa sum of study selected
+isa_over	354	public.tsv.gz	isa sum of study over
+isa_under	98	public.tsv.gz	isa sum of study under
+isa_selected_groups	431	public.tsv.gz	isa sum of study selected_groups
+part_n	48370	public.tsv.gz	part sum of study n
+part_zero_hits	42720	public.tsv.gz	part sum of study zero_hits
+part_selected	534	public.tsv.gz	part sum of study selected
+part_over	386	public.tsv.gz	part sum of study over
+part_under	148	public.tsv.gz	part sum of study under
+part_selected_groups	510	public.tsv.gz	part sum of study selected_groups
+studies	5	public.tsv.gz	Primary species–study pairs
+both	445	public.tsv.gz	Signed changes both
+isa_only	7	public.tsv.gz	Signed changes isa_only
+part_only	89	public.tsv.gz	Signed changes part_only
+mito_shared	37	public.tsv.gz	Intersection of overrepresented IDs
+expanded_overlap	5	public.json	Fly positive sets, is_a
+expanded_union	56	public.json	Fly positive sets, is_a
+jaccard	0.08928571428571429	public.json	Fly positive sets, is_a
+shared_over	1	public.json	Fly positive sets, is_a
+higher_isa_n	250	public.tsv.gz	fly_higher
+higher_isa_0032991_q	4.570711321134824e-08	public.tsv.gz	fly_higher GO:0032991
+higher_isa_0005615_q	0.0007822750512715962	public.tsv.gz	fly_higher GO:0005615
+higher_isa_0071840_q	1.0	public.tsv.gz	fly_higher GO:0071840
+higher_annotated_n	201	coverage.tsv.gz	fly_higher
+higher_annotated_0032991_q	7.658693301115651e-08	coverage.tsv.gz	fly_higher GO:0032991
+higher_annotated_0005615_q	0.0004665249236012035	coverage.tsv.gz	fly_higher GO:0005615
+higher_annotated_0071840_q	1.0	coverage.tsv.gz	fly_higher GO:0071840
+lower_isa_n	250	public.tsv.gz	fly_lower
+lower_isa_0032991_q	9.425649834799392e-16	public.tsv.gz	fly_lower GO:0032991
+lower_isa_0005615_q	3.309392045501242e-07	public.tsv.gz	fly_lower GO:0005615
+lower_isa_0071840_q	0.030081565823055663	public.tsv.gz	fly_lower GO:0071840
+lower_annotated_n	199	coverage.tsv.gz	fly_lower
+lower_annotated_0032991_q	1.7390810229915931e-15	coverage.tsv.gz	fly_lower GO:0032991
+lower_annotated_0005615_q	8.639095163485437e-08	coverage.tsv.gz	fly_lower GO:0005615
+lower_annotated_0071840_q	0.0648436291128183	coverage.tsv.gz	fly_lower GO:0071840
+coverage_shared	66	coverage.tsv.gz + public.tsv.gz	Intersection of signed findings across backgrounds
+fly_selections	67	public.tsv.gz	Both lists
+witnesses	251	paths.tsv	Study, gene and source term tuples
+swap_rows	21104	traceability.json + public.tsv.gz	Original and changed tables have same hash
+fly_higher_direct	2	traceability.json	fly_higher GO:0032991
+fly_higher_inherited_only	20	traceability.json	fly_higher GO:0032991
+fly_higher_expected	65.04663721158566	traceability.json	fly_higher GO:0032991
+fly_higher_study_hits	22	traceability.json	fly_higher GO:0032991
+fly_higher_population_hits	2120	traceability.json	fly_higher GO:0032991
+fly_higher_family	10552	traceability.json	fly_higher GO:0032991
+fly_higher_fold	0.3382188679245283	traceability.json	fly_higher GO:0032991
+fly_higher_bh	4.570711321134824e-08	traceability.json	fly_higher GO:0032991
+fly_higher_p	4.3316066348889535e-12	traceability.json	fly_higher GO:0032991
+fly_lower_direct	0	traceability.json	fly_lower GO:0032991
+fly_lower_inherited_only	11	traceability.json	fly_lower GO:0032991
+fly_lower_expected	65.04663721158566	traceability.json	fly_lower GO:0032991
+fly_lower_study_hits	11	traceability.json	fly_lower GO:0032991
+fly_lower_population_hits	2120	traceability.json	fly_lower GO:0032991
+fly_lower_family	10552	traceability.json	fly_lower GO:0032991
+fly_lower_fold	0.16910943396226416	traceability.json	fly_lower GO:0032991
+fly_lower_bh	9.425649834799392e-16	traceability.json	fly_lower GO:0032991
+fly_lower_p	8.932571867702229e-20	traceability.json	fly_lower GO:0032991
+direct	209	traceability.json	Total for five replayed rows
+inherited_only	31	traceability.json	Total for five replayed rows
+nonempty_paths	41	traceability.json	Total for five replayed rows
+study_hits	240	traceability.json	Total for five replayed rows
+sparse_both_any	0.0248	simulation.tsv.gz	sparse both any
+sparse_both_events	124	simulation.tsv.gz	sparse both events
+sparse_both_replicates	5000	simulation.tsv.gz	sparse both replicates
+sparse_both_fdr	0.0248	simulation.tsv.gz	sparse both fdr
+sparse_both_ci_low	0.020840470557508064	simulation.tsv.gz	sparse both ci_low
+sparse_both_ci_high	0.029489153371074234	simulation.tsv.gz	sparse both ci_high
+null_both_any	0.042	simulation.tsv.gz	null both any
+null_both_events	210	simulation.tsv.gz	null both events
+null_both_replicates	5000	simulation.tsv.gz	null both replicates
+null_both_fdr	0.042	simulation.tsv.gz	null both fdr
+null_both_ci_low	0.03678268629468601	simulation.tsv.gz	null both ci_low
+null_both_ci_high	0.04792052868698633	simulation.tsv.gz	null both ci_high
+null_legacy_any	0.0672	simulation.tsv.gz	null legacy any
+null_legacy_events	336	simulation.tsv.gz	null legacy events
+null_legacy_replicates	5000	simulation.tsv.gz	null legacy replicates
+null_legacy_fdr	0.0672	simulation.tsv.gz	null legacy fdr
+null_legacy_ci_low	0.060587252460472134	simulation.tsv.gz	null legacy ci_low
+null_legacy_ci_high	0.07447727034316931	simulation.tsv.gz	null legacy ci_high
+dense_both_any	0.0382	simulation.tsv.gz	dense both any
+dense_both_events	191	simulation.tsv.gz	dense both events
+dense_both_replicates	5000	simulation.tsv.gz	dense both replicates
+dense_both_fdr	0.0382	simulation.tsv.gz	dense both fdr
+dense_both_ci_low	0.033231777279803	simulation.tsv.gz	dense both ci_low
+dense_both_ci_high	0.04387727223665177	simulation.tsv.gz	dense both ci_high
+signal_both_any	1.0	simulation.tsv.gz	signal both any
+signal_both_events	5000	simulation.tsv.gz	signal both events
+signal_both_replicates	5000	simulation.tsv.gz	signal both replicates
+signal_both_power	0.9541200000000001	simulation.tsv.gz	signal both power
+signal_both_power_mcse	0.0013434902728425852	simulation.tsv.gz	signal both power_mcse
+signal_both_fdr	0.037004999999999996	simulation.tsv.gz	signal both fdr
+signal_both_ci_low	0.9992322980549431	simulation.tsv.gz	signal both ci_low
+signal_both_ci_high	1.0	simulation.tsv.gz	signal both ci_high
+small_both_any	0.9852	simulation.tsv.gz	small both any
+small_both_events	4926	simulation.tsv.gz	small both events
+small_both_replicates	5000	simulation.tsv.gz	small both replicates
+small_both_power	0.6706799999999999	simulation.tsv.gz	small both power
+small_both_power_mcse	0.0033936368211956378	simulation.tsv.gz	small both power_mcse
+small_both_fdr	0.03532793650793651	simulation.tsv.gz	small both fdr
+small_both_ci_low	0.981461121348408	simulation.tsv.gz	small both ci_low
+small_both_ci_high	0.9881939006841086	simulation.tsv.gz	small both ci_high
+large_both_any	1.0	simulation.tsv.gz	large both any
+large_both_events	5000	simulation.tsv.gz	large both events
+large_both_replicates	5000	simulation.tsv.gz	large both replicates
+large_both_power	0.99916	simulation.tsv.gz	large both power
+large_both_power_mcse	0.00018293598091852488	simulation.tsv.gz	large both power_mcse
+large_both_fdr	0.03882730158730159	simulation.tsv.gz	large both fdr
+large_both_ci_low	0.9992322980549431	simulation.tsv.gz	large both ci_low
+large_both_ci_high	1.0	simulation.tsv.gz	large both ci_high
+random_loss_both_any	0.9626	simulation.tsv.gz	random_loss both any
+random_loss_both_events	4813	simulation.tsv.gz	random_loss both events
+random_loss_both_replicates	5000	simulation.tsv.gz	random_loss both replicates
+random_loss_both_power	0.57924	simulation.tsv.gz	random_loss both power
+random_loss_both_power_mcse	0.0036037205552550927	simulation.tsv.gz	random_loss both power_mcse
+random_loss_both_fdr	0.03658357142857143	simulation.tsv.gz	random_loss both fdr
+random_loss_both_ci_low	0.9569756727532717	simulation.tsv.gz	random_loss both ci_low
+random_loss_both_ci_high	0.9675140494071617	simulation.tsv.gz	random_loss both ci_high
+study_loss_both_any	1.0	simulation.tsv.gz	study_loss both any
+study_loss_both_events	5000	simulation.tsv.gz	study_loss both events
+study_loss_both_replicates	5000	simulation.tsv.gz	study_loss both replicates
+study_loss_both_fdr	1.0	simulation.tsv.gz	study_loss both fdr
+study_loss_both_ci_low	0.9992322980549431	simulation.tsv.gz	study_loss both ci_low
+study_loss_both_ci_high	1.0	simulation.tsv.gz	study_loss both ci_high
+background_both_any	1.0	simulation.tsv.gz	background both any
+background_both_events	5000	simulation.tsv.gz	background both events
+background_both_replicates	5000	simulation.tsv.gz	background both replicates
+background_both_fdr	1.0	simulation.tsv.gz	background both fdr
+background_both_ci_low	0.9992322980549431	simulation.tsv.gz	background both ci_low
+background_both_ci_high	1.0	simulation.tsv.gz	background both ci_high
+fly_null_both_any	0.006	simulation.tsv.gz	fly_null both any
+fly_null_both_events	6	simulation.tsv.gz	fly_null both events
+fly_null_both_replicates	1000	simulation.tsv.gz	fly_null both replicates
+fly_null_both_fdr	0.006	simulation.tsv.gz	fly_null both fdr
+fly_null_both_ci_low	0.0027526691418763736	simulation.tsv.gz	fly_null both ci_low
+fly_null_both_ci_high	0.01302816824185209	simulation.tsv.gz	fly_null both ci_high
+simulation_rows	91000	simulation.tsv.gz	Study and rule pairs
+simulation_seed	172935	simulation.json	Root random seed
+illustration_both	0	simulation.json	Rejected samples of size 4
+illustration_legacy	30	simulation.json	Rejected samples of size 4
+illustration_total	495	simulation.json	Choose 4 from 12
+small_cold_elapsed_s	0.2131570167839527	performance.tsv	small/cold median elapsed_s
+small_cold_peak_mib	22.5	performance.tsv	small/cold median peak_mib
+fly_warm_elapsed_s	2.861189777031541	performance.tsv	fly/warm median elapsed_s
+fly_warm_peak_mib	135.5546875	performance.tsv	fly/warm median peak_mib
+plant_warm_elapsed_s	3.7192093981429935	performance.tsv	plant/warm median elapsed_s
+plant_warm_peak_mib	183.50390625	performance.tsv	plant/warm median peak_mib
+branched_cold_elapsed_s	4.859179774299264	performance.tsv	branched/cold median elapsed_s
+branched_cold_peak_mib	150.6015625	performance.tsv	branched/cold median peak_mib
+fly_items_elapsed_s	1.3843845268711448	performance.tsv	fly/items median elapsed_s
+fly_items_peak_mib	115.59375	performance.tsv	fly/items median peak_mib
+batch_cold_elapsed_s	0.9789936123415828	performance.tsv	batch/cold median elapsed_s
+batch_cold_peak_mib	39.0	performance.tsv	batch/cold median peak_mib
+medium_warm_elapsed_s	0.6230120081454515	performance.tsv	medium/warm median elapsed_s
+medium_warm_peak_mib	37.5	performance.tsv	medium/warm median peak_mib
+batch_warm_elapsed_s	1.0265921000391245	performance.tsv	batch/warm median elapsed_s
+batch_warm_peak_mib	36.0	performance.tsv	batch/warm median peak_mib
+historical_upstream_elapsed_s	5.170453609898686	performance.tsv	historical/upstream median elapsed_s
+historical_upstream_peak_mib	19.5	performance.tsv	historical/upstream median peak_mib
+plant_goatools_elapsed_s	3.6505563482642174	performance.tsv	plant/goatools median elapsed_s
+plant_goatools_peak_mib	373.5546875	performance.tsv	plant/goatools median peak_mib
+plant_items_elapsed_s	2.452305427752435	performance.tsv	plant/items median elapsed_s
+plant_items_peak_mib	206.51171875	performance.tsv	plant/items median peak_mib
+fly_counts_elapsed_s	0.5785033218562603	performance.tsv	fly/counts median elapsed_s
+fly_counts_peak_mib	83.3828125	performance.tsv	fly/counts median peak_mib
+plant_cold_elapsed_s	5.316752333194017	performance.tsv	plant/cold median elapsed_s
+plant_cold_peak_mib	158.484375	performance.tsv	plant/cold median peak_mib
+fly_goatools_elapsed_s	3.9784662192687392	performance.tsv	fly/goatools median elapsed_s
+fly_goatools_peak_mib	304.81640625	performance.tsv	fly/goatools median peak_mib
+small_warm_elapsed_s	0.20286357030272484	performance.tsv	small/warm median elapsed_s
+small_warm_peak_mib	21.0	performance.tsv	small/warm median peak_mib
+branched_warm_elapsed_s	4.413243351504207	performance.tsv	branched/warm median elapsed_s
+branched_warm_peak_mib	154.55078125	performance.tsv	branched/warm median peak_mib
+medium_cold_elapsed_s	0.5178066128864884	performance.tsv	medium/cold median elapsed_s
+medium_cold_peak_mib	37.5	performance.tsv	medium/cold median peak_mib
+fly_cold_elapsed_s	4.251366077922285	performance.tsv	fly/cold median elapsed_s
+fly_cold_peak_mib	114.671875	performance.tsv	fly/cold median peak_mib
+historical_legacy_elapsed_s	0.0670403428375721	performance.tsv	historical/legacy median elapsed_s
+historical_legacy_peak_mib	19.5	performance.tsv	historical/legacy median peak_mib
+plant_counts_elapsed_s	0.8125462345778942	performance.tsv	plant/counts median elapsed_s
+plant_counts_peak_mib	135.98828125	performance.tsv	plant/counts median peak_mib
+timings	140	performance.tsv	Fresh processes
+conditions	20	performance.tsv	Distinct workload–mode pairs
+reps	7	performance.tsv	Replicates per workload–mode pair
+slower	2	performance.tsv	Median warm cache slower than median cold
+cache_pairs	6	performance.tsv	Paired CLI workloads
+timing_processor	AMD Ryzen Threadripper PRO 7995WX 96-Cores	performance.json	Host metadata
+timing_revision	b93c304084e30fbdee004ef62a1ed5c75d540e0c	performance.json	Host metadata
+timing_python	3.10.13	performance.json	Host metadata
