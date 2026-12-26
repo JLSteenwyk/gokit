@@ -32,3 +32,7 @@ Keep the existing local-ID default for GAF and GPAD 1.x for compatibility. Repor
 ### Integer inputs and adjustment precision
 
 Use the integer index protocol at the public Fisher boundary. This converts fixed-width scalars before subtraction, caching and combinatorial arithmetic while rejecting fractional counts. Convert probability scalars to binary64 before adjustment products. This does not recover information lost to rounding before analysis. The ordinary command-line data already use these representations.
+
+### Reviewing reproducibility
+
+Preserve all unrounded external results. At a fixed Python hash seed, GOATOOLS can sum a shared set in two orders. Confirmed with repeated construction at seed 0. Require exact equality of the primary file, all gokit results and all non-Wang values. Separately verify reference rounding in the auxiliary seeds, with a record of every changed value and an independent reconstruction of summary fields and digests. Avoid assuming the number of changed cells is fixed. Rerun comparison on exact, changed and deliberately corrupted data. Check paired simulation differences using a separate R calculation.

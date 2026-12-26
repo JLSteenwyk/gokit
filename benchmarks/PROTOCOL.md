@@ -79,3 +79,9 @@ Report medians separately. Do not pool observations across revisions or infer ca
 ### Annotation reader follow-up
 
 This exploratory check arose during review because the public SQLite files omit qualifiers. Compare all recorded memberships and a fixed evidence inclusion/exclusion pair in two [external excerpts](DATA.md#external-annotation-reader-checks). In a separate GO Consortium challenge file for each of GAF and GPAD, isolate explicit negations from overlapping positive rows. Record the headers, row counts, filtering outcomes and membership digests. Preserve reference header diagnostics. Keep these inputs separate from the five biological analyses.
+
+## Review amendments to verification
+
+Follow-up on the second fresh checkout showed that hash seed 0 by itself does not fix the order of GOATOOLS sums. The [reconstruction audit](replication/README.md) preserves all six auxiliary differences. Keep the primary comparisons and every gokit column exact. Check secondary Wang scores against the 2 × 10⁻¹² agreement requirement and enforce the additional 2 × 10⁻¹⁵ reference-drift bound. Confirm that all reported summaries, error fields and hashes are regenerated from each run's observations. Leave the recorded column unmodified. These safeguards were developed after observing the discrepancy.
+
+For the repeated synthetic outcomes, calculate exploratory within-replicate differences between rules for each of the three global nulls and between full and randomly thinned signal designs. Use the replicated difference itself to estimate the Monte Carlo standard error. Check all reported simulation outcomes and paired contrasts in base R. These quantify simulation precision, with no inference about the effect size in any organism.
