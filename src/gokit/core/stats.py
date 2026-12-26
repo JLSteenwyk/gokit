@@ -2,18 +2,45 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
 from math import comb
 
 
-def _hypergeom_pmf(*, pop_n: int, pop_count: int, study_n: int, k: int) -> float:
-    denom = comb(pop_n, study_n)
-    if denom == 0:
+@lru_cache(maxsize=32)
+def _study_draws(pop_n: int, study_n: int) -> int:
+    """Number of possible studies. One value serves every term in a study."""
+    return comb(pop_n, study_n)
+
+
+def _hypergeom_sum(*, pop_n: int, pop_count: int, study_n: int, first_k: int, last_k: int) -> float:
+    """Add the probabilities of first_k to last_k annotated study genes, in that order.
+
+    Exact integers give each probability, and each one is derived from the one before it.
+    This is much cheaper than new binomial coefficients and gives the same floats.
+    """
+    draws = _study_draws(pop_n, study_n)
+    if draws == 0:
         return 0.0
-    left = comb(pop_count, k)
-    right = comb(pop_n - pop_count, study_n - k)
-    return (left * right) / denom
+
+    other_n = pop_n - pop_count
+    # Fewer annotated genes than this are impossible and have probability 0.
+    first_k = max(first_k, study_n - other_n)
+    ways = comb(pop_count, first_k) * comb(other_n, study_n - first_k)
+    total = 0.0
+    for k in range(first_k, last_k + 1):
+        prob = ways / draws
+        up = (pop_count - k) * (study_n - k)
+        down = (k + 1) * (other_n - study_n + k + 1)
+        # Past the peak the terms only shrink, so once one is lost to rounding, all are.
+        if up <= down and total + prob == total:
+            break
+        total += prob
+        ways = ways * up // down
+    return min(max(total, 0.0), 1.0)
 
 
+# Many GO terms in a study share the same counts, so both tails keep recent results.
+@lru_cache(maxsize=65536)
 def fisher_right_tail(*, pop_n: int, pop_count: int, study_n: int, study_count: int) -> float:
     if pop_n <= 0 or study_n <= 0:
         return 1.0
@@ -24,12 +51,12 @@ def fisher_right_tail(*, pop_n: int, pop_count: int, study_n: int, study_count: 
     if study_count > max_k:
         return 1.0
 
-    p = 0.0
-    for k in range(study_count, max_k + 1):
-        p += _hypergeom_pmf(pop_n=pop_n, pop_count=pop_count, study_n=study_n, k=k)
-    return min(max(p, 0.0), 1.0)
+    return _hypergeom_sum(
+        pop_n=pop_n, pop_count=pop_count, study_n=study_n, first_k=study_count, last_k=max_k
+    )
 
 
+@lru_cache(maxsize=65536)
 def fisher_left_tail(*, pop_n: int, pop_count: int, study_n: int, study_count: int) -> float:
     if pop_n <= 0 or study_n <= 0:
         return 1.0
@@ -43,10 +70,9 @@ def fisher_left_tail(*, pop_n: int, pop_count: int, study_n: int, study_count: i
     if study_count >= max_k:
         return 1.0
 
-    p = 0.0
-    for k in range(min_k, study_count + 1):
-        p += _hypergeom_pmf(pop_n=pop_n, pop_count=pop_count, study_n=study_n, k=k)
-    return min(max(p, 0.0), 1.0)
+    return _hypergeom_sum(
+        pop_n=pop_n, pop_count=pop_count, study_n=study_n, first_k=min_k, last_k=study_count
+    )
 
 
 def bh_adjust(pvalues: list[float]) -> list[float]:
