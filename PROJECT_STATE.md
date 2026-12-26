@@ -4,4 +4,4 @@ Local branch `research/reproducible-enrichment` from [05ab697](https://github.co
 
 ## Current milestone
 
-Phases 1–6 have been implemented and measured, including the public comparisons and the substitution test. Phase 7 has a working example and clean Sphinx build. Finish packaging and the interpreter matrix, then the quantitative manuscript, citation checks, clean reproduction and critical review. Check `git status`, `TODO.md`, `WORKLOG.md` and the benchmark and manuscript logs to resume.
+Phases 1–7 are implemented, measured and tested locally. Underway are the quantitative manuscript, citation checks, clean reproduction and critical review. Check `git status`, `TODO.md`, `WORKLOG.md` and the benchmark and manuscript logs to resume.

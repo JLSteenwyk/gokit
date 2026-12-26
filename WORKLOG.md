@@ -78,3 +78,7 @@ Explanations now verify alternative, family, namespace, ID policy, input format 
 ### Seven-block measurement and tutorial
 
 `python benchmarks/run_performance.py --out benchmark_results/measure` completed 140 measurements on b93c304. Verified seven different hash seeds and one result hash per condition independently of the harness. Copied the raw TSV and machine record to `benchmarks/results/`. Tested the complete offline tutorial and inspected the heatmap. Sphinx first flagged two section transitions and two short underlines. After correcting the source, `.venv-docs/bin/sphinx-build -E -W --keep-going docs /tmp/gokit-html` passed. Added a parser-generated command reference, Python API, equations, migration guide and coverage and background troubleshooting.
+
+### Interpreter and package checks
+
+Ran `python tools/test_interpreters.py .venv/bin/python .venv-test-*/bin/python` with isolated temporary directories and warnings raised as errors. All five Python versions passed all 155 tests. See `benchmarks/results/tests.tsv` for measured module coverage. Built both distributions, validated the citation file and distribution metadata, installed the wheel separately and ran the tutorial from the unpacked sdist. Added independent references, wheel and strict docs jobs to CI. Checks are local. No hosted CI or public release was triggered.

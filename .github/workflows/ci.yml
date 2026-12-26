@@ -4,115 +4,99 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  MPLBACKEND: Agg
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+
 jobs:
-  test-fast:
+  tests:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
-
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-
-      - name: Install
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .[dev]
-
-      - name: Ruff
-        run: ruff check src tests
-
-      - name: Pytest
-        env:
-          PYTHONPATH: src
-        run: pytest
-
-  test-full:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .[dev,plot]
-
-      - name: Full test with coverage
-        env:
-          PYTHONPATH: src
-        run: pytest --cov=src/gokit --cov-report=xml
-
-      - name: Upload coverage artifact
+          python-version: "${{ matrix.python-version }}"
+      - name: Install with optional readers
+        run: python -m pip install -e '.[dev,io]'
+      - name: Lint
+        run: ruff check src tests benchmarks/*.py tools/test_interpreters.py
+      - name: Unit, regression, property and coverage checks
+        run: python tools/test_interpreters.py
+      - name: Keep test and coverage results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-xml
-          path: coverage.xml
+          name: tests-${{ matrix.python-version }}
+          path: |
+            benchmark_results/tests/*/test.log
+            benchmark_results/tests/*/junit.xml
+            benchmark_results/tests/*/coverage.json
+            benchmark_results/tests/matrix.tsv
+
+  references:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install independent reference engines
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y r-base-core
+          python -m pip install -r benchmarks/requirements.txt -e .
+      - name: Reference agreement and cold/warm reproducibility
+        run: |
+          python benchmarks/validate_numeric.py --out benchmark_results/reference
+          python benchmarks/validate_semantic.py --out benchmark_results/reference
+          python benchmarks/run_performance.py --smoke --reps 2
+
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and validate local artifacts
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+          python -m pip install dist/*.whl
+          python -m pip check
+      - name: Run offline walkthrough with installed console scripts
+        run: |
+          gokit --version
+          gk_explain --help
+          bash examples/mini/run.sh
+          python -c 'import json; assert json.load(open("benchmark_results/tutorial/assembly.json"))["verification"] == "replayed"'
 
   docs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-
-      - name: Build docs
+          python-version: "3.12"
+      - name: Build fresh site
         run: |
           python -m pip install -r docs/requirements.txt
-          make -C docs html
-
+          sphinx-build -E -W --keep-going docs build/site
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages
-          folder: docs/_build/html
-
-  plot-test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .[dev,plot]
-
-      - name: Plot smoke
-        env:
-          PYTHONPATH: src
-        run: |
-          python -m gokit.cli.main plot \
-            --input tests/golden/batch/expected/all_studies.tsv \
-            --study-id study_a \
-            --kind term-bar \
-            --out /tmp/term_bar.png
-          python -m gokit.cli.main plot \
-            --input tests/golden/batch/expected/semantic_similarity.tsv \
-            --kind semantic-network \
-            --out /tmp/semantic_network.png
+          folder: build/site

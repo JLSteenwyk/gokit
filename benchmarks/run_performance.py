@@ -14,7 +14,7 @@ import sys
 import tempfile
 from collections import defaultdict
 from datetime import datetime, timezone
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from statistics import median, quantiles
 
@@ -248,6 +248,13 @@ def describe(rows):
     return out
 
 
+def installed(name):
+    try:
+        return version(name)
+    except PackageNotFoundError:
+        return None
+
+
 def machine():
     cpu = platform.processor()
     if Path("/proc/cpuinfo").exists():
@@ -268,7 +275,7 @@ def machine():
         "upstream": UPSTREAM,
         "started": datetime.now(timezone.utc).isoformat(),
         "versions": {
-            name: version(name) for name in ["gokit", "goatools", "numpy", "scipy", "statsmodels"]
+            name: installed(name) for name in ["gokit", "goatools", "numpy", "scipy", "statsmodels"]
         },
         "one_thread": [
             "OPENBLAS_NUM_THREADS",
