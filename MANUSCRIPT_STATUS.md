@@ -1,17 +1,12 @@
 # Manuscript status
 
-Working question: can an analyst reproduce each reported count, probability and adjustment from a batch run? The manuscript will use measured results and a worked public example. Authorship, affiliations, disclosures, journal submission and public release are for the maintainer.
+**gokit traces Gene Ontology enrichment results to genes and annotation paths** is a complete local research draft. The scientific question is whether a collaborator can reconstruct a selected term, its adjustment family, genes and inherited assignments. The article distinguishes the existing package from the current development revision.
 
-The study design and sources are fixed in `benchmarks/PROTOCOL.md` and `benchmarks/DATA.md`. Show the five-study comparison and edge-sensitivity results, including the obsolete yeast assignment, differences in fly annotation coverage and lack of orthology inference. Use the explicit selected-tail counterexample, GOATOOLS reproducibility statistics and an actual replay. Simulation, unprofiled runtime and replay evidence are saved in `benchmarks/results`.
+- [Reading PDF](paper/manuscript.pdf) with eight pages, 2,330 words excluding headings, legends and references, including a 185-word abstract. [Editable DOCX](paper/manuscript.docx) rendered in 18 double-spaced review pages with continuous body line numbers. Native equations, a table and all three embedded figures were checked.
+- [Markdown](paper/manuscript.md), [LaTeX](paper/manuscript.tex), [BibTeX](paper/references.bib), [supporting methods](paper/supplementary/README.md), [table workbook](paper/tables/gokit-tables.xlsx) and [individual figure files](paper/figures/). Three graphics are available as PDF, SVG, PNG and 600 dpi RGB TIFF. Table 1 and nine supporting table files include paired contrasts and all three timing series.
+- The [evidence checks](paper/scripts/evidence.py) verify 249 measured or derived values. The [numerical ledger](paper/results/manuscript_values.tsv) records 91 substitutions in the article. The workbook was read back independently against all 2,351 source cells. [Reference checks](paper/REFERENCE_AUDIT.md) include 36 cited works, 33 DOI registrations and 18 independent MEDLINE records.
+- [Rebuild instructions](paper/README.md) identify software, source data, documentation and the editable text template. Edit `paper/scripts/manuscript.md.in` before rebuilding. Keep human changes in a separate copy of the Word manuscript to prevent overwrite.
 
-Both named OUP journals prohibit prompt-drafted papers. Prepare a research draft with explicit disclosure for the methods/software criteria of PLOS ONE. Require the researchers to establish authorship, check contributions, validate results, review and revise the text and authorize any public archival steps separately. See the forthcoming venue memo. Include a focused integrity test as evidence for practical utility.
+## Before any submission
 
-The 36-item bibliography and citation register now include 33 DOI records, 18 matching MEDLINE records and original source checks for non-DOI items. See `paper/REFERENCE_AUDIT.md` and `paper/VENUE.md`. Final citation usage will be checked against the rendered Markdown.
-
-The saved witness table and per-observation ledgers now drive `paper/scripts/evidence.py`, which exports the main table, seven supplemental tables and a traceable claims file under `paper/results/`. Use `FBgn0010097` to illustrate duplicate ancestry on the higher fly list.
-
-Three figures now cover the path and biological example, the statistical diagnostic and simulations, and timing with peak RSS. Checked rendered PDFs, embedded Arial fonts, RGB TIFF sizes and 600 dpi resolution. The script enforces full inclusion of timing replicates.
-
-The first full research draft is available in `paper/manuscript.pdf` and `paper/manuscript.docx`. Its [supporting methods](paper/supplementary/README.md) accompany all seven supplemental tables. Human review and public archival are pending. A clean run matched 18 scientific files after the semantic reference correction. Repeat the complete driver after final scientific and technical review.
-
-Added the validated clustering option to the implementation and supplemental comparison. Rebuild the rendered documents after final checks. The reproduction driver now compares 19 generated files.
+[The venue assessment](paper/VENUE.md) considers PLOS ONE conditionally. The researchers must evaluate the science, revise the interpretation, confirm authorship, affiliations, contributions, financial support, competing interests and disclosure, and agree on maintenance and archiving. The two Oxford journals considered have restrictions on prompt-drafted papers. Do not present this file as a human-authored or submission-approved manuscript. No code or data were submitted or published. A public deposit and a submission require separate explicit approval.

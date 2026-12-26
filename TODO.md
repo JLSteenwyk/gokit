@@ -1,12 +1,15 @@
 # Work queue
 
-- [x] Check revision, run baseline, reproduce probes, profile the study loop.
-- [x] Review repository, primary literature and competing workflows.
-- [x] Identify a publication milestone and define acceptance tests.
-- [x] Correct parsing, ontology semantics, inference and semantic aggregation.
-- [x] Share diagnostics, capture provenance, explain rows and compare studies.
-- [x] Verify numerical agreement and measure runtime and memory.
-- [x] Reproduce public examples and generate figures.
-- [x] Exercise packaging, CI, documentation and clean installation.
-- [x] Write the manuscript and check citations, numbers and reproduction.
-- [ ] Review the work from four perspectives and resolve findings.
+- [x] Check upstream revision, characterize the baseline, reproduce probes and profile.
+- [x] Review primary literature, alternatives, limitations and repository history.
+- [x] Define a scoped roadmap with acceptance criteria.
+- [x] Correct parsing, ontology semantics, inference, provenance and semantic aggregation.
+- [x] Implement shared diagnostics, replay, directional comparison, exact grouping and study clustering.
+- [x] Verify probabilities, corrections, readers and similarity against independent calculations.
+- [x] Complete the public examples, simulations, profiling and three timing series.
+- [x] Exercise five Python versions, strict documentation builds, citation metadata and real installations.
+- [x] Draft the article, figures, supporting methods and tables. Verify citations, numbers and file formats.
+- [x] Review from four perspectives and resolve the scientific, numerical and packaging findings.
+- [ ] Record final reconstruction hashes and verify the local delivery package.
+
+Scientific follow-ups are listed in the [roadmap](docs/DEVELOPMENT_ROADMAP.md). Human review and authorization for external action remain outside the local milestone.
