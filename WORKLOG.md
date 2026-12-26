@@ -56,3 +56,7 @@ The independent yeast comparison stopped on an ID absent from the active set. SQ
 ### Matched reference counts and term-level results
 
 `python benchmarks/run_public.py` ran the CLI on five studies and two propagation policies and independently parsed the direct membership data. GOATOOLS and gokit obtained identical propagated sets under both policies. The raw ledger is `benchmarks/results/public.tsv.gz`. Confirmed exactly 47,713 primary and 48,370 sensitivity rows and zero count or threshold mismatches. Also found a headerless tabular layout where a wide row of GO IDs triggered GAF detection. A failing regression was fixed and 18 reader/integration tests passed.
+
+### Statistical operating characteristics
+
+Recorded 91,000 simulation outcomes (two modes per synthetic replicate, one per fly draw). On the first replicate of each synthetic design, the count shortcut exactly matched an explicit gene-by-term construction. Used the complete runner for the fly null. Computed the 12-gene distribution with integer masses. Assessed uncertainty between replicates. Full pilot and seven-block performance measurement are next.
