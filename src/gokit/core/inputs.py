@@ -123,6 +123,16 @@ def prepare_inputs(
         **source.counts,
         **terms,
     }
+    if source.ambiguous_local_ids:
+        collisions = normalize_gene_set(source.ambiguous_local_ids, mode) & population
+        if collisions:
+            assoc_stats["ambiguous_local_ids"] = len(collisions)
+            assoc_stats["ambiguous_examples"] = sorted(collisions)[:5]
+            warnings.append(
+                f"association: {len(collisions)} population IDs combine annotations from "
+                "multiple databases. Use --assoc-id qualified and matching study and "
+                "population IDs, or reconcile the identifiers before analysis."
+            )
     for label, stats, keys in [
         ("population", pop_stats, ("duplicates", "normalization_loss")),
         (

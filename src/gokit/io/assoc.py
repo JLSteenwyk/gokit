@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import re
+import warnings
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -23,6 +24,7 @@ class AssociationData:
     version: str | None = None
     mapping: dict[str, set[str]] = field(default_factory=dict)
     counts: Counter[str] = field(default_factory=Counter)
+    ambiguous_local_ids: set[str] = field(default_factory=set)
     invalid_lines: list[int] = field(default_factory=list)
     metadata: dict[str, str] = field(default_factory=dict)
 
@@ -89,13 +91,19 @@ def _set_version(result: AssociationData, header: str, version: str) -> None:
 
 def _fields(
     cols: list[str], result: AssociationData, style: str, legacy: bool
-) -> tuple[str, str, str, str] | None:
-    """Return object, GO term, qualifier and evidence for the fields used by ORA."""
+) -> tuple[str, str, str, str, str | None] | None:
+    """Return gene, term, qualifier, evidence and any stripped database prefix."""
     fmt = result.format
     if fmt == "gene2go":
         if len(cols) < 3 or not cols[0].isdigit() or not cols[1].isdigit():
             return None
-        return cols[1], cols[2], cols[4] if len(cols) > 4 else "", cols[3] if len(cols) > 3 else ""
+        return (
+            cols[1],
+            cols[2],
+            cols[4] if len(cols) > 4 else "",
+            cols[3] if len(cols) > 3 else "",
+            None,
+        )
     if fmt == "gaf":
         if len(cols) < 7:
             return None
@@ -123,7 +131,7 @@ def _fields(
     if not db or not obj or not evidence:
         return None
     gene = f"{db}:{obj}" if style == "qualified" else obj
-    return gene, term, rel, evidence
+    return gene, term, rel, evidence, (None if style == "qualified" else db)
 
 
 def load_associations(
@@ -148,6 +156,7 @@ def load_associations(
     if id_style != "default" and fmt not in {"gaf", "gpad"}:
         raise ValueError("Association ID style applies only to GAF and GPAD")
     result = AssociationData(fmt)
+    local_databases: dict[str, str] = {}
     legacy = False
     with _open(path) as handle:
         for lineno, raw in enumerate(handle, 1):
@@ -185,13 +194,16 @@ def load_associations(
                 if fields is None or not _GO_RE.fullmatch(fields[1]):
                     result.malformed(lineno)
                     continue
-                gene, term, qualifier, evidence = fields
+                gene, term, qualifier, evidence, database = fields
                 if "NOT" in re.split(r"[\s|,;]+", qualifier.upper()):
                     result.counts["negated"] += 1
                     continue
                 if (include and evidence not in include) or evidence in exclude:
                     result.counts["filtered"] += 1
                     continue
+                # Only positive, retained records can conflate object identifiers.
+                if database and local_databases.setdefault(gene, database) != database:
+                    result.ambiguous_local_ids.add(gene)
                 tokens = [term]
             terms = result.mapping.setdefault(gene, set())
             for goid in tokens:
@@ -202,7 +214,15 @@ def load_associations(
 
 
 def read_associations(path: Path, assoc_format: str) -> dict[str, set[str]]:
-    return load_associations(path, assoc_format).mapping
+    data = load_associations(path, assoc_format)
+    if data.ambiguous_local_ids:
+        warnings.warn(
+            "Local IDs occur in multiple databases. Use load_associations with "
+            "id_style='qualified' and corresponding population IDs.",
+            UserWarning,
+            stacklevel=2,
+        )
+    return data.mapping
 
 
 def read_id2gos(path: Path) -> dict[str, set[str]]:

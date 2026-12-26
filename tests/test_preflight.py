@@ -232,3 +232,28 @@ def test_console_script_argument_forwarding(tmp_path, inputs, monkeypatch):
     args = [*inputs, "--study", str(tmp_path / "one")]
     monkeypatch.setattr("sys.argv", ["gk_validate", *args])
     assert aliases.validate_main() == aliases.validate_main(args) == 0
+
+
+def test_ambiguous_local_names_are_scoped_to_the_population(inputs, tmp_path, capsys):
+    pair = "DB1\tA\tx\tinvolved_in\tGO:0000001\tPMID:1\tIDA\n"
+    source = tmp_path / "assoc"
+    source.write_text(
+        "!gaf-version: 2.2\n"
+        + pair
+        + pair.replace("DB1", "DB2")
+        + pair.replace("\tA\t", "\tZ\t")
+        + pair.replace("\tA\t", "\tZ\t").replace("DB1", "DB2")
+    )
+    (tmp_path / "one").write_text("A\n")
+    args = [*inputs, "--study", str(tmp_path / "one")]
+    assert main(["validate", *args, "--json"]) == 0
+    info = json.loads(capsys.readouterr().out)
+    assert info["association"]["ambiguous_local_ids"] == 1
+    assert info["association"]["ambiguous_examples"] == ["A"]
+    assert any("--assoc-id qualified" in warning for warning in info["warnings"])
+    assert main(["validate", *args, "--strict"]) == 1
+    assert "--assoc-id qualified" in capsys.readouterr().err
+    (tmp_path / "one").write_text("DB1:A\n")
+    (tmp_path / "pop").write_text("DB1:A\nDB2:A\n")
+    assert main(["validate", *args, "--assoc-id", "qualified", "--strict", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["population"]["annotated"] == 2

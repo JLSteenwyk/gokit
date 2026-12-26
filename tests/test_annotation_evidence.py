@@ -146,3 +146,41 @@ def test_reject_invalid_input_settings(tmp_path):
     path.write_text("!gaf-version: 2.2\n" + gaf("A") + "!gaf-version: 2.1\n")
     with pytest.raises(ValueError, match="late"):
         load_associations(path)
+
+
+@pytest.mark.parametrize(
+    ("header", "row"),
+    [("!gaf-version: 2.2", gaf), ("!gpad-version: 2.0", gpad), ("!gpa-version: 1.2", gpa)],
+)
+def test_local_ids_do_not_hide_database_collisions(tmp_path, header, row):
+    from gokit.io.assoc import load_associations
+
+    source = tmp_path / "positive"
+    source.write_text(
+        header
+        + "\n"
+        + row("A")
+        + row("A").replace("TEST", "OTHER")
+        + row("B")
+        + row("B", True).replace("TEST", "OTHER")
+    )
+    local = load_associations(source, id_style="local")
+    assert local.ambiguous_local_ids == {"A"}
+    if header.startswith("!gaf"):
+        with pytest.warns(UserWarning, match="multiple databases"):
+            read_associations(source, "gaf")
+    assert local.mapping == {"A": {TERM}, "B": {TERM}}
+    qualified = load_associations(source, id_style="qualified")
+    assert not qualified.ambiguous_local_ids
+    assert set(qualified.mapping) == {"TEST:A", "OTHER:A", "TEST:B"}
+    source.write_text(
+        header
+        + "\n"
+        + row("A")
+        + row("A")
+        .replace("TEST", "OTHER")
+        .replace("IDA", "IEA")
+        .replace("ECO:0000314", "ECO:0000501")
+    )
+    filtered = load_associations(source, id_style="local", exclude_evidence={"IEA", "ECO:0000501"})
+    assert not filtered.ambiguous_local_ids

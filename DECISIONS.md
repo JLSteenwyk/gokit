@@ -24,3 +24,7 @@
 ### Study clustering
 
 Add opt-in average linkage for bounded similarities. Exclude empty profiles from the tree, identify them explicitly in the output and preserve lexical tie ordering. Omit Resnik because 1 minus a score above one is negative. Keep the unsummarized similarity table at round-trip precision. This supports reproducible exploration across studies. Semantic clustering of GO terms with a cut threshold remains distinct and out of the publication scope.
+
+### Ambiguous local names
+
+Keep the existing local-ID default for GAF and GPAD 1.x for compatibility. Report collisions within the eligible population after evidence and negation filters. Recommend matching qualified IDs in the population and study, or a curated crosswalk. Strict mode rejects any such ambiguity. The simple mapping-only reader emits a Python warning when its input would pool different source databases.

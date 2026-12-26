@@ -59,7 +59,11 @@ every field in the upstream interchange specifications.
      - Exclude NOT in qualifier column 5. Evidence in 4. Supply the correct taxon and population.
 
 Use ``--assoc-id local`` or ``--assoc-id qualified`` to override GAF/GPAD
-ID style. Avoid joining local names across databases. A local ID can refer
+ID style. If a retained local population ID occurs under more than one
+database prefix, validation reports the number and up to five examples.
+Strict mode rejects this merge. Use matching qualified IDs in the study,
+population and associations to keep them separate, or first reconcile
+them using a curated mapping. A local ID can refer
 to different entities in different annotation sources. GO identifiers use
 ``GO:`` followed by seven digits. Repeat annotations or multiple references
 never multiply a gene's contribution to one term.

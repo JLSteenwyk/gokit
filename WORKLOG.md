@@ -114,3 +114,7 @@ Rendered a short article in Markdown, LaTeX, eight-page PDF and editable Word fo
 ### Study clustering review
 
 Extended the comparative workflow with deterministic average linkage for nonempty bounded profiles and full-precision semantic tables. Wrote eight tests including explicit all-pair comparisons, permutation-invariant ties, exclusions and CLI round trips. Nineteen existing comparison and integration tests passed. `python benchmarks/validate_clusters.py` matched SciPy on 940 merges across 100 untied matrices. The maximum height difference was 2.22 × 10^-16. The offline example merged mixed and set B at zero dissimilarity, then set A at 0.8. Verified the tutorial, Ruff and fresh warning-strict Sphinx build.
+
+### Mixed annotation namespaces
+
+A review probe found that two databases reusing the same local identifier could pool annotations without a warning. Four new regression cases first failed, then passed after tracking stripped database prefixes on retained positive GAF and GPAD records. Preflight reports an affected population count and examples, strict mode rejects the ambiguity, and qualified IDs keep the sources distinct. Evidence-filtered and negated rows do not create an ambiguity. All 69 association and preflight tests passed with warnings treated as errors.
