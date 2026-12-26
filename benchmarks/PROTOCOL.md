@@ -30,3 +30,14 @@ Define the following contrasts before examining enrichment results. Use GO.db an
 - For the two mitochondrial sets, intersect GO IDs selected as overrepresented within each species using its own population. This is a comparison of labels. No inference on orthology or evolutionary conservation is intended.
 
 Run GOATOOLS on the identical propagated memberships and compare every count, raw and adjusted p-value, selected ID and sign by study. Independently derive the native is_a memberships from the exported graph with GOATOOLS. Save all rows and source hashes, record underflows and keep differences visible. Replay a selected result through the public CLI.
+
+## Simulation design
+
+Plan fixed before running the simulations. Set generator seed 172935 and cutoff 0.05. Use 5,000 independent replicates per synthetic scenario. Each replicate has 2,000 genes, 200 in the study unless specified, and 50 independent annotation columns. A null column labels every gene with probability p. Independently draw counts in the study and the remainder from their binomial distributions. This samples the sufficient statistics of the full binary matrix exactly. Remove any column absent from the whole population. Run the actual Fisher and BH functions. Evaluate the old choice of a post hoc tail on the same draws as the current two-sided procedure.
+
+- Global null p values of 0.02, 0.10 and 0.35 cover sparse to dense annotations.
+- Five signal columns have probability 0.22 in the study and 0.10 elsewhere. The remaining 45 columns have probability 0.10 throughout. Also vary study size to 100 and 400.
+- Thin annotations by independent random removal with probability 0.50 in the signal design. Compare with the full data. To study bias, remove 50% from the study only under the global null. In a separate global-null setting, extend the otherwise eligible background by 2,000 ineligible genes with annotation probability 0.02. The latter two measure spurious discoveries relative to the original biological null. The observed contingency tables no longer have exchangeable labels.
+- Sample 1,000 separate studies of 250 genes uniformly without replacement from the eligible fly population. Keep its actual ontology and annotation overlap fixed. Run the full enrichment engine under the default two-sided rule. Independence here applies to sampling across replicates, not to terms within a study.
+
+Save per-study raw rejection counts, false discoveries, true positives and tested denominators. Estimate marginal raw false-positive rate, mean false discovery proportion (zero for no discoveries), probability of any discovery, and mean sensitivity. Report Monte Carlo standard errors of replicate means and Wilson 95% intervals for binary events. Separately enumerate all possible outcomes for the illustrative 12-gene table at 0.05. Make no claim of universal FDR control under arbitrary GO dependence.
