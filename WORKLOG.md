@@ -102,3 +102,7 @@ Replayed all five selected terms and recorded every gene and source term with a 
 ### Quantitative figures
 
 Rendered vector PDF and SVG, 320 dpi PNG and 600 dpi RGB TIFF files using `python -W error paper/scripts/figures.py`. A plot bound check caught the fastest measured warm run of 0.13065 s. Expanded the axis and reran all checks. Inspected figures via `pdftoppm` and verified embedded fonts via `pdffonts`.
+
+### First isolated rebuild and correction
+
+Cloned 3635646 from local Git without hard links, installed the pinned dependencies in a fresh virtual environment and independently fetched all six source files. Every derived input checksum matched. Ran the draft reproduction driver in an empty scratch directory. Only the semantic reference ledger differed. The 225 gokit values matched, and the 30 differences were confined to GOATOOLS Wang scores, at most 3.33 × 10^-16. Repeated the comparison in three processes at seed 437 with identical output and at two different seeds with rounded reference differences. Added fixed-seed primary and sensitivity ledgers to exercise this behavior. Kept exact file comparisons for the clean rebuild.

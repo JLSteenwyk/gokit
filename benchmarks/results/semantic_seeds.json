@@ -1,0 +1,20 @@
+{
+  "0": {
+    "identical_gokit_scores": 225,
+    "max_change_in_reference": 2.220446049250313e-16,
+    "reference_changes": 23,
+    "sha256": "a7c3bc6c930b8c96b4ec67610665e8e8cacbe3b82b5057349809a6eaaabdad9b"
+  },
+  "437": {
+    "identical_gokit_scores": 225,
+    "max_change_in_reference": 0.0,
+    "reference_changes": 0,
+    "sha256": "bbcaecc006a4bd4d06ebf40da77bcbb68d746b7b6577c11e7cddc9dab64b6991"
+  },
+  "99": {
+    "identical_gokit_scores": 225,
+    "max_change_in_reference": 3.3306690738754696e-16,
+    "reference_changes": 30,
+    "sha256": "7f194731e645fe1afcc0b11afea5f22eccd57fcf5a94073e884dfe868388b89e"
+  }
+}

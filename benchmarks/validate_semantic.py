@@ -5,12 +5,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import subprocess
+import sys
 from importlib.metadata import version
 from itertools import combinations_with_replacement
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
+from benchlib import read_table, save_json, sha256, single_thread, table
 from goatools.obo_parser import GODag
 from goatools.semantic import TermCounts, lin_sim, resnik_sim
 from goatools.semsim.termwise.wang import SsWang
@@ -118,7 +121,54 @@ def run(output: Path):
         raise RuntimeError("Unresolved semantic discrepancies")
 
 
+def seed_check(output: Path):
+    """Use reproducible hash order while recording reference-engine rounding variation."""
+    output.mkdir(exist_ok=True, parents=True)
+    report = {}
+    with TemporaryDirectory() as tmp:
+        prior = None
+        with table(
+            output / "semantic_seeds.tsv",
+            ["seed", "method", "study_a", "study_b", "gokit", "reference", "absolute_error"],
+        ) as f:
+            for seed in (437, 0, 99):
+                location = output if prior is None else Path(tmp)
+                subprocess.run(
+                    [sys.executable, Path(__file__).resolve(), "--out", location, "--single-seed"],
+                    env=single_thread(seed),
+                    check=True,
+                )
+                source = location / "semantic.tsv"
+                records = list(read_table(source))
+                scores = {}
+                for row in records:
+                    key = (row["method"], row["study_a"], row["study_b"])
+                    scores[key] = (row["gokit"], float(row["reference"]))
+                    f.writerow([seed, *key, row["gokit"], row["reference"], row["absolute_error"]])
+                if len(scores) != len(records) or len(scores) != 225:
+                    raise RuntimeError("Incomplete semantic run")
+                if prior is None:
+                    prior = scores
+                if prior.keys() != scores.keys() or any(
+                    prior[k][0] != v[0] for k, v in scores.items()
+                ):
+                    raise RuntimeError("Hash order changed a gokit score")
+                deltas = [abs(v[1] - prior[k][1]) for k, v in scores.items()]
+                report[str(seed)] = {
+                    "identical_gokit_scores": len(scores),
+                    "reference_changes": sum(d > 0 for d in deltas),
+                    "max_change_in_reference": max(deltas),
+                    "sha256": sha256(source),
+                }
+    save_json(output / "semantic_seeds.json", report)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("benchmarks/results"))
-    run(parser.parse_args().out)
+    parser.add_argument("--single-seed", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.single_seed:
+        run(args.out)
+    else:
+        seed_check(args.out)

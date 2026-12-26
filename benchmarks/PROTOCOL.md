@@ -61,3 +61,7 @@ The trace audit revealed many unannotated fly IDs. As a post hoc diagnostic, res
 ## Independent integer audit after collecting the tables
 
 As an additional correctness check, enumerate every feasible overlap for each distinct combination of N, n and K across both public policies and the coverage diagnostic. Form each mass independently with binomial coefficients. Group exact ties and check the total against the common denominator. Sort the full unrounded integer numerators by study, calculate the BH envelope as rational numbers and compare every raw probability, adjusted probability and decision to the saved rows. Require identical correctly rounded raw probabilities and decisions, and absolute BH differences within the original tolerances. This bypasses both the optimized recurrence and external statistical libraries.
+
+## Reference summation order
+
+During a clean reconstruction, the 225 gokit scores and all study results matched bit for bit. The reference column differed in 30 Wang cases by at most 3.33 × 10^-16. The GOATOOLS 1.6.11 implementation sums contributions from an unordered intersection. Now run semantic comparisons under Python hash seeds 437, 0 and 99, retaining seed 437 as the primary ledger. Require exact stability of gokit scores, record the corresponding reference variations, and enforce the original numerical tolerance in every process. The first unseeded ledger remains in the local history at commit 3635646. No probabilities or raw observations were rounded to force agreement.
