@@ -130,3 +130,7 @@ Clarified the change of one input gene, the tail choice, the matched simulation 
 ### Fixed-width arithmetic in the Python interface
 
 A direct API probe with margins 110, 40, 23 and 14 exposed an overflow when exact weights were multiplied by fixed-width NumPy scalars. The CLI uses Python counts. Checked signed and unsigned inputs against independent combinatorial sums in all three tails. Fractional counts now fail even for trivial one-sided tails. A separate reduced-precision input probe crossed 0.05 after BH adjustment of 29 values in float16. The adjusted result from these same input values in binary64 is 0.0500030517578125. Enforced binary64 arithmetic for adjustment. Five new tests failed before the corrections. All 20 targeted inference and property tests then passed with warnings treated as errors.
+
+### Reference checks after arithmetic changes
+
+Ran the reference comparisons in optimized Python mode after replacing three removable assertions with exceptions. All 6,978 Fisher evaluations and 5,805 adjusted probabilities were numerically identical to their recorded gokit values. The only file changes were four cells in the correction ledger, where 0 and 1 are now serialized as 0.0 and 1.0. The semantic and hash-seed data also matched byte for byte. Defined the final timing analysis before inspecting the repeated trials. Preserve the initial series and two complete repeats, using final-code observations in the article.

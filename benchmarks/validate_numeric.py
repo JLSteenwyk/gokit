@@ -118,7 +118,8 @@ def run(output: Path):
             ref = multipletests(g, method=method)[1] if method != "none" else g
             for raw, value, expected in zip(g, values, ref, strict=True):
                 adjust.append((i, raw, method, value, float(expected), next(r)))
-    assert next(r, None) is None
+    if next(r, None) is not None:
+        raise ValueError("Unexpected extra values in the R reference output")
     write(output / "fisher.tsv", ["a", "b", "c", "d", "alternative", "gokit", "scipy", "R"], fisher)
     write(output / "corrections.tsv", ["group", "p", "method", "gokit", "statsmodels", "R"], adjust)
     # The original comparison flagged two one-sided tables. Do not round

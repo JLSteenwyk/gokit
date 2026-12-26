@@ -69,3 +69,9 @@ During a clean reconstruction, the 225 gokit scores and all study results matche
 ## Study clustering check
 
 For the optional average-linkage output added in review, compare merge membership, group size and dissimilarity against [SciPy linkage](https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.cluster.hierarchy.linkage.html) on 20 continuous random symmetric matrices at each of 2, 3, 5, 12 and 30 studies (generator seed 7757). Require identical unordered child indices and sizes and a height discrepancy at most 10^-14. Check ties against the stated lexical rule independently because implementations can order them differently. Test empty profile exclusion, profile selection and reconstruction from the stored matrix separately. This check concerns descriptive study clustering and has no effect on any individual term test.
+
+## Review-stage timing replication
+
+The first timing series at `b93c304` predates the optional study hierarchy, the mixed-database diagnostic and a scalar conversion in the Python API. Repeat the seven blocks and all 20 conditions in a clean checkout at `5e4edd3` and again with the final arithmetic conversion. Use the last series for the article because it covers the final inference code, regardless of relative performance. Preserve the two earlier series in full. Require identical workload definitions, hashes of numerical results within each mode, term counts, seeds and randomized order across series. Check the same measurements in all series. Record any technical discrepancy before comparing times.
+
+Report medians separately. Do not pool observations across revisions or infer causal effects of code changes from shifts on this shared machine. In particular, check whether the order of the two membership-returning APIs and the direction of each saved-cache comparison persist. These repeats are sensitivity checks on one host.

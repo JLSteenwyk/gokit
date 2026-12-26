@@ -47,7 +47,8 @@ def compare(path: Path):
     ids, assoc = fixture(path)
     dag = GODag(str(path), optional_attrs={"relationship"}, prt=None)
     tc = TermCounts(dag, assoc)
-    assert tc.get_total_count("biological_process") == len(assoc)
+    if tc.get_total_count("biological_process") != len(assoc):
+        raise ValueError("GOATOOLS information denominator differs from fixture size")
     wang = SsWang(ids, dag)
     wang_part = SsWang(ids, dag, relationships={"part_of"})
     ref = {
@@ -72,7 +73,8 @@ def compare(path: Path):
             gene_to_go=propagate_gene_to_go(assoc, graph.go_to_ancestors),
         )
         if kind in ("lin", "resnik"):
-            assert all(tc.get_count(t) == engine.go_to_pop_count[t] for t in ids)
+            if any(tc.get_count(t) != engine.go_to_pop_count[t] for t in ids):
+                raise ValueError("Propagated counts differ between gokit and GOATOOLS")
         matrix, _ = pairwise_semantic_similarity(
             sets,
             graph.go_to_ancestors,
