@@ -106,3 +106,7 @@ Rendered vector PDF and SVG, 320 dpi PNG and 600 dpi RGB TIFF files using `pytho
 ### First isolated rebuild and correction
 
 Cloned 3635646 from local Git without hard links, installed the pinned dependencies in a fresh virtual environment and independently fetched all six source files. Every derived input checksum matched. Ran the draft reproduction driver in an empty scratch directory. Only the semantic reference ledger differed. The 225 gokit values matched, and the 30 differences were confined to GOATOOLS Wang scores, at most 3.33 × 10^-16. Repeated the comparison in three processes at seed 437 with identical output and at two different seeds with rounded reference differences. Added fixed-seed primary and sensitivity ledgers to exercise this behavior. Kept exact file comparisons for the clean rebuild.
+
+### Research draft
+
+Rendered a short article in Markdown, LaTeX, eight-page PDF and editable Word formats. The Word copy includes a native table, editable equations, continuous line numbers and page numbers. LibreOffice opened the document and rendered all pages. The PDF uses embedded fonts and captions next to the three figures. Checked 36 references, 230 derived quantities and 82 numerical insertions in the text. Added supporting methods, seven supplementary tables, figure sources and a single local reconstruction command.

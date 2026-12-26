@@ -1,0 +1,41 @@
+# Replaying Gene Ontology enrichment with gokit
+
+This is a local research draft for the investigators. Read the [PDF](manuscript.pdf), edit the [Word review copy](manuscript.docx), or inspect [Markdown](manuscript.md), [LaTeX](manuscript.tex) and [BibTeX](references.bib). The journal recommendation and remaining human responsibilities are in [VENUE.md](VENUE.md). The public upstream project does not contain the changes described in this draft.
+
+## Rebuild from the repository root
+
+The tested research environment is Linux x86-64, CPython 3.10.13, R 4.3.3 with base stats, Pandoc 3.1.3 and Tectonic 0.17.0. The numerical check uses the installed reference engines and compares the regenerated observations exactly. Other versions, platforms or math libraries may change the last bits of reference calculations or the recorded version strings. For identical typography, provide Arial, Lato, Liberation Serif and DejaVu Sans Mono locally. The figure renderer and LaTeX template have fallbacks. No font files are supplied.
+
+After installing R with `Rscript`, Pandoc and Tectonic on the executable path, make an isolated Python environment. These commands assume `python3.10` is the intended interpreter. A local checkout of this development branch is required.
+
+```bash
+python3.10 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r benchmarks/requirements.txt -e .
+python -m pip check
+```
+
+**One command regenerates the quantitative analysis, figures, tables and manuscript.**
+
+```bash
+python paper/scripts/reproduce.py
+```
+
+The first run downloads the six [identified data sources](../benchmarks/sources.json) and, as needed, TeX resources. Allow space for temporary SQLite databases and analysis outputs. Keep the working directory writable. Source archives remain under `benchmark_results/downloads/`. Set `GOKIT_DOWNLOADS` before running to use a different verified cache. Each run has a new scratch directory printed at startup. Its `verification.tsv` includes digests and match status for each file. A failed comparison leaves the regenerated data in place for investigation. The recorded results in `benchmarks/results/` remain untouched.
+
+| Option | Behavior |
+|---|---|
+| `--offline` | Require cached source files and TeX resources. No connection to live GO or journal services is needed. |
+| `--analysis-only` | Run all scientific comparisons and re-aggregate the tables. Skip typesetting and figures. |
+| `--render-only` | Recompute summaries and render the article from the existing observations. Use with `--offline` for a fast check. |
+| `--remeasure` | Also execute seven new timing blocks under the run's `timings/` directory. Requires Linux and Git history including the upstream baseline. |
+
+The full command verifies the content of 18 regenerated files, reading gzip files uncompressed. It rebuilds the tables and figures from these matched observations and the original timing trials. Observed execution times, profiling measurements and the five-interpreter matrix are experimental records. Their summaries are checked against the records. Fresh time measurements remain separate because host load and hardware differ. See [benchmark instructions](../benchmarks/README.md) for repetition and [release checks](../docs/RELEASE.md) for the interpreter matrix.
+
+## Inspect and revise
+
+- [Supporting methods and tables](supplementary/README.md) explain parameter choices, limitations and column definitions. The [figure guide](figures/README.md) links the graphics to their data.
+- [Numerical source ledger](results/claims.tsv) maps the variables to observations and operations. [Rendered values](results/manuscript_values.tsv) retains their order and rounding. The equations, thresholds, versions and design constants are specified in [the protocol](../benchmarks/PROTOCOL.md), [data inventory](../benchmarks/DATA.md) and linked scripts.
+- [Citation audit](REFERENCE_AUDIT.md) and [reference ledger](results/citations.tsv) identify primary sources, verification steps and metadata exceptions. `python paper/scripts/verify_references.py --refresh` checks the 33 registered DOIs and 18 MEDLINE records online.
+- Edit [the manuscript template](scripts/manuscript.md.in), [numbered reference style](scripts/numbered.csl), [reader template](scripts/reader.tex.in) or [figure code](../benchmarks/publication_figures.py). Generated manuscripts and tables are replaced on each build. The style uses citation order. The Word copy includes native equations, continuous line numbers and page numbers. The reading PDF condenses the text and integrates the figures.
+- The main driver calls [the evidence checks](scripts/evidence.py), [figure entry point](scripts/figures.py), [document renderer](scripts/render.py) and [Word formatting](scripts/review_copy.py). A fixed 26 December 2026 source timestamp removes run-clock metadata. Author names, affiliations, funding and conflicts require human confirmation. Nothing is automatically published.

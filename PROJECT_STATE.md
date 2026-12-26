@@ -4,4 +4,4 @@ Local branch `research/reproducible-enrichment` from [05ab697](https://github.co
 
 ## Current milestone
 
-Phases 1–7 are implemented, measured and tested locally. Underway are the quantitative manuscript, citation checks, clean reproduction and critical review. Check `git status`, `TODO.md`, `WORKLOG.md` and the benchmark and manuscript logs to resume.
+Phases 1–8 have a tested implementation, comparative data and a local manuscript draft. Phase 9 is under way. Verify the optional descriptive study clustering, repeat the clean reconstruction and review the release and manuscript. Read TODO.md and the latest WORKLOG.md entries to resume.

@@ -9,6 +9,7 @@ corrections	5805	corrections.tsv	Number of results per reference
 corrections_error	4.440892098500626e-16	corrections.tsv	Maximum absolute discrepancy
 semantic	225	semantic.tsv	All metric and term-set pairs
 semantic_error	4.440892098500626e-16	semantic.tsv	Maximum absolute discrepancy
+semantic_seeds	3	semantic_seeds.tsv	Distinct interpreter hash seeds
 tests	155	tests.tsv	Passing tests per interpreter
 test_versions	5	tests.tsv	Distinct interpreter runs
 coverage	94.45	tests.tsv	Minimum overall line coverage
@@ -29,6 +30,7 @@ fly_original_genes	14599	public_inputs.json	Fly original_genes
 fly_population	8148	public_inputs.json	Fly population
 fly_annotated	6758	public_inputs.json	Fly annotated
 fly_missing_gene_ids	667	public_inputs.json	Fly missing_gene_ids
+zero_selected	25	public.tsv.gz	Selected primary terms with zero study hits
 isa_n	47713	public.tsv.gz	isa sum of study n
 isa_zero_hits	42478	public.tsv.gz	isa sum of study zero_hits
 isa_selected	452	public.tsv.gz	isa sum of study selected
@@ -180,6 +182,8 @@ plant_warm_peak_mib	183.50390625	performance.tsv	plant/warm median peak_mib
 branched_cold_elapsed_s	4.859179774299264	performance.tsv	branched/cold median elapsed_s
 branched_cold_peak_mib	150.6015625	performance.tsv	branched/cold median peak_mib
 fly_items_elapsed_s	1.3843845268711448	performance.tsv	fly/items median elapsed_s
+fly_items_elapsed_s_q1	1.2901505650952458	performance.tsv	fly/items elapsed_s q1
+fly_items_elapsed_s_q3	1.5812845397740602	performance.tsv	fly/items elapsed_s q3
 fly_items_peak_mib	115.59375	performance.tsv	fly/items median peak_mib
 batch_cold_elapsed_s	0.9789936123415828	performance.tsv	batch/cold median elapsed_s
 batch_cold_peak_mib	39.0	performance.tsv	batch/cold median peak_mib
@@ -190,14 +194,20 @@ batch_warm_peak_mib	36.0	performance.tsv	batch/warm median peak_mib
 historical_upstream_elapsed_s	5.170453609898686	performance.tsv	historical/upstream median elapsed_s
 historical_upstream_peak_mib	19.5	performance.tsv	historical/upstream median peak_mib
 plant_goatools_elapsed_s	3.6505563482642174	performance.tsv	plant/goatools median elapsed_s
+plant_goatools_elapsed_s_q1	3.5683360840193927	performance.tsv	plant/goatools elapsed_s q1
+plant_goatools_elapsed_s_q3	3.891434622462839	performance.tsv	plant/goatools elapsed_s q3
 plant_goatools_peak_mib	373.5546875	performance.tsv	plant/goatools median peak_mib
 plant_items_elapsed_s	2.452305427752435	performance.tsv	plant/items median elapsed_s
+plant_items_elapsed_s_q1	2.029522901866585	performance.tsv	plant/items elapsed_s q1
+plant_items_elapsed_s_q3	2.816246274858713	performance.tsv	plant/items elapsed_s q3
 plant_items_peak_mib	206.51171875	performance.tsv	plant/items median peak_mib
 fly_counts_elapsed_s	0.5785033218562603	performance.tsv	fly/counts median elapsed_s
 fly_counts_peak_mib	83.3828125	performance.tsv	fly/counts median peak_mib
 plant_cold_elapsed_s	5.316752333194017	performance.tsv	plant/cold median elapsed_s
 plant_cold_peak_mib	158.484375	performance.tsv	plant/cold median peak_mib
 fly_goatools_elapsed_s	3.9784662192687392	performance.tsv	fly/goatools median elapsed_s
+fly_goatools_elapsed_s_q1	3.87848694389686	performance.tsv	fly/goatools elapsed_s q1
+fly_goatools_elapsed_s_q3	4.230263137258589	performance.tsv	fly/goatools elapsed_s q3
 fly_goatools_peak_mib	304.81640625	performance.tsv	fly/goatools median peak_mib
 small_warm_elapsed_s	0.20286357030272484	performance.tsv	small/warm median elapsed_s
 small_warm_peak_mib	21.0	performance.tsv	small/warm median peak_mib

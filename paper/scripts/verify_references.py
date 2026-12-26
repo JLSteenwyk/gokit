@@ -127,9 +127,14 @@ def main():
     if len(rows) != len(keys) or set(entries) != keys:
         raise ValueError("BibTeX keys and source inventory must match one to one")
     if not args.bib_only:
-        cites = set(re.findall(r"@([a-zA-Z]\w*)", (PAPER / "manuscript.md").read_text()))
+        cites = set(re.findall(r"@([a-zA-Z]\w*)", (PAPER / "scripts/manuscript.md.in").read_text()))
         if cites != keys:
             raise ValueError(f"Missing or unused references: {sorted(cites ^ keys)}")
+        rendered = (PAPER / "manuscript.md").read_text().lower()
+        for key in keys:
+            address = entries[key].fields.get("doi") or entries[key].fields["url"]
+            if address.lower() not in rendered:
+                raise ValueError(f"Missing rendered reference for {key}")
     for row in rows:
         key = row["key"]
         entry = entries[key]

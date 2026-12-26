@@ -8,5 +8,5 @@
 - [x] Verify numerical agreement and measure runtime and memory.
 - [x] Reproduce public examples and generate figures.
 - [x] Exercise packaging, CI, documentation and clean installation.
-- [ ] Write the manuscript and check citations, numbers and reproduction.
+- [x] Write the manuscript and check citations, numbers and reproduction.
 - [ ] Review the work from four perspectives and resolve findings.

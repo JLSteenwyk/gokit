@@ -119,6 +119,20 @@ class Evidence:
         same(diff.max(), load("semantic")["maximum_absolute_error"], "Semantic results")
         self.save("semantic", len(diff), "semantic.tsv", "All metric and term-set pairs")
         self.save("semantic_error", diff.max(), "semantic.tsv", "Maximum absolute discrepancy")
+        seed_data = read("semantic_seeds.tsv")
+        checks = seed_data.groupby(["method", "study_a", "study_b"])
+        require(
+            len(checks) == len(semantic)
+            and (checks.gokit.nunique() == 1).all()
+            and (checks.seed.nunique() == 3).all(),
+            "Unstable semantic scores",
+        )
+        self.save(
+            "semantic_seeds",
+            seed_data.seed.nunique(),
+            "semantic_seeds.tsv",
+            "Distinct interpreter hash seeds",
+        )
         tests = read("tests.tsv")
         require(tests.passed.nunique() == 1 and (tests.skipped == 0).all(), "Test matrix")
         self.save("tests", tests.passed.min(), "tests.tsv", "Passing tests per interpreter")
@@ -213,6 +227,12 @@ class Evidence:
             )
         self.studies = pd.DataFrame(records)
         write(self.studies, "S1_studies")
+        self.save(
+            "zero_selected",
+            len(main[(main.policy == "isa") & (main.study_count == 0) & (main.bh <= 0.05)]),
+            "public.tsv.gz",
+            "Selected primary terms with zero study hits",
+        )
         for key in ("isa", "part"):
             frame = self.studies[self.studies.policy == key]
             for col in ("n", "zero_hits", "selected", "over", "under", "selected_groups"):
@@ -411,6 +431,7 @@ class Evidence:
     def simulation(self):
         data = read("simulation.tsv.gz")
         source = load("simulation")
+        self.illustration = source["illustration"]
         saved = source["designs"]
         samples = []
         for (scenario, mode), frame in data.groupby(["scenario", "mode"], sort=False):
@@ -522,6 +543,14 @@ class Evidence:
                         "performance.tsv",
                         name + " median " + col,
                     )
+                    if col == "elapsed_s" and mode in ("items", "goatools"):
+                        for label, index in (("q1", 0), ("q3", 2)):
+                            self.save(
+                                "_".join((case, mode, col, label)),
+                                q[index],
+                                "performance.tsv",
+                                name + " " + col + " " + label,
+                            )
             summaries.append(out)
         self.perf = pd.DataFrame(summaries).sort_values(["case", "mode"])
         write(self.perf, "S6_performance")

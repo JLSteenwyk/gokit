@@ -1,0 +1,49 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=0.88in,right=0.88in,top=0.92in,bottom=0.88in,headheight=24pt,headsep=13pt}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{Lato Regular}{\setsansfont{Lato Regular}[BoldFont={Lato Bold},ItalicFont={Lato Italic},BoldItalicFont={Lato Bold Italic}]}{\setsansfont{Latin Modern Sans}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.84]}{}
+\definecolor{ink}{HTML}{00204D}
+\definecolor{blue}{HTML}{004488}
+\definecolor{slate}{HTML}{4B546C}
+\definecolor{border}{HTML}{CAD4DD}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=ink,
+  pdftitle={__TITLE__},pdfauthor={},pdfsubject={Methods research draft}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 0.5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{12pt}
+\setlength{\intextsep}{12pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{blue}gokit\quad{\normalfont\sffamily\small\color{slate}METHODS}}
+\fancyhead[R]{\sffamily\small\color{slate}Gene Ontology enrichment}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research draft\enspace / \enspace Software version 0.2.0.dev0}
+\fancyfoot[R]{\sffamily\small\bfseries\color{blue}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{border}\leaders\hrule height 0.55pt\hfill}}
+\DeclareMathSizes{10.7}{10.95}{8}{6}
+\DeclareMathSizes{9.25}{9}{7}{5}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-10pt plus -3pt minus -2pt}{2pt}{\sffamily\fontsize{15}{18}\selectfont\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-7pt plus -1pt minus -1pt}{1pt}{\sffamily\fontsize{11.6}{14}\selectfont\bfseries\color{blue}}}
+\makeatother
+\newenvironment{CSLReferences}[2]{\par\fontsize{9.25}{11.4}\selectfont\setlength{\parskip}{3pt}\raggedright}{\par}
+\newcommand{\CSLLeftMargin}[1]{\hangindent=1.6em\makebox[1.6em][l]{\sffamily\bfseries\color{blue}#1}}
+\newcommand{\CSLRightInline}[1]{#1}
+\newcommand{\CSLBlock}[1]{#1\par}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\legendtype}{\sffamily\fontsize{9}{11.25}\selectfont\color{ink}\raggedright}
+\setcounter{secnumdepth}{0}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\fontsize{10.7}{13.2}\selectfont
+{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont\raggedright __TITLE__\par}
+\vspace{2pt}
+__CONTENT__
+\end{document}
