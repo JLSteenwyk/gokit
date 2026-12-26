@@ -83,7 +83,7 @@ def profile(name):
                 raise ValueError("Profile workload failed")
             stats = pstats.Stats(pr)
             chosen = {}
-            for (file, _, fn), (cc, nc, tt, ct, _) in stats.stats.items():
+            for (file, _, fn), (_cc, nc, tt, ct, _) in stats.stats.items():
                 if (fn in WATCH and "src/gokit/" in file) or fn == "<built-in method math.comb>":
                     key = Path(file).name + "." + fn
                     chosen[key] = {"calls": nc, "own_s": tt, "cumulative_s": ct}
