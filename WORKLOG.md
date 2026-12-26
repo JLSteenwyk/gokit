@@ -126,3 +126,7 @@ Ran `python tools/test_interpreters.py .venv/bin/python .venv-test-*/bin/python`
 ### Article revision after review
 
 Clarified the change of one input gene, the tail choice, the matched simulation draws and the study hierarchy. `python paper/scripts/reproduce.py --render-only --offline` checked 233 derived quantities, 84 insertions in the manuscript and 36 citations, and rendered the PDF, Word and all three figures. The 2,264-word count excludes headings, legends and references and includes the 185-word abstract. Checked page breaks and the absence of TeX layout warnings.
+
+### Fixed-width arithmetic in the Python interface
+
+A direct API probe with margins 110, 40, 23 and 14 exposed an overflow when exact weights were multiplied by fixed-width NumPy scalars. The CLI uses Python counts. Checked signed and unsigned inputs against independent combinatorial sums in all three tails. Fractional counts now fail even for trivial one-sided tails. A separate reduced-precision input probe crossed 0.05 after BH adjustment of 29 values in float16. The adjusted result from these same input values in binary64 is 0.0500030517578125. Enforced binary64 arithmetic for adjustment. Five new tests failed before the corrections. All 20 targeted inference and property tests then passed with warnings treated as errors.

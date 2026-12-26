@@ -54,6 +54,10 @@ the supplied population. An empty intersection raises ``ValueError``.
 
 .. autofunction:: gokit.core.enrichment.run_ora
 
+Pass integer counts, including NumPy integer scalars. Keep original
+probabilities at full precision before adjusting them. Rounding or using
+reduced-precision input can change decisions near an inclusive cutoff.
+
 .. autofunction:: gokit.core.stats.fisher_probability
 
 .. autofunction:: gokit.core.stats.adjust_pvalues

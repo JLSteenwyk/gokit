@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from math import comb, isfinite
+from operator import index
 
 
 @lru_cache(maxsize=128)
@@ -55,8 +56,13 @@ def _exact(total: int, marked: int, draws: int, hits: int, tail: str) -> float:
 def fisher_probability(
     *, pop_n: int, pop_count: int, study_n: int, study_count: int, alternative: str
 ) -> float:
-    """Fixed-margin Fisher test with inclusive tails and probability ordering."""
-    total, marked, draws, hits = pop_n, pop_count, study_n, study_count
+    """Fixed-margin Fisher test with inclusive tails and probability ordering.
+
+    Counts must implement the integer index protocol. Convert them to Python
+    integers before any arithmetic to avoid overflow with fixed-width types.
+    """
+    total, marked = index(pop_n), index(pop_count)
+    draws, hits = index(study_n), index(study_count)
     if alternative not in {"both", "over", "under"}:
         raise ValueError(f"Unknown Fisher alternative {alternative}")
     if (
@@ -120,7 +126,7 @@ def bh_adjust(pvalues: list[float]) -> list[float]:
 
     for rank in range(m, 0, -1):
         idx, pval = ranked[rank - 1]
-        raw = (pval * m) / rank
+        raw = (float(pval) * m) / rank
         running_min = min(running_min, raw)
         adjusted[idx] = min(max(running_min, 0.0), 1.0)
 
@@ -135,7 +141,7 @@ def bonferroni_adjust(pvalues: list[float]) -> list[float]:
     m = len(pvalues)
     if m == 0:
         return []
-    return [_clip01(p * m) for p in pvalues]
+    return [_clip01(float(p) * m) for p in pvalues]
 
 
 def holm_adjust(pvalues: list[float]) -> list[float]:
@@ -147,7 +153,7 @@ def holm_adjust(pvalues: list[float]) -> list[float]:
     adjusted = [1.0] * m
     running_max = 0.0
     for rank, (idx, pval) in enumerate(ranked, start=1):
-        raw = (m - rank + 1) * pval
+        raw = (m - rank + 1) * float(pval)
         running_max = max(running_max, raw)
         adjusted[idx] = _clip01(running_max)
     return adjusted
@@ -163,13 +169,18 @@ def by_adjust(pvalues: list[float]) -> list[float]:
     running_min = 1.0
     for rank in range(m, 0, -1):
         idx, pval = ranked[rank - 1]
-        raw = (pval * m * c_m) / rank
+        raw = (float(pval) * m * c_m) / rank
         running_min = min(running_min, raw)
         adjusted[idx] = _clip01(running_min)
     return adjusted
 
 
 def adjust_pvalues(pvalues: list[float], method: str) -> list[float]:
+    """Adjust finite probabilities using binary64 arithmetic.
+
+    Conversion precedes multiplication so fixed-width scalars cannot narrow
+    intermediate products. Input precision already lost cannot be recovered.
+    """
     if any(not isfinite(p) or p < 0 or p > 1 for p in pvalues):
         raise ValueError("p-values must be finite and in [0, 1]")
     m = method.lower()
@@ -182,5 +193,5 @@ def adjust_pvalues(pvalues: list[float], method: str) -> list[float]:
     if m == "holm":
         return holm_adjust(pvalues)
     if m in {"none", "raw"}:
-        return [_clip01(p) for p in pvalues]
+        return [float(p) for p in pvalues]
     raise ValueError(f"Unsupported multiple-testing method: {method}")

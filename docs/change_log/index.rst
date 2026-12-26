@@ -9,6 +9,10 @@ Change log
 * Replaced data-dependent tail choice with probability-ordered two-sided
   inference. Defined populations, one-sided families, ties, zero hits and
   compatibility modes. See :doc:`../migration`.
+* Converted fixed-width integer counts before Fisher computations and
+  used binary64 arithmetic for adjustments in the Python interface.
+* Warned about population IDs shared by several annotation databases
+  when dropping the database prefix. Strict validation rejects them.
 * Corrected GAF/GPAD and gene2go membership handling, normalized alternative
   GO IDs, added evidence filters and honored typed inheritance options.
 * Added shared diagnostics, full-family explanation, directional comparison

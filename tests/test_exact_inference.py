@@ -99,3 +99,47 @@ def test_extremes_and_asymmetric_table():
     assert stats.fisher_two_sided(pop_n=20, pop_count=10, study_n=10, study_count=0) == 2 / comb(
         20, 10
     )
+
+
+@pytest.mark.parametrize("alternative", ["both", "over", "under"])
+def test_numpy_integer_margins_do_not_overflow_or_wrap(alternative):
+    import numpy as np
+
+    # Intermediate hypergeometric weights exceed the range of a machine word.
+    # Unsigned inputs can also wrap in the feasibility check for sparse tables.
+    weights = [comb(40, k) * comb(70, 23 - k) for k in range(24)]
+    observed = weights[14]
+    numerator = {
+        "over": sum(weights[14:]),
+        "under": sum(weights[:15]),
+        "both": sum(w for w in weights if w <= observed),
+    }[alternative]
+    for dtype in (np.int32, np.int64, np.uint64):
+        stats._exact.cache_clear()
+        p = stats.fisher_probability(
+            pop_n=dtype(110),
+            pop_count=dtype(40),
+            study_n=dtype(23),
+            study_count=dtype(14),
+            alternative=alternative,
+        )
+        assert p == numerator / comb(110, 23)
+        assert type(p) is float
+
+
+def test_nonintegral_counts_are_rejected_before_trivial_tails():
+    with pytest.raises(TypeError):
+        stats.fisher_right_tail(pop_n=12, pop_count=6.5, study_n=4, study_count=0)
+
+
+def test_low_precision_input_probabilities_are_adjusted_in_binary64():
+    import numpy as np
+
+    values = [np.float16(0.05 / 29)] + [np.float16(1)] * 28
+    inputs = list(map(float, values))
+    assert inputs[0] * 29 > 0.05
+    for method in ("fdr_bh", "fdr_by", "holm", "bonferroni", "none"):
+        adjusted = stats.adjust_pvalues(values, method)
+        assert all(type(p) is float for p in adjusted)
+        assert adjusted == stats.adjust_pvalues(inputs, method)
+    assert stats.adjust_pvalues(values, "fdr_bh")[0] > 0.05

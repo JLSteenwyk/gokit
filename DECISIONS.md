@@ -28,3 +28,7 @@ Add opt-in average linkage for bounded similarities. Exclude empty profiles from
 ### Ambiguous local names
 
 Keep the existing local-ID default for GAF and GPAD 1.x for compatibility. Report collisions within the eligible population after evidence and negation filters. Recommend matching qualified IDs in the population and study, or a curated crosswalk. Strict mode rejects any such ambiguity. The simple mapping-only reader emits a Python warning when its input would pool different source databases.
+
+### Integer inputs and adjustment precision
+
+Use the integer index protocol at the public Fisher boundary. This converts fixed-width scalars before subtraction, caching and combinatorial arithmetic while rejecting fractional counts. Convert probability scalars to binary64 before adjustment products. This does not recover information lost to rounding before analysis. The ordinary command-line data already use these representations.
