@@ -11,7 +11,7 @@ This branch is a development build. None of the verification commands below uplo
 
 ```bash
 python -m pip install -e '.[dev,io]' build twine
-ruff check src tests benchmarks/*.py tools/test_interpreters.py
+ruff check src tests benchmarks/*.py tools/test_interpreters.py paper/scripts
 python tools/test_interpreters.py
 python benchmarks/run_performance.py --smoke --reps 2
 python -m build --outdir build/review

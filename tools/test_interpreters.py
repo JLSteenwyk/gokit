@@ -14,7 +14,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmark_results" / "tests"
-CRITICAL = ["core/stats", "core/enrichment", "core/semantic", "io/assoc", "io/obo", "io/study"]
+CRITICAL = [
+    "core/stats",
+    "core/enrichment",
+    "core/semantic",
+    "core/clustering",
+    "io/assoc",
+    "io/obo",
+    "io/study",
+]
 HEADER = ["python", "pytest", "pyarrow", "passed", "skipped", "total_pct", *CRITICAL]
 
 

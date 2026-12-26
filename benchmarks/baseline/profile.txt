@@ -20,6 +20,3 @@
      1560    0.027    0.000    0.537    0.000 stats.py:33(fisher_left_tail)
         3    0.019    0.006    0.050    0.017 stats.py:52(bh_adjust)
      9000    0.019    0.000    0.019    0.000 {method 'append' of 'list' objects}
-
-
-

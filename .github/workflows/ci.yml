@@ -27,7 +27,7 @@ jobs:
       - name: Install with optional readers
         run: python -m pip install -e '.[dev,io]'
       - name: Lint
-        run: ruff check src tests benchmarks/*.py tools/test_interpreters.py
+        run: ruff check src tests benchmarks/*.py tools/test_interpreters.py paper/scripts
       - name: Unit, regression, property and coverage checks
         run: python tools/test_interpreters.py
       - name: Keep test and coverage results
@@ -59,6 +59,11 @@ jobs:
           python benchmarks/validate_semantic.py --out benchmark_results/reference
           GOKIT_BENCH_RESULTS=benchmark_results/reference python benchmarks/validate_clusters.py
           python benchmarks/run_performance.py --smoke --reps 2
+      - name: Recalculate research summaries and validate reference coverage
+        run: |
+          python paper/scripts/evidence.py
+          python paper/scripts/verify_references.py
+          git diff --exit-code -- paper/tables paper/results/claims.tsv
 
   wheel:
     runs-on: ubuntu-latest

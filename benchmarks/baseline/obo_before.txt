@@ -23,5 +23,3 @@ Sat Dec 26 13:42:18 2026    /tmp/gokit_obo.prof
    113531    0.268    0.000    0.268    0.000 {method 'split' of 'str' objects}
     88398    0.199    0.000    0.199    0.000 {built-in method builtins.len}
     48487    0.130    0.000    0.170    0.000 obo.py:91(<setcomp>)
-
-

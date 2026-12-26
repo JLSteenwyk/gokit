@@ -23,5 +23,3 @@ Sat Dec 26 13:42:14 2026    /tmp/gokit_obo_fast.prof
     88398    0.192    0.000    0.192    0.000 {built-in method builtins.len}
     48487    0.121    0.000    0.160    0.000 obo.py:91(<setcomp>)
      8581    0.036    0.000    0.055    0.000 {built-in method builtins.any}
-
-

@@ -118,3 +118,7 @@ Extended the comparative workflow with deterministic average linkage for nonempt
 ### Mixed annotation namespaces
 
 A review probe found that two databases reusing the same local identifier could pool annotations without a warning. Four new regression cases first failed, then passed after tracking stripped database prefixes on retained positive GAF and GPAD records. Preflight reports an affected population count and examples, strict mode rejects the ambiguity, and qualified IDs keep the sources distinct. Evidence-filtered and negated rows do not create an ambiguity. All 69 association and preflight tests passed with warnings treated as errors.
+
+### Final interpreter and reporting checks
+
+Ran `python tools/test_interpreters.py .venv/bin/python .venv-test-*/bin/python` on Linux. CPython 3.10.13, 3.11.16, 3.12.14, 3.13.15 and 3.14.7 each passed all 167 tests, none skipped, with warnings as errors. Overall line coverage was 94.68%. Individual critical modules ranged from 93.29% to 100%, now including clustering. Updated the recorded test matrix and CI checks for table regeneration, bibliography usage and script lint. Trimmed trailing empty lines in three archived baseline logs without changing measurements. Ruff and `git diff --check` passed.
