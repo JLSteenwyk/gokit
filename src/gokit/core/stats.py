@@ -6,33 +6,50 @@ from functools import lru_cache
 from math import comb, isfinite
 
 
+@lru_cache(maxsize=128)
+def _denominator(total: int, draws: int) -> int:
+    return comb(total, draws)
+
+
 @lru_cache(maxsize=16384)
 def _exact(total: int, marked: int, draws: int, hits: int, tail: str) -> float:
     """Sum integer table weights. Canonical margins guarantee support 0..draws.
 
-    Transposition and row/column exchanges are done by fisher_probability.
-    Every mass has the same denominator, so probability ties are exact even
-    when the individual probabilities cannot be represented as floats.
+    Rows, columns and transposition are handled by fisher_probability. Each
+    weight has the same denominator. The weights increase to the mode(s)
+    then decrease, so the strictly more probable outcomes form an interval.
+    For a two-sided test, walk into that interval from the observation and
+    stop on the first equal or smaller weight. Subtract *as integers* before
+    dividing. This avoids floating-point cancellation even for extreme tails.
     """
     if not draws or (tail == "over" and hits == 0) or (tail == "under" and hits == draws):
         return 1.0
-    other = total - marked
-    denom = comb(total, draws)
-    observed = comb(marked, hits) * comb(other, draws - hits)
-    if tail == "both" and hits == (draws + 1) * (marked + 1) // (total + 2):
-        # One of the modes of this hypergeometric distribution.
+    both = tail == "both"
+    mode = ((draws + 1) * (marked + 1)) // (total + 2)
+    if both and hits == mode:
         return 1.0
-    first = hits if tail == "over" else 0
-    last = hits if tail == "under" else draws
-    weight = observed if first == hits else comb(other, draws)
-    acc = 0
-    for k in range(first, last + 1):
-        if tail != "both" or weight <= observed:
-            acc += weight
-        # w(k+1) / w(k) for a draw without replacement.
-        if k < last:
+    other = total - marked
+    # Avoid retaining very large integers when study sizes are exceptional.
+    denom = _denominator(total, draws) if draws <= 16384 else comb(total, draws)
+    observed = weight = comb(marked, hits) * comb(other, draws - hits)
+    # For one-sided tests choose the shorter tail, inclusive if it is the
+    # requested one. Otherwise subtract the strict opposite tail.
+    forward = hits < mode if both else hits * 2 >= draws
+    complement = both or (tail == "over") != forward
+    acc = 0 if complement else observed
+    if forward:
+        for k in range(hits, draws):
             weight = weight * ((marked - k) * (draws - k)) // ((k + 1) * (other - draws + k + 1))
-    return acc / denom
+            if both and weight <= observed:
+                break
+            acc += weight
+    else:
+        for k in range(hits, 0, -1):
+            weight = weight * (k * (other - draws + k)) // ((marked - k + 1) * (draws - k + 1))
+            if both and weight <= observed:
+                break
+            acc += weight
+    return (denom - acc if complement else acc) / denom
 
 
 def fisher_probability(

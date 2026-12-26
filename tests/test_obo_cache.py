@@ -48,3 +48,15 @@ def test_obo_cache_invalidation_by_content(tmp_path: Path) -> None:
 
     assert second.cache_hit is False
     assert first.cache_path != second.cache_path
+
+
+def test_parseable_cache_corruption_is_rebuilt(tmp_path: Path) -> None:
+    path = tmp_path / "go.obo"
+    path.write_text(_obo_text("v1"))
+    graph = load_or_build_obo_cache(path, tmp_path)
+    old = graph.cache_path.read_bytes()
+    graph.cache_path.write_bytes(old.replace(b"biological_process", b"cellular_component"))
+    restored = load_or_build_obo_cache(path, tmp_path)
+    assert not restored.cache_hit
+    assert restored.go_to_namespace == graph.go_to_namespace
+    assert restored.cache_path.read_bytes() == old

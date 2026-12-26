@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import tempfile
@@ -13,7 +14,7 @@ from pathlib import Path
 from gokit.core.manifest import sha256_file
 from gokit.io.obo import OboGraph, OboMeta, read_ontology, relationship_policy
 
-_SCHEMA = 2
+_SCHEMA = 3
 
 
 @dataclass(kw_only=True)
@@ -41,15 +42,25 @@ def _compute_ancestors(go_to_parents: dict[str, set[str]]) -> dict[str, set[str]
 
 
 def _read(path: Path, key: str) -> OboCached:
-    with path.open(encoding="utf-8") as handle:
-        payload = json.load(handle)
+    with path.open("rb") as handle:
+        checksum = handle.read(32)
+        encoded = handle.read()
+    if hashlib.sha256(encoded).digest() != checksum:
+        raise ValueError("Damaged ontology cache")
+    payload = json.loads(encoded)
+    del encoded
     if payload["key"] != key:
         raise ValueError("Unexpected cache key")
     fields = payload["graph"]
     fields["meta"] = OboMeta(**fields["meta"])
     fields["obsolete"] = set(fields["obsolete"])
+    # JSON arrays can contain hundreds of thousands of duplicate ID strings.
+    # Reuse the primary keys and reject dangling references while decoding.
+    ids = {t: t for t in fields["go_to_namespace"]}
     for name in ("go_to_parents", "go_to_ancestors", "part_of"):
-        fields[name] = {term: set(parents) for term, parents in fields[name].items()}
+        fields[name] = {
+            ids[t]: set(map(ids.__getitem__, nodes)) for t, nodes in fields[name].items()
+        }
     if fields["go_to_ancestors"].keys() != fields["go_to_namespace"].keys():
         raise ValueError("Incomplete cache")
     return OboCached(**fields, cache_hit=True, cache_path=path)
@@ -58,12 +69,14 @@ def _read(path: Path, key: str) -> OboCached:
 def _write(path: Path, key: str, graph: OboGraph, ancestors: dict[str, set[str]]) -> None:
     data = {**vars(graph), "meta": asdict(graph.meta), "go_to_ancestors": ancestors}
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        "w", dir=path.parent, encoding="utf-8", delete=False
-    ) as handle:
+    encoded = json.dumps(
+        {"key": key, "graph": data}, default=sorted, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    with tempfile.NamedTemporaryFile("wb", dir=path.parent, delete=False) as handle:
         temp = Path(handle.name)
         try:
-            json.dump({"key": key, "graph": data}, handle, default=sorted, sort_keys=True)
+            handle.write(hashlib.sha256(encoded).digest())
+            handle.write(encoded)
             handle.close()
             os.replace(temp, path)
         finally:
@@ -75,7 +88,7 @@ def load_or_build_obo_cache(
 ) -> OboCached:
     policy = relationship_policy(relationships)
     key = f"v{_SCHEMA}-{sha256_file(obo_path)}-{'-'.join(policy)}"
-    path = (cache_dir or default_cache_dir()) / "obo" / f"{key}.json"
+    path = (cache_dir or default_cache_dir()) / "obo" / f"{key}.gocache"
     if path.is_file():
         try:
             return _read(path, key)

@@ -168,7 +168,7 @@ def execute(root, mode, seed):
         raise ValueError("Cold cache is already populated")
 
     def index():
-        return {p.name: p.stat().st_mtime_ns for p in cache.glob("obo/*.json")}
+        return {p.name: p.stat().st_mtime_ns for p in cache.glob("obo/*.gocache")}
 
     before = index()
     cmd = [sys.executable, BASE / "perf_worker.py", root, mode, cache]

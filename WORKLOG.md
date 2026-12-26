@@ -60,3 +60,9 @@ The independent yeast comparison stopped on an ID absent from the active set. SQ
 ### Statistical operating characteristics
 
 Recorded 91,000 simulation outcomes (two modes per synthetic replicate, one per fly draw). On the first replicate of each synthetic design, the count shortcut exactly matched an explicit gene-by-term construction. Used the complete runner for the fly null. Computed the 12-gene distribution with integer masses. Assessed uncertainty between replicates. Full pilot and seven-block performance measurement are next.
+
+### Full workflow profiling and verification
+
+Pilot ran 20 conditions and all numeric checks. Profiling at b3ad2b3 on the 16,000-gene, 5,000-node branched graph identified 7,310 distinct exact probability calculations. The plant graph spent much of the profiled cold run in JSON cache encoding. Implemented a mode-directed integer sum of strictly more likely tables for the two-sided complement and a shorter exact inclusive or complementary sum for each one-sided test. Introduced a second, bounded denominator cache. Used single-pass JSON encoding, checksums and shared primary IDs on decode. A parseable cache corruption test failed before the change and passed afterward.
+
+The suite passed 142 tests with 92% total coverage, 95% statistics, 100% enrichment and semantics, 93% associations and 96% OBO. All numeric ledgers, primary and sensitivity results for all organisms, and the four profiled result tables matched byte for byte after the changes. See `benchmarks/baseline/profile_workflow.json` and `benchmarks/results/profile_workflow.json`. These are instrumented diagnostics, excluded from timing comparisons.

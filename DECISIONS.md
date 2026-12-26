@@ -17,3 +17,6 @@
 
 - Use exact equality of the tested population member sets within each aspect for optional display grouping. All corresponding study memberships and directions then coincide. Choose the term with most ancestors, breaking ties by GO ID. Preserve every original row in the correction and in a separate mapping. Broader similarity clustering remains exploratory.
 - A comparison's scope counts selections of either sign. Show signs separately, distinguish untested from unselected and report no test of differences between studies.
+
+- Integer two-sided summation can subtract the strictly more probable central interval by unimodality of hypergeometric weights. The subtraction precedes division, preventing loss of small tail probabilities to cancellation. Use the shorter tail for prespecified one-sided tests. Cache up to 16,384 returned probabilities and 128 denominators for canonical support widths at most 16,384.
+- Cache schema 3 protects a compact, non-executable JSON payload with a leading 32-byte SHA-256 digest. It detects accidental corruption and is disposable. A checksum attached to its own data does not authenticate origin. Full explanations rebuild from the identified sources.

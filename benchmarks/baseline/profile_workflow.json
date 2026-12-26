@@ -1,0 +1,384 @@
+{
+  "branched": {
+    "cold": {
+      "probability_cache": {
+        "currsize": 7310,
+        "hits": 12690,
+        "maxsize": 16384,
+        "misses": 7310
+      },
+      "seconds": 29.764081612999984,
+      "stages": {
+        "assoc.py.load_associations": {
+          "calls": 1,
+          "cumulative_s": 2.6712883450000002,
+          "own_s": 0.615319665
+        },
+        "enrich.py._tables": {
+          "calls": 1,
+          "cumulative_s": 1.785778383,
+          "own_s": 0.001415294
+        },
+        "enrichment.py._build_go_to_pop_count": {
+          "calls": 1,
+          "cumulative_s": 0.8807155400000001,
+          "own_s": 0.07808559400000001
+        },
+        "enrichment.py.run_study": {
+          "calls": 4,
+          "cumulative_s": 9.464968329000001,
+          "own_s": 0.5615801060000001
+        },
+        "inputs.py._canonicalize": {
+          "calls": 1,
+          "cumulative_s": 0.7270470840000001,
+          "own_s": 0.46912196600000006
+        },
+        "inputs.py.prepare_inputs": {
+          "calls": 1,
+          "cumulative_s": 18.042450989000002,
+          "own_s": 0.008371835000000001
+        },
+        "obo.py.read_ontology": {
+          "calls": 1,
+          "cumulative_s": 1.3609579580000002,
+          "own_s": 0.159480316
+        },
+        "obo_cache.py._compute_ancestors": {
+          "calls": 1,
+          "cumulative_s": 0.6354069050000001,
+          "own_s": 0.059285559
+        },
+        "obo_cache.py._write": {
+          "calls": 1,
+          "cumulative_s": 8.828999821,
+          "own_s": 0.000146042
+        },
+        "obo_cache.py.load_or_build_obo_cache": {
+          "calls": 1,
+          "cumulative_s": 10.827456752,
+          "own_s": 0.000165037
+        },
+        "propagation.py.propagate_gene_to_go": {
+          "calls": 1,
+          "cumulative_s": 1.7339207410000002,
+          "own_s": 0.769334889
+        },
+        "stats.py._exact": {
+          "calls": 7310,
+          "cumulative_s": 7.001407341,
+          "own_s": 3.1278493810000003
+        },
+        "stats.py.adjust_pvalues": {
+          "calls": 4,
+          "cumulative_s": 0.8707051960000001,
+          "own_s": 0.005364339
+        },
+        "stats.py.fisher_probability": {
+          "calls": 20000,
+          "cumulative_s": 7.365105356000001,
+          "own_s": 0.25274847100000003
+        },
+        "writers.py.write_combined_tsv": {
+          "calls": 1,
+          "cumulative_s": 0.44650693,
+          "own_s": 0.248771974
+        },
+        "~.<built-in method math.comb>": {
+          "calls": 28412,
+          "cumulative_s": 3.8735579600000003,
+          "own_s": 3.8735579600000003
+        }
+      },
+      "table_sha256": "eff1c412b0f7d141dea397b463b3636d56587ef2e7f1c19da43f831657e742ce"
+    },
+    "warm": {
+      "probability_cache": {
+        "currsize": 7310,
+        "hits": 12690,
+        "maxsize": 16384,
+        "misses": 7310
+      },
+      "seconds": 19.639976536000002,
+      "stages": {
+        "assoc.py.load_associations": {
+          "calls": 1,
+          "cumulative_s": 2.7991597720000003,
+          "own_s": 0.6488830830000001
+        },
+        "enrich.py._tables": {
+          "calls": 1,
+          "cumulative_s": 1.913531077,
+          "own_s": 0.00124313
+        },
+        "enrichment.py._build_go_to_pop_count": {
+          "calls": 1,
+          "cumulative_s": 1.5272773700000002,
+          "own_s": 0.09624228400000001
+        },
+        "enrichment.py.run_study": {
+          "calls": 4,
+          "cumulative_s": 8.247363338000001,
+          "own_s": 0.39513961200000003
+        },
+        "inputs.py._canonicalize": {
+          "calls": 1,
+          "cumulative_s": 0.9472544650000001,
+          "own_s": 0.670335518
+        },
+        "inputs.py.prepare_inputs": {
+          "calls": 1,
+          "cumulative_s": 9.021696861,
+          "own_s": 0.008169991
+        },
+        "obo_cache.py._read": {
+          "calls": 1,
+          "cumulative_s": 0.10503202800000001,
+          "own_s": 0.004787297
+        },
+        "obo_cache.py.load_or_build_obo_cache": {
+          "calls": 1,
+          "cumulative_s": 0.10709441300000001,
+          "own_s": 0.00010329800000000001
+        },
+        "propagation.py.propagate_gene_to_go": {
+          "calls": 1,
+          "cumulative_s": 2.413538909,
+          "own_s": 1.2131988900000001
+        },
+        "stats.py._exact": {
+          "calls": 7310,
+          "cumulative_s": 6.496036424000001,
+          "own_s": 2.854076007
+        },
+        "stats.py.adjust_pvalues": {
+          "calls": 4,
+          "cumulative_s": 0.515666285,
+          "own_s": 0.004665004
+        },
+        "stats.py.fisher_probability": {
+          "calls": 20000,
+          "cumulative_s": 6.773177208000001,
+          "own_s": 0.190089583
+        },
+        "writers.py.write_combined_tsv": {
+          "calls": 1,
+          "cumulative_s": 0.424987838,
+          "own_s": 0.235138287
+        },
+        "~.<built-in method math.comb>": {
+          "calls": 28412,
+          "cumulative_s": 3.6419604170000004,
+          "own_s": 3.6419604170000004
+        }
+      },
+      "table_sha256": "eff1c412b0f7d141dea397b463b3636d56587ef2e7f1c19da43f831657e742ce"
+    }
+  },
+  "plant": {
+    "cold": {
+      "probability_cache": {
+        "currsize": 1395,
+        "hits": 17153,
+        "maxsize": 16384,
+        "misses": 1395
+      },
+      "seconds": 91.85364013399997,
+      "stages": {
+        "assoc.py.load_associations": {
+          "calls": 1,
+          "cumulative_s": 3.546447198,
+          "own_s": 0.8598920830000001
+        },
+        "comparison.py.write_identical_groups": {
+          "calls": 1,
+          "cumulative_s": 5.168566963,
+          "own_s": 2.909782147
+        },
+        "enrich.py._semantic": {
+          "calls": 1,
+          "cumulative_s": 0.431366152,
+          "own_s": 0.002302222
+        },
+        "enrich.py._tables": {
+          "calls": 1,
+          "cumulative_s": 1.571117,
+          "own_s": 0.0011196510000000002
+        },
+        "enrichment.py._build_go_to_pop_count": {
+          "calls": 1,
+          "cumulative_s": 1.1455200650000001,
+          "own_s": 0.155582299
+        },
+        "enrichment.py.run_study": {
+          "calls": 2,
+          "cumulative_s": 2.0952144830000003,
+          "own_s": 0.657779671
+        },
+        "inputs.py._canonicalize": {
+          "calls": 1,
+          "cumulative_s": 1.1962165020000002,
+          "own_s": 0.8756337790000001
+        },
+        "inputs.py.prepare_inputs": {
+          "calls": 1,
+          "cumulative_s": 81.84666357600001,
+          "own_s": 0.008475134
+        },
+        "obo.py.read_ontology": {
+          "calls": 1,
+          "cumulative_s": 12.620275971000002,
+          "own_s": 1.553527123
+        },
+        "obo_cache.py._compute_ancestors": {
+          "calls": 1,
+          "cumulative_s": 4.857962534,
+          "own_s": 0.619715203
+        },
+        "obo_cache.py._write": {
+          "calls": 1,
+          "cumulative_s": 54.69950741900001,
+          "own_s": 0.00017928600000000002
+        },
+        "obo_cache.py.load_or_build_obo_cache": {
+          "calls": 1,
+          "cumulative_s": 72.18786075300001,
+          "own_s": 0.00015079200000000002
+        },
+        "propagation.py.propagate_gene_to_go": {
+          "calls": 1,
+          "cumulative_s": 1.9369771990000002,
+          "own_s": 0.9713835070000001
+        },
+        "semantic.py.pairwise_semantic_similarity": {
+          "calls": 1,
+          "cumulative_s": 0.40044581300000004,
+          "own_s": 0.00033007500000000004
+        },
+        "stats.py._exact": {
+          "calls": 1395,
+          "cumulative_s": 0.171887961,
+          "own_s": 0.085760498
+        },
+        "stats.py.adjust_pvalues": {
+          "calls": 2,
+          "cumulative_s": 0.529923691,
+          "own_s": 0.002336655
+        },
+        "stats.py.fisher_probability": {
+          "calls": 18548,
+          "cumulative_s": 0.411687493,
+          "own_s": 0.153590221
+        },
+        "writers.py.write_combined_tsv": {
+          "calls": 1,
+          "cumulative_s": 0.388020448,
+          "own_s": 0.21855444200000002
+        },
+        "~.<built-in method math.comb>": {
+          "calls": 4726,
+          "cumulative_s": 0.086127463,
+          "own_s": 0.086127463
+        }
+      },
+      "table_sha256": "c7c34658184f5e4e534d332d9d39247a3ce49acc6d8de3f684b91828cc97360e"
+    },
+    "warm": {
+      "probability_cache": {
+        "currsize": 1395,
+        "hits": 17153,
+        "maxsize": 16384,
+        "misses": 1395
+      },
+      "seconds": 21.19444954499997,
+      "stages": {
+        "assoc.py.load_associations": {
+          "calls": 1,
+          "cumulative_s": 3.569645168,
+          "own_s": 0.873701803
+        },
+        "comparison.py.write_identical_groups": {
+          "calls": 1,
+          "cumulative_s": 4.7809573290000005,
+          "own_s": 2.7121908940000004
+        },
+        "enrich.py._semantic": {
+          "calls": 1,
+          "cumulative_s": 0.7482159150000001,
+          "own_s": 0.007407721000000001
+        },
+        "enrich.py._tables": {
+          "calls": 1,
+          "cumulative_s": 1.599939333,
+          "own_s": 0.001164764
+        },
+        "enrichment.py._build_go_to_pop_count": {
+          "calls": 1,
+          "cumulative_s": 1.3203573510000002,
+          "own_s": 0.174033453
+        },
+        "enrichment.py.run_study": {
+          "calls": 2,
+          "cumulative_s": 2.2667878100000003,
+          "own_s": 0.6936486040000001
+        },
+        "inputs.py._canonicalize": {
+          "calls": 1,
+          "cumulative_s": 0.9681312150000001,
+          "own_s": 0.660654261
+        },
+        "inputs.py.prepare_inputs": {
+          "calls": 1,
+          "cumulative_s": 11.139586883000002,
+          "own_s": 0.013415589
+        },
+        "obo_cache.py._read": {
+          "calls": 1,
+          "cumulative_s": 1.510348478,
+          "own_s": 0.071055512
+        },
+        "obo_cache.py.load_or_build_obo_cache": {
+          "calls": 1,
+          "cumulative_s": 1.52526129,
+          "own_s": 0.000121106
+        },
+        "propagation.py.propagate_gene_to_go": {
+          "calls": 1,
+          "cumulative_s": 1.69797445,
+          "own_s": 0.8729714860000001
+        },
+        "semantic.py.pairwise_semantic_similarity": {
+          "calls": 1,
+          "cumulative_s": 0.7160097040000001,
+          "own_s": 0.00039538
+        },
+        "stats.py._exact": {
+          "calls": 1395,
+          "cumulative_s": 0.18753571400000002,
+          "own_s": 0.09351848900000001
+        },
+        "stats.py.adjust_pvalues": {
+          "calls": 2,
+          "cumulative_s": 0.522302247,
+          "own_s": 0.008691226
+        },
+        "stats.py.fisher_probability": {
+          "calls": 18548,
+          "cumulative_s": 0.45740301200000005,
+          "own_s": 0.17452962300000002
+        },
+        "writers.py.write_combined_tsv": {
+          "calls": 1,
+          "cumulative_s": 0.382632364,
+          "own_s": 0.214239547
+        },
+        "~.<built-in method math.comb>": {
+          "calls": 4726,
+          "cumulative_s": 0.09401722500000001,
+          "own_s": 0.09401722500000001
+        }
+      },
+      "table_sha256": "c7c34658184f5e4e534d332d9d39247a3ce49acc6d8de3f684b91828cc97360e"
+    }
+  }
+}

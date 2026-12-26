@@ -75,9 +75,10 @@ def profile(name):
         ]
         report = {}
         for mode in ("cold", "warm"):
-            from gokit.core.stats import _exact
+            from gokit.core.stats import _denominator, _exact
 
             _exact.cache_clear()
+            _denominator.cache_clear()
             pr = cProfile.Profile()
             if pr.runcall(main, args) != 0:
                 raise ValueError("Profile workload failed")
