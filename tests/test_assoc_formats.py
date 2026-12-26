@@ -89,3 +89,10 @@ def test_read_id2gos_semicolon_go_list(tmp_path: Path) -> None:
     assoc = read_associations(assoc_txt, "id2gos")
     assert assoc["geneA"] == {"GO:0008150", "GO:0003674"}
     assert assoc["geneB"] == {"GO:0005575"}
+
+
+def test_wide_headerless_id2gos_keeps_every_term(tmp_path: Path) -> None:
+    source = tmp_path / "mapping.tsv"
+    terms = [f"GO:{i:07d}" for i in range(8)]
+    _write(source, "\t".join(["gene", *terms]) + "\n")
+    assert read_associations(source, "auto") == {"gene": set(terms)}

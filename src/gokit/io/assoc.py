@@ -62,6 +62,11 @@ def _detect_assoc_format(path: Path) -> str:
                 and _GO_RE.fullmatch(cols[2])
             ):
                 return "gene2go"
+            # A wide tab-delimited GO list also has GO IDs in columns 4 and 5.
+            if len(cols) >= 2 and all(
+                _GO_RE.fullmatch(term) for field in cols[1:] for term in re.split("[;,]", field)
+            ):
+                return "id2gos"
             if len(cols) >= 7 and _GO_RE.fullmatch(cols[4]):
                 return "gaf"
             if len(cols) >= 6 and _GO_RE.fullmatch(cols[3]):
