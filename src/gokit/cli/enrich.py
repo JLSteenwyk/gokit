@@ -11,7 +11,7 @@ from pathlib import Path
 
 from gokit.cli.common import parse_csv_list
 from gokit.cli.inputs import parse_inputs, register_inputs, warn
-from gokit.core.enrichment import TEST_DIRECTIONS
+from gokit.core.enrichment import TEST_DIRECTIONS, inference_labels
 from gokit.core.inputs import PreparedRun, prepare_inputs
 from gokit.core.manifest import build_input_files, default_manifest, write_manifest
 from gokit.core.propagation import propagate_gene_to_go
@@ -318,9 +318,7 @@ def run(args: argparse.Namespace) -> int:
     records = build_input_files(files.items(), base=manifest_path.parent)
     prepared = prepare_inputs(files, settings, Path(args.cache_dir))
     warn(prepared.diagnostics)
-    alternative = {"both": "two-sided", "legacy": "selected-tail", "legacy-over": "over"}.get(
-        args.test_direction, args.test_direction
-    )
+    alternative, family = inference_labels(args.test_direction)
     manifest = default_manifest(
         command="gokit enrich",
         seed=args.seed,
@@ -343,7 +341,7 @@ def run(args: argparse.Namespace) -> int:
         "association_version": args.association_version,
         "test_direction": args.test_direction,
         "alternative": alternative,
-        "family": "study_hits" if args.test_direction == "legacy-over" else "population_terms",
+        "family": family,
         "store_items": args.store_items,
         "semantic": {
             "enabled": args.compare_semantic,

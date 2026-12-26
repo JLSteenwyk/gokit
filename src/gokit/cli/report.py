@@ -1,115 +1,109 @@
-"""report subcommand."""
+"""Summarize a verified primary output, with support for historical TSV runs."""
 
 from __future__ import annotations
 
 import argparse
-import csv
+import heapq
 from pathlib import Path
 
-from gokit.io.results import find_manifest, primary_output, read_manifest
+from gokit.io.results import find_manifest, primary_output, read_manifest, result_rows
+
+_TABLES = {".tsv", ".jsonl", ".parquet"}
 
 
 def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
-    parser = subparsers.add_parser(
-        "report",
-        help="Build a consolidated markdown report for a gokit run",
-    )
-    parser.add_argument("--run", required=True, help="Run directory, output prefix, or TSV file")
+    parser = subparsers.add_parser("report", help="Build a Markdown report for a gokit run")
     parser.add_argument(
-        "--out",
-        default="",
-        help="Report markdown path (default: <run>/run_report.md)",
+        "--run", required=True, help="Run directory, prefix, manifest or primary table"
     )
-    parser.add_argument("--top-n", type=int, default=10, help="Top terms to include")
+    parser.add_argument(
+        "--out", default="", help="Markdown path. Defaults to a file beside the results."
+    )
+    parser.add_argument("--top-n", type=int, default=10, help="Top rows across studies")
     parser.set_defaults(func=run)
 
 
-def _find_primary_tsv(run_path: Path) -> Path:
-    if run_path.is_file() and run_path.suffix == ".tsv":
-        return run_path
-    candidate = Path(str(run_path) + ".tsv")
-    if candidate.exists():
-        return candidate
-    if run_path.is_dir():
-        batch = run_path / "all_studies.tsv"
-        if batch.exists():
-            return batch
-        single = sorted(run_path.glob("*.tsv"))
-        for p in single:
-            if not p.name.endswith(".summary.tsv"):
-                return p
-    raise FileNotFoundError("Could not locate a primary enrichment TSV for report generation.")
+def _primary(run: Path, manifest: Path | None, data: dict) -> Path:
+    selected = run.is_file() and run.suffix in _TABLES
+    if manifest and data.get("schema_version") == "2":
+        formats = [run.suffix[1:]] if selected else ["tsv", "jsonl", "parquet"]
+        path = primary_output(manifest, data, formats)
+        if selected and not run.samefile(path):
+            raise ValueError("The requested table does not belong to the run")
+        return path
+    if selected:
+        return run
+    if run.is_dir():
+        if (run / "all_studies.tsv").is_file():
+            return run / "all_studies.tsv"
+        choices = [p for p in run.glob("*.tsv") if not p.name.endswith(".summary.tsv")]
+        if len(choices) == 1:
+            return choices[0]
+    elif Path(f"{run}.tsv").is_file():
+        return Path(f"{run}.tsv")
+    raise ValueError("Cannot identify the primary table. Pass its path explicitly.")
 
 
-def _read_tsv_rows(path: Path) -> list[dict[str, str]]:
-    with path.open("r", encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle, delimiter="\t"))
+def _default_out(run: Path) -> Path:
+    if run.is_dir():
+        return run / "run_report.md"
+    if run.is_file() and run.suffix in _TABLES:
+        return run.with_suffix(".report.md")
+    return Path(f"{run}.report.md")
 
 
-def _sort_rows(rows: list[dict[str, str]], top_n: int) -> list[dict[str, str]]:
-    def _padj(row: dict[str, str]) -> float:
-        raw = row.get("p_adjusted", "1")
-        try:
-            return float(raw)
-        except ValueError:
-            return 1.0
-
-    return sorted(
-        rows,
-        key=lambda r: (_padj(r), r.get("GO", r.get("go_id", ""))),
-    )[: max(1, top_n)]
+def _cell(value):
+    return str(value).replace("|", r"\|").replace("\n", " ")
 
 
-def _default_out(run_path: Path) -> Path:
-    if run_path.is_dir():
-        return run_path / "run_report.md"
-    if run_path.suffix == ".tsv":
-        return run_path.with_suffix(".report.md")
-    return Path(str(run_path) + ".report.md")
-
-
-def run(args: argparse.Namespace) -> int:
-    run_path = Path(args.run)
-    # Accept either existing directories/files or output prefixes.
-    out_path = Path(args.out) if args.out else _default_out(run_path)
-    manifest_path = find_manifest(run_path)
-    manifest = read_manifest(manifest_path) if manifest_path else {}
-    try:
-        if manifest_path and manifest.get("schema_version") == "2":
-            tsv_path = primary_output(manifest_path, manifest, ["tsv"])
-        else:
-            tsv_path = _find_primary_tsv(run_path)
-    except FileNotFoundError:
-        print(f"Run path does not exist or no TSV found for report input: {run_path}")
-        return 1
-
-    rows = _read_tsv_rows(tsv_path)
-    top = _sort_rows(rows, args.top_n)
-
-    lines: list[str] = []
-    lines.append("# GOKIT Run Report")
-    lines.append("")
-    lines.append(f"- Primary table: `{tsv_path}`")
-    lines.append(f"- Total rows: `{len(rows)}`")
-    if manifest_path:
-        lines.append(f"- Manifest: `{manifest_path}`")
-    lines.append("")
-
+def _build(args):
+    if args.top_n <= 0:
+        raise ValueError("Use a positive --top-n")
+    requested = Path(args.run)
+    out = Path(args.out) if args.out else _default_out(requested)
+    manifest = find_manifest(requested)
+    data = read_manifest(manifest) if manifest else {}
+    primary = _primary(requested, manifest, data)
+    protected = {primary.resolve()}
+    verified = manifest and data.get("schema_version") == "2"
     if manifest:
-        lines.append("## Run Metadata")
-        lines.append("")
-        lines.append(f"- Command: `{manifest.get('command', 'na')}`")
-        lines.append(f"- Created (UTC): `{manifest.get('created_at_utc', 'na')}`")
-        lines.append(f"- Method: `{manifest.get('method', 'na')}`")
-        lines.append(f"- Alpha: `{manifest.get('alpha', 'na')}`")
-        lines.append(f"- Namespace: `{manifest.get('namespace', 'na')}`")
-        lines.append("")
+        protected.add(manifest.resolve())
+        if verified:
+            for record in data["inputs"] + data["outputs"]:
+                protected.add((manifest.parent / record["path"]).resolve())
+    if out.resolve() in protected or (
+        out.exists() and any(p.is_file() and p.samefile(out) for p in protected)
+    ):
+        raise ValueError("The report would replace an input, output or manifest")
+    count = 0
 
-    if manifest.get("schema_version") == "2":
+    def entries():
+        nonlocal count
+        for row in result_rows(primary):
+            count += 1
+            prob = float(row["p_adjusted"])
+            if not 0 <= prob <= 1:
+                raise ValueError("Invalid adjusted p-value in table")
+            yield prob, row["go_id"], row.get("study_id", ""), count, row
+
+    top = heapq.nsmallest(args.top_n, entries())
+    lines = ["# GOKIT Run Report", "", f"Primary table `{primary}`. Total rows {count:,}.", ""]
+    if manifest:
         lines.extend(
             [
-                f"gokit {manifest['gokit_version']} used the {manifest['settings']['alternative']} "
-                f"alternative over {manifest['settings']['family']}.",
+                f"Manifest `{manifest}`.",
+                "",
+                f"Correction `{data.get('method', 'unknown')}` with cutoff "
+                f"{data.get('alpha', 'unknown')} in aspect `{data.get('namespace', 'unknown')}`.",
+                "",
+            ]
+        )
+    if verified:
+        lines.extend(
+            [
+                f"gokit {data['gokit_version']} used the {data['settings']['alternative']} "
+                f"alternative over `{data['settings']['family']}`. Table checksum verified. "
+                "Use `gokit explain` to replay input evidence.",
                 "",
                 "## Study coverage",
                 "",
@@ -117,49 +111,45 @@ def run(args: argparse.Namespace) -> int:
                 "|---|---:|---:|---:|",
             ]
         )
-        for sid, report in manifest["diagnostics"]["studies"].items():
+        for sid, report in data["diagnostics"]["studies"].items():
             lines.append(
-                f"| {sid} | {report['effective']} | {report['annotated']} | "
-                f"{manifest['family_sizes'][sid]} |"
+                f"| {_cell(sid)} | {report['effective']} | {report['annotated']} | "
+                f"{data['family_sizes'][sid]} |"
             )
-        lines.append("")
-        for warning in manifest["diagnostics"]["warnings"]:
-            lines.append(f"- {warning}")
-        lines.append("")
-
-    lines.append("## Top Terms")
-    lines.append("")
-    if not top:
-        lines.append("No rows found.")
+        lines.extend(["", *(f"- {_cell(w)}" for w in data["diagnostics"]["warnings"]), ""])
     else:
-        is_batch = "study_id" in top[0]
-        if is_batch:
-            lines.append("| study_id | GO | NS | direction | p_adjusted |")
-            lines.append("|---|---|---|---:|---:|")
-            for row in top:
-                lines.append(
-                    f"| {row.get('study_id', '')} | {row.get('GO', '')} | {row.get('NS', '')} | "
-                    f"{row.get('direction', '')} | {row.get('p_adjusted', '')} |"
-                )
-        else:
-            lines.append("| GO | NS | direction | p_adjusted |")
-            lines.append("|---|---|---|---:|")
-            for row in top:
-                lines.append(
-                    f"| {row.get('GO', '')} | {row.get('NS', '')} | "
-                    f"{row.get('direction', '')} | {row.get('p_adjusted', '')} |"
-                )
-    lines.append("")
-
-    if run_path.is_dir():
-        lines.append("## Output Files")
-        lines.append("")
-        for p in sorted(run_path.rglob("*")):
-            if p.is_file() and p.resolve() != out_path.resolve():
-                lines.append(f"- `{p.relative_to(run_path)}`")
-        lines.append("")
-
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Report written: {out_path}")
+        lines.extend(["Standalone or historical table. No manifest verification.", ""])
+    lines.extend(
+        [
+            "## Top Terms",
+            "",
+            "Ranked within the combined output by adjusted p-value. "
+            "Each study has a separate correction family.",
+            "",
+            "| Study | GO | Aspect | Direction | Study hits | Population hits | Adjusted p |",
+            "|---|---|---|---|---:|---:|---:|",
+        ]
+    )
+    for prob, goid, sid, _, row in top:
+        counts = [
+            f"{row.get(k + '_count', '?')}/{row.get(k + '_n', '?')}" for k in ("study", "pop")
+        ]
+        lines.append(
+            f"| {_cell(sid) or 'study'} | {_cell(goid)} | {_cell(row['namespace'])} | "
+            f"{_cell(row['direction'])} | {counts[0]} | {counts[1]} | {prob:.6g} |"
+        )
+    if not top:
+        lines.extend(["", "No rows found."])
+    if verified:
+        lines.extend(["", "## Output Files", "", *(f"- `{r['path']}`" for r in data["outputs"])])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Report written: {out}")
     return 0
+
+
+def run(args: argparse.Namespace) -> int:
+    try:
+        return _build(args)
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"Invalid result or manifest field: {exc}") from exc

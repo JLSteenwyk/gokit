@@ -10,6 +10,16 @@ from gokit.core.stats import adjust_pvalues, fisher_probability
 TEST_DIRECTIONS = ("both", "two-sided", "over", "under", "legacy", "legacy-over")
 
 
+def inference_labels(direction: str) -> tuple[str, str]:
+    """Canonical test and family names, shared by the manifest and replay."""
+    if direction not in TEST_DIRECTIONS:
+        raise ValueError(f"Unknown test direction {direction}")
+    alternative = {"both": "two-sided", "legacy": "selected-tail", "legacy-over": "over"}.get(
+        direction, direction
+    )
+    return alternative, ("study_hits" if direction == "legacy-over" else "population_terms")
+
+
 @dataclass
 class EnrichmentResult:
     go_id: str

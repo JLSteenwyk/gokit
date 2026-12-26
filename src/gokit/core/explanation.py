@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from gokit.cache.obo_cache import OboCached
+from gokit.core.enrichment import inference_labels
 from gokit.core.inputs import InputSettings, prepare_inputs
 from gokit.io.results import verified_file
 
@@ -122,6 +123,20 @@ def replay(info: dict, family: dict, metadata: dict, manifest_path: Path, table:
     # Rebuild independently, without trusting a persisted ontology cache.
     with TemporaryDirectory() as tmp:
         run = prepare_inputs(sources, settings, Path(tmp))
+    alternative, label = inference_labels(config["test_direction"])
+    if (
+        (alternative, label) != (config["alternative"], config["family"])
+        or run.id_mode != config["id_mode"]
+        or run.diagnostics["association"]["format"] != config["format"]
+        or run.graph.meta.data_version != metadata["ontology"]["data_version"]
+        or run.graph.meta.format_version != metadata["ontology"]["format_version"]
+        or settings.namespace != metadata["namespace"]
+        or list(settings.relationships) != metadata["relationships"]
+        or set(run.studies) != set(metadata["family_sizes"])
+        or len(sources) != len(metadata["inputs"])
+        or not 0 <= metadata["alpha"] <= 1
+    ):
+        raise ValueError("Inconsistent run metadata. Check the manifest against the inputs.")
     computed = run.runner.run_study(
         study_genes=run.studies[sid],
         namespace_filter=settings.namespace,

@@ -161,3 +161,36 @@ def test_unavailable_source_or_missing_run(tmp_path, capsys):
     assert main(args) == 1
     assert "unavailable" in capsys.readouterr().err
     assert main([*args, "--no-replay"]) == 0
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [("alternative", "under"), ("family", "study_hits"), ("id_mode", "int"), ("format", "gpad")],
+)
+def test_replay_rejects_inconsistent_settings(tmp_path, capsys, field, value):
+    root = _make(tmp_path)
+    assert main(_args(root)) == 0
+    path = root / "run.manifest.json"
+    data = json.loads(path.read_text())
+    data["settings"][field] = value
+    path.write_text(json.dumps(data))
+    assert main(["explain", "--run", str(path), "--go-id", TERM]) == 1
+    assert "inconsistent" in capsys.readouterr().err.lower()
+
+
+@pytest.mark.parametrize("fmt", ["tsv", "jsonl", "parquet"])
+def test_report_uses_verified_primary_and_protects_files(tmp_path, fmt):
+    if fmt == "parquet":
+        pytest.importorskip("pyarrow")
+    root = _make(tmp_path, True)
+    assert main(_args(root, fmt, True)) == 0
+    path = root / "run" / f"all_studies.{fmt}"
+    args = ["report", "--run", str(path)]
+    assert main(args) == 0
+    assert TERM in path.with_suffix(".report.md").read_text()
+    for target in [path, root / "run.manifest.json", root / "study_a.txt"]:
+        before = target.read_bytes()
+        assert main([*args, "--out", str(target)]) == 1
+        assert before == target.read_bytes()
+    assert main([*args, "--top-n", "0"]) == 1
+    assert main(["report", "--run", str(root / "run")]) == 0
