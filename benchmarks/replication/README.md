@@ -22,4 +22,12 @@ The [reproduction driver](../../paper/scripts/reproduce.py) still compares prima
 
 ## Performance series
 
-The [timing protocol](../PROTOCOL.md#review-stage-timing-replication) specifies the receipt of three series. Each uses a matched design of 20 conditions measured in seven randomized blocks. The article uses the series collected on the final inference implementation. The [initial](initial/) and [review](review/) files preserve earlier observations. Process load, individual measurements and revisions are recorded. Do not pool these series or attribute timing differences between revisions to a particular change. The host was shared.
+The [timing protocol](../PROTOCOL.md#review-stage-timing-replication) defines three series. Each uses a matched design of 20 conditions measured in seven randomized blocks. The article uses the series collected on the final inference implementation. The [initial](initial/) and [review](review/) files preserve earlier observations. Process load, individual measurements and revisions are recorded. Do not pool these series or attribute timing differences between revisions to a particular change. The host was shared.
+
+| Series | Source revision | Slower with saved cache | Fly API, gokit / GOATOOLS | Plant API, gokit / GOATOOLS |
+|---|---|---|---:|---:|
+| Initial | `b93c304` | Batch, medium | 1.38 / 3.98 s | 2.45 / 3.65 s |
+| Review | `5e4edd3` | Batch | 1.25 / 3.32 s | 1.86 / 3.31 s |
+| Final | `ab6b67f` | Batch, branched, small | 1.36 / 3.40 s | 1.96 / 3.54 s |
+
+Values are medians from the two APIs returning gene members. [S8 Table](../../paper/tables/S8_replication.tsv) reports quartiles, throughput, peak RSS and load for every condition. The [evidence script](../../paper/scripts/evidence.py) checks all three raw tables and machine records, verifies the shared design and recomputes the quartiles. The output hash of each condition matched across 21 trials. Only the final series contributes to Fig 3 and S6. The 0.1.7 workload uses the historical test at both revisions and is separate from the public-dataset comparison.

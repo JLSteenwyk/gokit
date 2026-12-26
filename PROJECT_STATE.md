@@ -1,7 +1,7 @@
 # gokit research branch
 
-Local branch `research/reproducible-enrichment` from [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). The workspace parent holds `GOKIT_MASTER_PLAN.md`. Run commands from this directory. No publication or upstream changes are authorized.
+The workspace root contains `GOKIT_MASTER_PLAN.md`. This repository is on local branch `research/reproducible-enrichment` from [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). Use the repository root for all documented commands.
 
-## Current milestone
+## Review status
 
-Phases 1–8 have a tested implementation, comparative data and a local manuscript draft. Phase 9 is under way. Verify the optional descriptive study clustering, repeat the clean reconstruction and review the release and manuscript. Read TODO.md and the latest WORKLOG.md entries to resume.
+Phases 1–8 are implemented. Phase 9 yielded additional regression tests and external reader checks. The tests and release artifacts passed. The remaining work is to archive the final performance repeat, refresh the paper and verify its integrated reconstruction. The [evidence index](docs/COMPLETION.md), [review](docs/CRITICAL_REVIEW.md), [work log](WORKLOG.md) and [outstanding tasks](TODO.md) describe the local state. Check Git status, the latest log entries and the links before resuming. Do not push, publish, archive externally or submit without explicit authorization.

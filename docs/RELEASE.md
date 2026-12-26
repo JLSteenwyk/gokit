@@ -32,3 +32,16 @@ Check `cffconvert --validate` in its own environment. Inspect both archives for 
 Install the newly built wheel in a fresh environment. Run `python -m pip check`, `gokit --version` and `--help` for the six aliases. From a separate extraction of the source distribution run `bash examples/mini/run.sh` using the installed wheel. Verify the installation location, version and a successful `replayed` explanation. Check that the installed wheel does not report an unrelated Git revision.
 
 Before a release, repeat the [reference suite](../benchmarks/README.md), archive the exact test data and code with their license and attribution records, and have the maintainers review the migration and research claims. Publishing the code, creating a release, updating public documentation, archiving externally and submitting a paper each require explicit authorization. The existing upstream workflow deploys the site after a push to main. Do not push during these local checks.
+
+## Local verification record
+
+The package inputs in revision `1c15865d19e77bcd0666c3fa9662b7a1b31e1901` produced the following local artifacts with Hatchling under CPython 3.12.14. The unmodified package sources can be checked with `git diff 1c15865 HEAD -- src pyproject.toml README.md CITATION.cff LICENSE.md examples/mini`.
+
+| File | SHA-256 |
+|---|---|
+| `gokit-0.2.0.dev0-py3-none-any.whl` | `2c31929e0585098d006ba36e4d40192b60af7e54bfc6875661e128d281ef6145` |
+| `gokit-0.2.0.dev0.tar.gz` | `c14b7204891badae4aeb4a52d476c210dcc0743e6574a79d48cad59b5373568f` |
+
+Both passed strict Twine checks. Separate installations in fresh virtual environments passed dependency checks and reported the same version as package metadata. The wheel supplied all six aliases and the source archive included the example ontology. Running the example in an extracted directory gave identical single and batch tables, comparison, groups, similarity matrix, merge table and JSON explanation. The installed wheel correctly left the checkout revision unset. Seven input and 18 output hashes matched in the batch manifest. The example produced PDF and PNG heatmaps and an SVG network.
+
+The [matrix](../benchmarks/results/tests.tsv) records 172 tests on each of five Linux interpreters. Three additional research-harness tests run via `python -m unittest discover -s paper/scripts -p 'test_*.py'`. Ruff, the synthetic timing smoke check with two blocks, CFF validation and the warning-strict Sphinx site build also passed locally. No hosted CI, release or site deployment was initiated.

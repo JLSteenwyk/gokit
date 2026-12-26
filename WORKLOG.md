@@ -154,3 +154,9 @@ The next fresh checkout, ab6b67f, installed the pinned dependencies and download
 ### Paired simulation audit
 
 Matched outcomes by replicate within each global null and within the signal/minus-random-annotations pair. Recomputed all differences and Monte Carlo errors in base R. With 10% annotation probability, 126 of 5,000 pairs selected at least one term under the selected-tail rule alone. The reverse count was zero. The difference was 2.52 percentage points with paired Monte Carlo SE 0.22. Added the paired table and the R check to the reproduction command. Regenerated the article and checked page layout.
+
+### Final timing and rendering
+
+All 420 measured processes across the initial, review and final series completed. The final series ran from a clean ab6b67f checkout on the regenerated inputs with the final package code. The comparison engine verified workload hashes, randomized order, seeds, output hashes and statistics within each mode. All 60 groups of seven trials were recalculated from individual observations. Membership-returning fly medians were 1.36 and 3.40 s for gokit and GOATOOLS, respectively. For plant they were 1.96 and 3.54 s. Saved-cache medians were higher for three of six workloads on the final series. Three workloads changed ordering across series. The updated figure shows elapsed time and peak resident memory without extrapolating to other machines.
+
+The final render checked 249 derived values, 91 numerical insertions, 36 reference entries, a main table and nine supporting table files. The PDF has eight pages, the abstract 185 words and the non-legend text including the abstract 2,330 words. Inspected the revised page layout, embedded fonts, figure bounds, 600 dpi LZW TIFFs and Word native equations.

@@ -167,9 +167,11 @@ Replaying the lowest adjusted probability in each study recovered 240 hits, incl
 \hypertarget{computational-cost}{%
 \subsection{Computational cost}\label{computational-cost}}
 
-Seven randomized blocks of fresh processes measured elapsed time and peak resident memory on a shared Linux workstation with an AMD Ryzen Threadripper PRO 7995WX (Fig 3). Numerical libraries used one thread. For the two fly lists, the median command-line time fell from 4.25 to 2.86 seconds with a saved ontology cache. Cache reuse increased median time in 2 of 6 workloads.
+Seven randomized blocks of fresh processes measured elapsed time and peak resident memory on a shared Linux workstation with an AMD Ryzen Threadripper PRO 7995WX (Fig 3). Numerical libraries used one thread (S6 and S7 Tables). For the two fly lists, the median command-line time fell from 3.81 to 2.83 seconds with a saved ontology cache. Cache reuse increased median time in 3 of 6 workloads.
 
-Using identical pre-expanded memberships, the median time for Python analyses returning gene members was 1.38 seconds for gokit (interquartile range 1.29--1.58) and 3.98 for GOATOOLS (3.88--4.23) on fly. Corresponding plant medians were 2.45 and 3.65 seconds. Median peak resident memory for the fly processes was 116 and 305 MiB, respectively. These measurements include population setup and result construction. They exclude imports and graph parsing. Differences in returned objects and machine load limit comparisons.
+Using identical pre-expanded memberships, the median time for Python analyses returning gene members was 1.36 seconds for gokit (interquartile range 1.18--1.41) and 3.40 for GOATOOLS (3.27--3.59) on fly. Corresponding plant medians were 1.96 and 3.54 seconds. Median peak resident memory for the fly processes was 114 and 302 MiB, respectively. These measurements include population setup and result construction. They exclude imports and graph parsing. Differences in returned objects and machine load limit comparisons.
+
+Fig 3 reports the final implementation. Across 3 software revisions (420 measured processes), output hashes matched within each workload and mode. The gokit median was lower in 6 of 6 membership comparisons. The ordering of fresh and saved cache medians changed in 3 workloads (S8 Table).
 
 \clearpage
 \begin{figure}[!htbp]

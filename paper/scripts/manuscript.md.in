@@ -93,9 +93,11 @@ Replaying the lowest adjusted probability in each study recovered {{study_hits}}
 
 ### Computational cost
 
-Seven randomized blocks of fresh processes measured elapsed time and peak resident memory on a shared Linux workstation with an AMD Ryzen Threadripper PRO 7995WX (Fig 3). Numerical libraries used one thread. For the two fly lists, the median command-line time fell from {{fly_cold_elapsed_s:.2f}} to {{fly_warm_elapsed_s:.2f}} seconds with a saved ontology cache. Cache reuse increased median time in {{slower}} of {{cache_pairs}} workloads.
+Seven randomized blocks of fresh processes measured elapsed time and peak resident memory on a shared Linux workstation with an AMD Ryzen Threadripper PRO 7995WX (Fig 3). Numerical libraries used one thread (S6 and S7 Tables). For the two fly lists, the median command-line time fell from {{fly_cold_elapsed_s:.2f}} to {{fly_warm_elapsed_s:.2f}} seconds with a saved ontology cache. Cache reuse increased median time in {{slower}} of {{cache_pairs}} workloads.
 
 Using identical pre-expanded memberships, the median time for Python analyses returning gene members was {{fly_items_elapsed_s:.2f}} seconds for gokit (interquartile range {{fly_items_elapsed_s_q1:.2f}}–{{fly_items_elapsed_s_q3:.2f}}) and {{fly_goatools_elapsed_s:.2f}} for GOATOOLS ({{fly_goatools_elapsed_s_q1:.2f}}–{{fly_goatools_elapsed_s_q3:.2f}}) on fly. Corresponding plant medians were {{plant_items_elapsed_s:.2f}} and {{plant_goatools_elapsed_s:.2f}} seconds. Median peak resident memory for the fly processes was {{fly_items_peak_mib:.0f}} and {{fly_goatools_peak_mib:.0f}} MiB, respectively. These measurements include population setup and result construction. They exclude imports and graph parsing. Differences in returned objects and machine load limit comparisons.
+
+Fig 3 reports the final implementation. Across {{series_count}} software revisions ({{processes}} measured processes), output hashes matched within each workload and mode. The gokit median was lower in {{api_lower}} of {{api_pairs}} membership comparisons. The ordering of fresh and saved cache medians changed in {{cache_reversals}} workloads (S8 Table).
 
 {{figure3}}
 

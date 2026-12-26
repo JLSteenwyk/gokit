@@ -586,10 +586,7 @@ class Evidence:
             )
         write(pd.DataFrame(rows), "S5b_paired")
 
-    def timings(self):
-        records = load("performance")
-        times = read("performance.tsv")
-        self.times = times
+    def _summarize_timings(self, records, times, record_values):
         summaries = []
         n = records["reps"]
         for (case, mode), frame in times.groupby(["case", "mode"], sort=False):
@@ -617,7 +614,7 @@ class Evidence:
                 for label, value in zip(("q1", "median", "q3"), q, strict=True):
                     same(value, qstats[label], name + " " + col + " " + label)
                     out[col + "_" + label] = value
-                if col in {"elapsed_s", "peak_mib"}:
+                if record_values and col in {"elapsed_s", "peak_mib"}:
                     self.save(
                         "_".join((case, mode, col)),
                         q[1],
@@ -633,11 +630,18 @@ class Evidence:
                                 name + " " + col + " " + label,
                             )
             summaries.append(out)
-        self.perf = pd.DataFrame(summaries).sort_values(["case", "mode"])
-        write(self.perf, "S6_performance")
         require(len(summaries) == len(records["summary"]), "All timing groups")
+        return pd.DataFrame(summaries).sort_values(["case", "mode"])
+
+    def timings(self):
+        records = load("performance")
+        times = read("performance.tsv")
+        self.times = times
+        self.perf = self._summarize_timings(records, times, True)
+        n = records["reps"]
+        write(self.perf, "S6_performance")
         self.save("timings", len(times), "performance.tsv", "Fresh processes")
-        self.save("conditions", len(summaries), "performance.tsv", "Distinct workload–mode pairs")
+        self.save("conditions", len(self.perf), "performance.tsv", "Distinct workload–mode pairs")
         self.save("reps", n, "performance.tsv", "Replicates per workload–mode pair")
         cache = self.perf.pivot(index="case", columns="mode", values="elapsed_s_median")
         self.save(
@@ -654,6 +658,79 @@ class Evidence:
             row = {"case": name, **{k: v for k, v in inputs.items() if "sha256" not in k}}
             cases.append(row)
         write(pd.DataFrame(cases), "S7_workloads")
+        self.replications(records, times)
+
+    def replications(self, primary, times):
+        """Keep the full trial series separate and confirm their comparability."""
+        metadata = (
+            "cases",
+            "comparisons",
+            "reps",
+            "order_seed",
+            "one_thread",
+            "processor",
+            "python",
+            "upstream",
+            "versions",
+        )
+        design = ["case", "mode", "replicate", "order", "hash_seed", "n_studies", "rows", "sha256"]
+        history = []
+        trials = 0
+        for label in ("initial", "review", "final"):
+            if label == "final":
+                machine, frame, summary = primary, times, self.perf
+            else:
+                folder = INPUT.parent / "replication" / label
+                machine = json.loads((folder / "performance.json").read_text())
+                frame = read(folder / "performance.tsv")
+                for item in metadata:
+                    require(machine[item] == primary[item], f"Different {item} for {label}")
+                require(frame[design].equals(times[design]), f"Different design for {label}")
+                summary = self._summarize_timings(machine, frame, False)
+            history.append(summary.assign(series=label, revision=machine["revision"]))
+            trials += len(frame)
+        all_runs = pd.concat(history, ignore_index=True)
+        require(all_runs.revision.nunique() == 3, "Three separate timing revisions required")
+        columns = [
+            "series",
+            "revision",
+            "case",
+            "mode",
+            "reps",
+            "rows",
+            "studies",
+            "elapsed_s_q1",
+            "elapsed_s_median",
+            "elapsed_s_q3",
+            "peak_mib_q1",
+            "peak_mib_median",
+            "peak_mib_q3",
+            "studies_per_s_median",
+            "load_1m_median",
+        ]
+        write(all_runs[columns], "S8_replication")
+        source = "performance.tsv + ../replication/*/performance.tsv"
+        self.save("series_count", len(history), source, "Distinct timing series")
+        self.save("processes", trials, source, "Measured processes across revisions")
+        medians = all_runs.pivot(
+            index=["series", "case"], columns="mode", values="elapsed_s_median"
+        )
+        paired = medians.dropna(subset=["warm", "cold"])
+        signs = (paired.warm > paired.cold).groupby("case").nunique()
+        self.save(
+            "cache_reversals",
+            (signs > 1).sum(),
+            source,
+            "Cases where a saved cache had a higher median in some series only",
+        )
+        api = medians.dropna(subset=["items", "goatools"])
+        self.save("api_pairs", len(api), source, "Membership-returning API comparisons")
+        self.save(
+            "api_lower",
+            (api["items"] < api.goatools).sum(),
+            source,
+            "Matched membership API comparisons with lower gokit median",
+        )
 
     def build(self):
         self.numeric()
