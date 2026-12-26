@@ -20,6 +20,8 @@ def test_golden_single_outputs(tmp_path: Path) -> None:
     rc = main(
         [
             "enrich",
+            "--test-direction",
+            "legacy",  # Preserve the original 0.1.x output fixtures exactly.
             "--study",
             str(inp / "study.txt"),
             "--population",
@@ -56,6 +58,8 @@ def test_golden_batch_outputs(tmp_path: Path) -> None:
     rc = main(
         [
             "enrich",
+            "--test-direction",
+            "legacy",  # Preserve the original 0.1.x output fixtures exactly.
             "--studies",
             str(inp / "studies.tsv"),
             "--population",

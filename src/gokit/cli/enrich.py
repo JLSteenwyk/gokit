@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from gokit.cache.obo_cache import default_cache_dir, load_or_build_obo_cache
 from gokit.cli.common import parse_csv_list, require_existing_file
-from gokit.core.enrichment import EnrichmentResult, OraRunner
+from gokit.core.enrichment import TEST_DIRECTIONS, EnrichmentResult, OraRunner
 from gokit.core.idnorm import infer_id_mode, normalize_assoc_keys, normalize_gene_set
 from gokit.core.manifest import build_input_files, default_manifest, write_manifest
 from gokit.core.propagation import propagate_gene_to_go
@@ -167,8 +168,9 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
     parser.add_argument(
         "--test-direction",
         default="both",
-        choices=["over", "under", "both"],
-        help="Enrichment direction to test (default: both over- and under-enrichment)",
+        choices=TEST_DIRECTIONS,
+        help=("Fisher alternative: both (default) or two-sided uses probability ordering. "
+              "Use over or under for a prespecified tail. Legacy modes reproduce old policies."),
     )
     parser.add_argument(
         "--id-type",
@@ -242,6 +244,9 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
 
 
 def run(args: argparse.Namespace) -> int:
+    if args.test_direction in {"legacy","legacy-over"}:
+        print("WARNING: legacy inference for historical comparisons only. "
+              "Use both, over or under for new analyses.",file=sys.stderr)
     if bool(args.study) == bool(args.studies):
         raise ValueError("Provide exactly one of --study or --studies")
 

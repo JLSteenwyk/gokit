@@ -18,3 +18,7 @@ Nine new regression cases failed against the original readers, including the end
 ## C2 · Ontology
 
 Eight new graph tests initially failed. Built a typed graph for is_a and explicitly requested part_of, checked aliases and obsolete terms, and used topological order to compute closure or report a cycle. Cached names, edge types and IDs with content and policy keys, atomic replacement and recovery from malformed JSON. Cross-aspect edges are counted for diagnostics. The focused graph suite passed with 96% coverage of OBO and cache code. Ruff and all 66 tests passed. Preparation will apply the ID and diagnostic policy.
+
+## C3 and M1 · Exact tests
+
+Five statistical regressions failed on the old implementation. The suite now checks every feasible table through total 12 against direct combinatorial enumeration, asymmetric and extreme probabilities, fixed families and migration behavior. Ruff and all 71 tests passed. A diagnostic profile of the same problem under the new default took 0.819 profiled seconds, including synthetic fixture generation. The statistical contract changed, so this observation alone cannot support a speedup claim. Next run independent comparisons and wire the shared diagnostic workflow.

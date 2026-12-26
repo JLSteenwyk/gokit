@@ -2,51 +2,94 @@
 
 from __future__ import annotations
 
-from math import comb
+from functools import lru_cache
+from math import comb, isfinite
 
 
-def _hypergeom_pmf(*, pop_n: int, pop_count: int, study_n: int, k: int) -> float:
-    denom = comb(pop_n, study_n)
-    if denom == 0:
-        return 0.0
-    left = comb(pop_count, k)
-    right = comb(pop_n - pop_count, study_n - k)
-    return (left * right) / denom
+@lru_cache(maxsize=16384)
+def _exact(total: int, marked: int, draws: int, hits: int, tail: str) -> float:
+    """Sum integer table weights. Canonical margins guarantee support 0..draws.
+
+    Transposition and row/column exchanges are done by fisher_probability.
+    Every mass has the same denominator, so probability ties are exact even
+    when the individual probabilities cannot be represented as floats.
+    """
+    if not draws or (tail == "over" and hits == 0) or (tail == "under" and hits == draws):
+        return 1.0
+    other = total - marked
+    denom = comb(total, draws)
+    observed = comb(marked, hits) * comb(other, draws - hits)
+    if tail == "both" and hits == (draws + 1) * (marked + 1) // (total + 2):
+        # One of the modes of this hypergeometric distribution.
+        return 1.0
+    first = hits if tail == "over" else 0
+    last = hits if tail == "under" else draws
+    weight = observed if first == hits else comb(other, draws)
+    acc = 0
+    for k in range(first, last + 1):
+        if tail != "both" or weight <= observed:
+            acc += weight
+        # w(k+1) / w(k) for a draw without replacement.
+        if k < last:
+            weight = weight * ((marked - k) * (draws - k)) // ((k + 1) * (other - draws + k + 1))
+    return acc / denom
+
+
+def fisher_probability(
+    *, pop_n: int, pop_count: int, study_n: int, study_count: int, alternative: str
+) -> float:
+    """Fixed-margin Fisher test with inclusive tails and probability ordering."""
+    total, marked, draws, hits = pop_n, pop_count, study_n, study_count
+    if alternative not in {"both", "over", "under"}:
+        raise ValueError(f"Unknown Fisher alternative {alternative}")
+    if (
+        not 0 <= marked <= total
+        or not 0 <= draws <= total
+        or not max(0, draws + marked - total) <= hits <= min(draws, marked)
+    ):
+        raise ValueError("Infeasible Fisher table. Check population and study counts.")
+    flip = False
+    if marked > total - marked:
+        marked, hits = total - marked, draws - hits
+        flip = True
+    if draws > total - draws:
+        draws, hits = total - draws, marked - hits
+        flip = not flip
+    if draws > marked:
+        draws, marked = marked, draws
+    if flip and alternative != "both":
+        alternative = "over" if alternative == "under" else "under"
+    return _exact(total, marked, draws, hits, alternative)
 
 
 def fisher_right_tail(*, pop_n: int, pop_count: int, study_n: int, study_count: int) -> float:
-    if pop_n <= 0 or study_n <= 0:
-        return 1.0
-    if pop_count <= 0 or study_count <= 0:
-        return 1.0
-
-    max_k = min(pop_count, study_n)
-    if study_count > max_k:
-        return 1.0
-
-    p = 0.0
-    for k in range(study_count, max_k + 1):
-        p += _hypergeom_pmf(pop_n=pop_n, pop_count=pop_count, study_n=study_n, k=k)
-    return min(max(p, 0.0), 1.0)
+    return fisher_probability(
+        pop_n=pop_n,
+        pop_count=pop_count,
+        study_n=study_n,
+        study_count=study_count,
+        alternative="over",
+    )
 
 
 def fisher_left_tail(*, pop_n: int, pop_count: int, study_n: int, study_count: int) -> float:
-    if pop_n <= 0 or study_n <= 0:
-        return 1.0
-    if pop_count <= 0:
-        return 1.0
+    return fisher_probability(
+        pop_n=pop_n,
+        pop_count=pop_count,
+        study_n=study_n,
+        study_count=study_count,
+        alternative="under",
+    )
 
-    min_k = max(0, study_n - (pop_n - pop_count))
-    max_k = min(pop_count, study_n)
-    if study_count < min_k:
-        return 0.0
-    if study_count >= max_k:
-        return 1.0
 
-    p = 0.0
-    for k in range(min_k, study_count + 1):
-        p += _hypergeom_pmf(pop_n=pop_n, pop_count=pop_count, study_n=study_n, k=k)
-    return min(max(p, 0.0), 1.0)
+def fisher_two_sided(*, pop_n: int, pop_count: int, study_n: int, study_count: int) -> float:
+    return fisher_probability(
+        pop_n=pop_n,
+        pop_count=pop_count,
+        study_n=study_n,
+        study_count=study_count,
+        alternative="both",
+    )
 
 
 def bh_adjust(pvalues: list[float]) -> list[float]:
@@ -110,6 +153,8 @@ def by_adjust(pvalues: list[float]) -> list[float]:
 
 
 def adjust_pvalues(pvalues: list[float], method: str) -> list[float]:
+    if any(not isfinite(p) or p < 0 or p > 1 for p in pvalues):
+        raise ValueError("p-values must be finite and in [0, 1]")
     m = method.lower()
     if m == "fdr_bh":
         return bh_adjust(pvalues)

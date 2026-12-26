@@ -156,4 +156,6 @@ def test_enrich_method_flag_changes_adjustment(tmp_path: Path) -> None:
         for line in out_prefix.with_suffix(".jsonl").read_text(encoding="utf-8").splitlines()
     ]
     assert rows
-    assert any(abs(r["p_adjusted"] - 0.5) < 1e-12 for r in rows)
+    # Each term has two equal-probability extremes (2/6), across three tests.
+    assert all(abs(r["p_uncorrected"] - 1 / 3) < 1e-12 for r in rows)
+    assert all(r["p_adjusted"] == 1 for r in rows)

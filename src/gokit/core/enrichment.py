@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 
-from gokit.core.stats import adjust_pvalues, fisher_left_tail, fisher_right_tail
+from gokit.core.stats import adjust_pvalues, fisher_probability
+
+TEST_DIRECTIONS = ("both", "two-sided", "over", "under", "legacy", "legacy-over")
 
 
 @dataclass
@@ -52,11 +54,10 @@ class OraRunner:
         self.go_to_pop_count = self._build_go_to_pop_count()
 
     def _build_go_to_pop_count(self) -> dict[str, int]:
-        go_to_pop_genes: dict[str, set[str]] = defaultdict(set)
+        counts: Counter[str] = Counter()
         for gene in self.population_genes:
-            for goid in self.gene_to_go.get(gene, set()):
-                go_to_pop_genes[goid].add(gene)
-        return {goid: len(genes) for goid, genes in go_to_pop_genes.items()}
+            counts.update(self.gene_to_go.get(gene, ()))
+        return dict(counts)
 
     def run_study(
         self,
@@ -67,119 +68,66 @@ class OraRunner:
         test_direction: str = "both",
         store_items: bool = False,
     ) -> list[EnrichmentResult]:
-        if test_direction not in {"over", "under", "both"}:
+        if test_direction not in TEST_DIRECTIONS:
             raise ValueError(f"Unsupported test_direction: {test_direction}")
-
-        study = set(study_genes).intersection(self.population_genes)
-        go_to_study_count: dict[str, int] = defaultdict(int)
-        go_to_study_items: dict[str, set[str]] = defaultdict(set)
-        go_to_pop_items: dict[str, set[str]] | None = defaultdict(set) if store_items else None
-
-        if store_items and go_to_pop_items is not None:
-            for gene in self.population_genes:
-                for goid in self.gene_to_go.get(gene, set()):
-                    go_to_pop_items[goid].add(gene)
-
+        study = study_genes.intersection(self.population_genes)
+        if not study:
+            raise ValueError("Study and population have no genes in common")
+        pop_n, study_n = len(self.population_genes), len(study)
+        counts: Counter[str] = Counter()
+        study_items: dict[str, set[str]] = defaultdict(set)
+        pop_items: dict[str, set[str]] = defaultdict(set)
         for gene in study:
-            for goid in self.gene_to_go.get(gene, set()):
-                go_to_study_count[goid] += 1
-                if store_items:
-                    go_to_study_items[goid].add(gene)
+            counts.update(self.gene_to_go.get(gene, ()))
+        if store_items:
+            for gene in self.population_genes:
+                for term in self.gene_to_go.get(gene, ()):
+                    pop_items[term].add(gene)
+                    if gene in study:
+                        study_items[term].add(gene)
 
-        rows: list[tuple[str, str, str, int, int, int, int, float]] = []
-        pvals: list[float] = []
-
-        candidate_goids: set[str]
-        if test_direction == "over":
-            candidate_goids = set(go_to_study_count)
-        else:
-            candidate_goids = set(self.go_to_pop_count)
-
-        pop_n = len(self.population_genes)
-        study_n = len(study)
-        for goid in candidate_goids:
-            study_count = go_to_study_count.get(goid, 0)
-            pop_count = self.go_to_pop_count.get(goid, 0)
-            if pop_count <= 0:
+        results = []
+        for term, pop_count in self.go_to_pop_count.items():
+            namespace = _canonical_ns(self.go_to_namespace.get(term))
+            if namespace_filter != "all" and namespace != namespace_filter:
                 continue
-
-            ns = _canonical_ns(self.go_to_namespace.get(goid))
-            if namespace_filter != "all" and ns != namespace_filter:
-                continue
-
-            if test_direction == "over":
-                if study_count <= 0:
+            hits = counts[term]
+            difference = hits * pop_n - study_n * pop_count
+            direction = "over" if difference > 0 else "under" if difference < 0 else "equal"
+            alternative = test_direction
+            if test_direction == "two-sided":
+                alternative = "both"
+            elif test_direction == "legacy":
+                alternative = direction = "over" if difference >= 0 else "under"
+            elif test_direction == "legacy-over":
+                if not hits:
                     continue
-                direction = "over"
-                p_unc = fisher_right_tail(
-                    pop_n=pop_n,
-                    pop_count=pop_count,
-                    study_n=study_n,
-                    study_count=study_count,
-                )
-            elif test_direction == "under":
-                direction = "under"
-                p_unc = fisher_left_tail(
-                    pop_n=pop_n,
-                    pop_count=pop_count,
-                    study_n=study_n,
-                    study_count=study_count,
-                )
-            else:
-                expected = (study_n * pop_count / pop_n) if pop_n > 0 else 0.0
-                if study_count >= expected:
-                    direction = "over"
-                    p_unc = fisher_right_tail(
-                        pop_n=pop_n,
-                        pop_count=pop_count,
-                        study_n=study_n,
-                        study_count=study_count,
-                    )
-                else:
-                    direction = "under"
-                    p_unc = fisher_left_tail(
-                        pop_n=pop_n,
-                        pop_count=pop_count,
-                        study_n=study_n,
-                        study_count=study_count,
-                    )
-            rows.append(
-                (
-                    goid,
-                    ns,
-                    direction,
-                    study_count,
-                    study_n,
-                    pop_count,
-                    pop_n,
-                    p_unc,
-                )
+                alternative = direction = "over"
+            p = fisher_probability(
+                pop_n=pop_n,
+                pop_count=pop_count,
+                study_n=study_n,
+                study_count=hits,
+                alternative=alternative,
             )
-            pvals.append(p_unc)
-
-        padj = adjust_pvalues(pvals, method)
-        results: list[EnrichmentResult] = []
-        for idx, row in enumerate(rows):
-            goid, ns, direction, st_cnt, st_n, pop_cnt, pop_n, p_unc = row
             results.append(
                 EnrichmentResult(
-                    go_id=goid,
-                    namespace=ns,
+                    go_id=term,
+                    namespace=namespace,
                     direction=direction,
-                    study_count=st_cnt,
-                    study_n=st_n,
-                    pop_count=pop_cnt,
+                    study_count=hits,
+                    study_n=study_n,
+                    pop_count=pop_count,
                     pop_n=pop_n,
-                    p_uncorrected=p_unc,
-                    p_adjusted=padj[idx],
-                    study_items=(go_to_study_items.get(goid, set()) if store_items else None),
-                    pop_items=(
-                        go_to_pop_items.get(goid, set())
-                        if store_items and go_to_pop_items
-                        else None
-                    ),
+                    p_uncorrected=p,
+                    p_adjusted=1.0,
+                    study_items=study_items[term] if store_items else None,
+                    pop_items=pop_items[term] if store_items else None,
                 )
             )
+        adjusted = adjust_pvalues([row.p_uncorrected for row in results], method)
+        for row, value in zip(results, adjusted, strict=True):
+            row.p_adjusted = value
         results.sort(key=lambda r: (r.p_adjusted, r.p_uncorrected, r.direction, r.go_id))
         return results
 
