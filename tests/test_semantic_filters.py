@@ -124,3 +124,35 @@ def test_semantic_min_padjsig_filter_can_zero_terms(tmp_path: Path) -> None:
     # strict threshold removes all semantic terms; semantic files are skipped
     assert not (out / "semantic_pair_summary.tsv").exists()
     assert not (out / "semantic_similarity.tsv").exists()
+
+
+def test_direct_only_enrichment_still_uses_monotone_ic(tmp_path):
+    pop, assoc, obo, studies = _fixture(tmp_path)
+    out = tmp_path / "direct"
+    for metric in ("lin", "resnik"):
+        assert (
+            main(
+                [
+                    "enrich",
+                    "--studies",
+                    str(studies),
+                    "--population",
+                    str(pop),
+                    "--assoc",
+                    str(assoc),
+                    "--obo",
+                    str(obo),
+                    "--out",
+                    str(out),
+                    "--compare-semantic",
+                    "--semantic-direction",
+                    "under",
+                    "--semantic-metric",
+                    metric,
+                    "--no-propagate-counts",
+                ]
+            )
+            == 0
+        )
+        assert "GO:0000001" not in (out / "all_studies.tsv").read_text()
+        assert "study_a" in (out / "semantic_similarity.tsv").read_text()

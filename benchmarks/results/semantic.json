@@ -1,0 +1,6 @@
+{
+  "goatools": "1.6.11",
+  "maximum_absolute_error": 4.440892098500626e-16,
+  "n": 225,
+  "scipy": "1.15.3"
+}

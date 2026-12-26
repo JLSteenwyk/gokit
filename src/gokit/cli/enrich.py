@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import Counter
 from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
@@ -13,6 +14,7 @@ from gokit.cli.inputs import parse_inputs, register_inputs, warn
 from gokit.core.enrichment import TEST_DIRECTIONS
 from gokit.core.inputs import PreparedRun, prepare_inputs
 from gokit.core.manifest import build_input_files, default_manifest, write_manifest
+from gokit.core.propagation import propagate_gene_to_go
 from gokit.core.semantic import (
     StudyTermSet,
     pairwise_semantic_similarity,
@@ -63,6 +65,11 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
         "--compare-semantic",
         action="store_true",
         help="In batch mode, compute ontology-aware pairwise similarity between enriched term sets",
+    )
+    parser.add_argument(
+        "--semantic-direction",
+        choices=["over", "under"],
+        help="Effect direction for similarity (default over, under for under tests)",
     )
     parser.add_argument(
         "--semantic-metric",
@@ -118,6 +125,8 @@ def _check_options(args):
         raise ValueError("Select output formats from tsv,jsonl,parquet")
     if set(plots) - {"term-bar", "direction-summary", "semantic-network"}:
         raise ValueError("Unsupported plot kind")
+    if args.semantic_direction is None:
+        args.semantic_direction = "under" if args.test_direction == "under" else "over"
     if args.compare_semantic and not args.studies:
         raise ValueError("--compare-semantic requires --studies")
     if "semantic-network" in plots and not args.compare_semantic:
@@ -178,7 +187,7 @@ def _semantic(outputs, prefix, grouped, prepared: PreparedRun, args):
         selected = {
             r.go_id
             for r in rows
-            if r.direction == "over"
+            if r.direction == args.semantic_direction
             and (args.semantic_namespace == "all" or r.namespace == args.semantic_namespace)
             and (args.semantic_min_padjsig is None or r.p_adjusted <= args.semantic_min_padjsig)
         }
@@ -189,11 +198,18 @@ def _semantic(outputs, prefix, grouped, prepared: PreparedRun, args):
     if not all(s.go_ids for s in sets):
         print("WARNING: comparison includes empty term sets", file=sys.stderr)
     graph = prepared.graph
+    corpus = prepared.runner.go_to_pop_count
+    if args.no_propagate_counts and args.semantic_metric in {"resnik", "lin"}:
+        # Keep information content monotone even for direct-only enrichment.
+        corpus = Counter()
+        for terms in propagate_gene_to_go(prepared.direct, graph.go_to_ancestors).values():
+            corpus.update(terms)
     pairwise, pairs = pairwise_semantic_similarity(
         sets,
         graph.go_to_ancestors,
         metric=args.semantic_metric,
-        go_to_pop_count=prepared.runner.go_to_pop_count,
+        go_to_pop_count=corpus,
+        part_of=graph.part_of,
         pop_n=len(prepared.runner.population_genes),
         go_to_parents=graph.go_to_parents,
         top_k=args.semantic_top_k,
@@ -297,6 +313,7 @@ def run(args: argparse.Namespace) -> int:
         "store_items": args.store_items,
         "semantic": {
             "enabled": args.compare_semantic,
+            "direction": args.semantic_direction,
             "metric": args.semantic_metric,
             "namespace": args.semantic_namespace,
             "top_k": args.semantic_top_k,
