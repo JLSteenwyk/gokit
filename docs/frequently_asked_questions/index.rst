@@ -54,8 +54,10 @@ Why did a comparison change when I filtered the plot?
 Plot filters affect presentation. ``--namespace`` at enrichment time
 changes which tests enter adjustment. ``--semantic-namespace`` and
 ``--semantic-min-padjsig`` select rows for similarity after adjustment.
-A heatmap requires multiple study IDs and both directions. Significant
-in one study and unselected in another does not prove a difference.
+For a study heatmap give the full batch table to ``gokit plot`` and keep
+``--direction both``. All selected rows can still have the same sign.
+A term selected in one study and unselected in another does not prove
+a difference between the studies.
 
 What does a replay error mean?
 ------------------------------

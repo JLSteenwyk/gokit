@@ -27,3 +27,20 @@ The baseline [audit](REPOSITORY_AUDIT.md), [literature review](LITERATURE_REVIEW
 1. Commit red-to-green regression work in small local changes. Preserve full-precision numeric evidence. Document changes that affect earlier analyses.
 2. Compare identical statistical contracts. Predeclare tolerances before examining benchmark differences. Require exact counts, no unexplained significance changes and report both relative and absolute probability errors. Measure elapsed time and process memory in independent runs.
 3. Rebuild from clean sources, check documentation, run the supported Python matrix, render and inspect figures, verify manuscript citations and reproduce quantitative outputs. Complete a four-perspective review before declaring the milestone ready for maintainer evaluation. Keep all release and submission actions separate.
+
+### Milestone outcomes
+
+| Scope | Outcome and evidence |
+|---|---|
+| C1–C2 | Implemented and tested. See [reader challenges](../benchmarks/results/readers.json), [graph tests](../tests/test_graph_policy.py) and the [public propagation comparison](../benchmarks/results/public.json). |
+| C3–C5 | Implemented. [Reference calculations](../benchmarks/results/numeric.json), [exact audit](../benchmarks/results/exact.json), [preflight](../tests/test_preflight.py) and [semantic checks](../benchmarks/results/semantic_seeds.json) cover the revised behavior. Two raw cutoff discrepancies are explained in the protocol. |
+| H1–H2 | Implemented. The [offline example](tutorial.rst) covers replay for a single family in a batch. [Public source paths](../benchmarks/results/paths.tsv) and a [substitution experiment](../benchmarks/results/traceability.json) test the evidence. |
+| H3 and M1 | Implemented. See the [validation design](../benchmarks/PROTOCOL.md), [workload definitions](../paper/tables/S7_workloads.tsv) and [timing table](../paper/tables/S6_performance.tsv). |
+| M2–M3 | Implemented. Separate directional matrices, a heatmap, exact within-aspect membership groups and optional average linkage for **studies**. Identical population sets imply equal counts and effect directions within each study. All rows remain available. The [methods](methods.rst) distinguish the cluster tree from the representative-term display. |
+| F1–F2 | Deferred. Broader semantic clustering of **terms** and GO Slim mappings change the interpretation of retained categories. Ranked inference, automatic ortholog mapping, a GUI and distributed execution expand the statistical or deployment scope. |
+
+### Next evaluations
+
+For term reduction, compare each proposed representative to the unfiltered table. Report the fraction of selected terms and unique contributing genes retained, within-group effect-direction conflicts and changes under ontology updates. Evaluate GO Slim using a dated organism-specific subset and explicitly report unmatched and multiply assigned terms. Information-content filters should be evaluated against annotation coverage and shown as an optional display after correction. A general similarity threshold can collapse terms with different member genes.
+
+The signed heatmap, grouped counts, term bars and semantic network answer the current comparison questions. Dot plots and set intersections would be useful for many-study reports if users can recover the underlying memberships. The paper illustrates ontology paths for one gene. A general path viewer would need tests of crowded graphs and explicit selection of which paths to show. For performance work, measure large families and batches before choosing more parallelism or a different storage format.

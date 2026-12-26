@@ -140,3 +140,7 @@ Ran the reference comparisons in optimized Python mode after replacing three rem
 After the scalar correction all 172 tests passed without skips or warnings under the five supported CPython versions. Overall line coverage was 94.68%, from 93.29% to 100% in the seven critical modules. The first clean reconstruction at 5e4edd3 matched all 19 original scientific records.
 
 Used Ontobio excerpts for an independent GAF 2.2 and GPAD 1.2 reader comparison. GOATOOLS and gokit agreed on all 1,436 distinct pairs, including matching behavior under inclusion and exclusion of the specified evidence. GOATOOLS issued a nonstandard GAF header diagnostic and read all 105 data rows. Confirmed that each format in the GO Consortium's paired error files contributed zero isolated negative memberships and retained all three separately supported positives. Ran the four-file check online and offline. Added an explicit GPAD stream context to avoid an upstream file-handle warning. The integrated driver now verifies 20 generated files.
+
+### Documentation review
+
+Refined the meaning of a qualified GAF or GPAD identifier and the heatmap direction option. Recorded roadmap decisions for deferred term grouping, GO Slim, visualization and ranked inference. The Sphinx site built with `-E -W --keep-going` outside the tracked legacy site. `cffconvert --validate` passed the CFF 1.2.0 schema check.

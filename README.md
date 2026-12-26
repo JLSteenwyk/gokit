@@ -69,6 +69,12 @@ The table `term_comparison.tsv` distinguishes overrepresentation, depletion, uns
 - **Comparison.** Jaccard uses expanded term sets. Resnik, Lin and Wang use pooled best matches between selected terms. Choose a direction and a maximum adjusted p-value explicitly for interpretation. Similarity does not establish biological equivalence.
 - **Output.** Modern TSV and JSONL retain full floating-point precision. `--store-items always` includes genes in JSONL and Parquet. The schema 2 manifest lists input and output checksums. A dry run validates inputs and records settings.
 
+## Research materials
+
+The [methods paper](paper/manuscript.pdf) follows one enrichment result back to its contributing genes. A second experiment replaces one unannotated gene with another. The result table stays identical and the replay flags the changed file. Read the [supporting methods](paper/supplementary/README.md) and [critical review](docs/CRITICAL_REVIEW.md) for the limits of these examples.
+
+To reproduce the public analyses, simulations, figures and tables, install the [research dependencies](paper/README.md) and run `python paper/scripts/reproduce.py`. The [completion record](docs/COMPLETION.md) links each research milestone to its evidence. These materials are included in the research checkout.
+
 ## Verification and citation
 
 Run `python -m pytest` from the checkout after installing the development extras. The [benchmark protocol](benchmarks/PROTOCOL.md), [input sources](benchmarks/DATA.md), [validation scripts and results](benchmarks/) and [paper materials](paper/README.md) document the evidence and limits. For a local site build, install `docs/requirements.txt` and run `sphinx-build -W docs build/html`.

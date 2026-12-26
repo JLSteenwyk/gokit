@@ -63,8 +63,13 @@ ID style. If a retained local population ID occurs under more than one
 database prefix, validation reports the number and up to five examples.
 Strict mode rejects this merge. Use matching qualified IDs in the study,
 population and associations to keep them separate, or first reconcile
-them using a curated mapping. A local ID can refer
-to different entities in different annotation sources. GO identifiers use
+them using a curated mapping. For GAF, qualified means the literal database
+and object ID joined by one colon. For example, database ``MGI`` and
+object ID ``MGI:101757`` give ``MGI:MGI:101757`` in qualified mode and
+``MGI:101757`` in local mode. In GPAD 2.0 the first colon separates the
+database from the remainder. Check these strings against your lists.
+
+GO identifiers use
 ``GO:`` followed by seven digits. Repeat annotations or multiple references
 never multiply a gene's contribution to one term.
 
