@@ -1,14 +1,12 @@
 About
 =====
 
-^^^^^
-
 **GO** enrichment analysis tool\ **KIT** (**gokit**) was developed as
 part of `Jacob L. Steenwyk <https://jlsteenwyk.com/>`_'s
 software portfolio for computational biology.
 
 gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis.
-It provides overrepresentation analysis (ORA) using Fisher's exact test
+It tests for enrichment and depletion using Fisher's exact test
 and supports semantic similarity comparisons for GO terms across
 single or batch study scenarios.
 
@@ -20,8 +18,6 @@ GPAD, and NCBI gene2go with automatic format detection.
 
 The Developers
 --------------
-
-^^^^^
 
 gokit is developed and maintained by `Jacob L. Steenwyk <https://jlsteenwyk.com/>`_.
 

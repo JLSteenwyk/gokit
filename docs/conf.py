@@ -9,7 +9,7 @@
 import os
 import sys
 
-from collections import OrderedDict
+from pathlib import Path
 
 # -- Path setup --------------------------------------------------------------
 
@@ -44,7 +44,11 @@ author = "Jacob L. Steenwyk <jlsteenwyk@gmail.com>"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import discovery  # noqa: E402
 
-extensions = ["sphinx.ext.githubpages", "discovery"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from gokit import __version__  # noqa: E402
+
+version = release = __version__
+extensions = ["sphinx.ext.githubpages", "sphinx.ext.autodoc", "discovery", "command_help"]
 html_baseurl = discovery.BASE
 html_title = discovery.NAME + " documentation"
 
@@ -90,7 +94,6 @@ html_theme = "sphinx_rtd_theme"
 # documentation.
 #
 html_theme_options = {
-    "body_max_width": "900px",
     "logo_only": True,
 }
 # html_logo = "_static/img/gokit_logo.png"

@@ -1,0 +1,41 @@
+format-version: 1.2
+data-version: synthetic-v1
+remark: Fictional terms, relationships and IDs for the gokit tutorial.
+
+[Term]
+id: GO:9900001
+name: assembly
+namespace: biological_process
+
+[Term]
+id: GO:9900002
+name: scaffold assembly
+namespace: biological_process
+alt_id: GO:9900092
+is_a: GO:9900001 ! assembly
+
+[Term]
+id: GO:9900003
+name: disassembly
+namespace: biological_process
+
+[Term]
+id: GO:9900005
+name: transport
+namespace: biological_process
+
+[Term]
+id: GO:9900010
+name: surface compartment
+namespace: cellular_component
+
+[Term]
+id: GO:9900011
+name: surface patch
+namespace: cellular_component
+relationship: part_of GO:9900010 ! surface compartment
+
+[Term]
+id: GO:9900020
+name: reporter activity
+namespace: molecular_function

@@ -1,5 +1,7 @@
 # GOKIT Implementation Plan
 
+> Historical planning document for the 0.1 series. See the [current roadmap](DEVELOPMENT_ROADMAP.md), [audit](REPOSITORY_AUDIT.md) and [project state](../PROJECT_STATE.md) for the active development branch.
+
 ## Scope
 This plan tracks implementation of v1 only. Item 10 (post-v1 roadmap) was intentionally removed.
 

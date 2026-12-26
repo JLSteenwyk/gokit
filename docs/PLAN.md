@@ -1,5 +1,7 @@
 # GOKIT Plan
 
+> Historical planning document for the 0.1 series. See the [current roadmap](DEVELOPMENT_ROADMAP.md), [audit](REPOSITORY_AUDIT.md) and [project state](../PROJECT_STATE.md) for the active development branch.
+
 ## 1. Goal
 Build a new command-line tool named `gokit` for fast, reproducible, and workflow-friendly Gene Ontology enrichment analysis.
 

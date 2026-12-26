@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 NAME = "gokit"
 BASE = "https://jlsteenwyk.com/gokit/"
 REPO = "https://github.com/JLSteenwyk/gokit"
-IMAGE = "_static/img/figures/realistic_direction_summary.png"
+IMAGE = "_static/img/figures/tutorial_heatmap.png"
 IMAGE_ALT = "gokit plot summarizing enriched and depleted Gene Ontology terms across studies"
 SOFTWARE = {
     "programmingLanguage": "Python",
@@ -23,8 +23,12 @@ RESOURCES = [
 PAGES = {
     "index": (
         "gokit — Gene Ontology enrichment on the command line",
-        "gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.",
+        "gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.",
     ),
+    "tutorial": ("Offline enrichment tutorial", "Reproduce a result from 40 synthetic genes."),
+    "methods": ("Statistical and semantic methods", "Explore the sampling frame, Fisher alternatives, adjustment and term comparisons."),
+    "api": ("Python API", "Prepare a population and test multiple study lists in Python."),
+    "migration": ("Migration from 0.1", "Understand changes to inference, annotation and output."),
     "advanced/index": (
         "GO enrichment options, input formats and plots — gokit",
         "Run single or batch GO enrichment with Fisher's exact test, compare studies by semantic similarity, validate inputs, make plots and look up options.",
