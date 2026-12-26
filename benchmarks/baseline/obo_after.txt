@@ -1,0 +1,27 @@
+Reconstructed GO.db, SHA256 1409eac19c6932dd60733e0d150abcd72e053c5ddabb6335442c398f6586c4be
+cProfile.Profile().runcall(read_ontology, GO), is_a, 7b05a1e with alias change
+Sat Dec 26 13:42:14 2026    /tmp/gokit_obo_fast.prof
+
+         2593268 function calls in 12.484 seconds
+
+   Ordered by: internal time
+   List reduced from 131 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    48488    4.392    0.000    8.425    0.000 obo.py:40(_stanzas)
+        1    1.518    1.518   12.484   12.484 obo.py:82(read_ontology)
+   548349    1.244    0.000    1.244    0.000 {method 'strip' of 'str' objects}
+   548349    1.243    0.000    1.243    0.000 {method 'startswith' of 'str' objects}
+   113531    0.801    0.000    1.377    0.000 obo.py:75(_identifier)
+   225687    0.523    0.000    0.523    0.000 {method 'partition' of 'str' objects}
+   225684    0.503    0.000    0.503    0.000 {method 'setdefault' of 'dict' objects}
+   225278    0.501    0.000    0.501    0.000 {method 'get' of 'dict' objects}
+   225693    0.492    0.000    0.492    0.000 {method 'append' of 'list' objects}
+   113531    0.321    0.000    0.321    0.000 {method 'fullmatch' of 're.Pattern' objects}
+    39906    0.275    0.000    1.035    0.000 obo.py:111(<setcomp>)
+   113531    0.255    0.000    0.255    0.000 {method 'split' of 'str' objects}
+    88398    0.192    0.000    0.192    0.000 {built-in method builtins.len}
+    48487    0.121    0.000    0.160    0.000 obo.py:91(<setcomp>)
+     8581    0.036    0.000    0.055    0.000 {built-in method builtins.any}
+
+

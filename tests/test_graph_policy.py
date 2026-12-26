@@ -50,6 +50,8 @@ def test_diamond_aliases_obsolete_and_cache(tmp_path):
         (node(1, 2), "parent"),
         (node(1) + node(1), "Duplicate"),
         (node(1) + node(2, extra="alt_id: GO:0000001\n"), "alias"),
+        (node(1) + node(2, extra="is_obsolete: true\nalt_id: GO:0000001\n"), "alias"),
+        (node(2, extra="is_obsolete: true\nalt_id: GO:0000001\n") + node(1), "Duplicate"),
         ("[Term]\nid: GO:12\n", "identifier"),
         ("[Term]\nid: GO:0000001\n", "namespace"),
     ],

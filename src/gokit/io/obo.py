@@ -90,7 +90,9 @@ def read_ontology(path: Path, relationships: Iterable[str] = ()) -> OboGraph:
             raise ValueError(f"Duplicate GO term {term}")
         aliases = {_identifier(value) for value in record.get("alt_id", ())}
         if "true" in record.get("is_obsolete", ()):
-            if aliases.intersection(graph.go_to_namespace):
+            # A set intersection with a dict can scan every active term even
+            # for an empty alias set. Probe only the supplied retired aliases.
+            if any(alias in graph.go_to_namespace for alias in aliases):
                 raise ValueError(f"Conflicting obsolete alias for {term}")
             graph.obsolete.update(aliases | {term})
             continue
