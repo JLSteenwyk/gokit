@@ -1,0 +1,155 @@
+{
+  "input_substitution": {
+    "added": "FBgn0000054",
+    "after": "ce6b99124680f3a895b266a1bcb27814ecaf62b5bc219f5adb0bfb997b3a9197",
+    "before": "185084fd1de3a372628f655095f794c5022bf1c48761283d033ac2ea7f699fdd",
+    "removed": "FBgn0003501",
+    "species": "fly",
+    "study": "higher",
+    "table_after": "97491b9ab4a6f610622ca2c810890b818ef2b8dcc4c29a6a4f51af451545578a",
+    "table_before": "97491b9ab4a6f610622ca2c810890b818ef2b8dcc4c29a6a4f51af451545578a",
+    "verification": "rejected_changed_study"
+  },
+  "replays": [
+    {
+      "bh": 9.678151838481142e-56,
+      "direct": 85,
+      "direction": "over",
+      "expected": 15.750510650714912,
+      "family": 9274,
+      "fold": 5.396650425181096,
+      "inherited_only": 0,
+      "name": "chloroplast",
+      "nonempty_paths": 0,
+      "p": 1.0435790207549215e-59,
+      "population_hits": 4907,
+      "source_terms": 1,
+      "species": "plant",
+      "study": "chloroplast",
+      "study_hits": 85,
+      "table": [
+        [
+          85,
+          3
+        ],
+        [
+          4822,
+          22506
+        ]
+      ],
+      "term": "GO:0009507"
+    },
+    {
+      "bh": 3.3234372616416914e-58,
+      "direct": 101,
+      "direction": "over",
+      "expected": 18.449518529325942,
+      "family": 9274,
+      "fold": 5.4743976022712,
+      "inherited_only": 0,
+      "name": "mitochondrion",
+      "nonempty_paths": 0,
+      "p": 3.583607140006137e-62,
+      "population_hits": 4146,
+      "source_terms": 1,
+      "species": "plant",
+      "study": "mitochondrial",
+      "study_hits": 101,
+      "table": [
+        [
+          101,
+          21
+        ],
+        [
+          4045,
+          23249
+        ]
+      ],
+      "term": "GO:0005739"
+    },
+    {
+      "bh": 4.570711321134824e-08,
+      "direct": 2,
+      "direction": "under",
+      "expected": 65.04663721158566,
+      "family": 10552,
+      "fold": 0.3382188679245283,
+      "inherited_only": 20,
+      "name": "protein-containing complex",
+      "nonempty_paths": 28,
+      "p": 4.3316066348889535e-12,
+      "population_hits": 2120,
+      "source_terms": 29,
+      "species": "fly",
+      "study": "higher",
+      "study_hits": 22,
+      "table": [
+        [
+          22,
+          228
+        ],
+        [
+          2098,
+          5800
+        ]
+      ],
+      "term": "GO:0032991"
+    },
+    {
+      "bh": 9.425649834799392e-16,
+      "direct": 0,
+      "direction": "under",
+      "expected": 65.04663721158566,
+      "family": 10552,
+      "fold": 0.16910943396226416,
+      "inherited_only": 11,
+      "name": "protein-containing complex",
+      "nonempty_paths": 13,
+      "p": 8.932571867702229e-20,
+      "population_hits": 2120,
+      "source_terms": 13,
+      "species": "fly",
+      "study": "lower",
+      "study_hits": 11,
+      "table": [
+        [
+          11,
+          239
+        ],
+        [
+          2109,
+          5789
+        ]
+      ],
+      "term": "GO:0032991"
+    },
+    {
+      "bh": 1.74424330616074e-39,
+      "direct": 21,
+      "direction": "over",
+      "expected": 0.18465338891462096,
+      "family": 8061,
+      "fold": 113.72658862876254,
+      "inherited_only": 0,
+      "name": "mitochondrial translational elongation",
+      "nonempty_paths": 0,
+      "p": 2.1638051186710583e-43,
+      "population_hits": 26,
+      "source_terms": 1,
+      "species": "yeast",
+      "study": "mitochondrial",
+      "study_hits": 21,
+      "table": [
+        [
+          21,
+          25
+        ],
+        [
+          5,
+          6426
+        ]
+      ],
+      "term": "GO:0070125"
+    }
+  ]
+}
