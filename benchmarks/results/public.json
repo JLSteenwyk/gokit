@@ -1,0 +1,349 @@
+{
+  "disagreements": [],
+  "isa": {
+    "fly": {
+      "annotated": 6758,
+      "diagnostics": [],
+      "expanded_overlap": 5,
+      "expanded_union": 56,
+      "jaccard": 0.08928571428571429,
+      "obsolete_exclusions": [],
+      "propagated_memberships": 317096,
+      "shared_any_direction": 14,
+      "shared_over": 1,
+      "studies": {
+        "higher": {
+          "bh_abs": 1.2212453270876722e-15,
+          "bh_rel": 1.9000126402413305e-15,
+          "equal": 0,
+          "n": 10552,
+          "over": 19,
+          "p_abs": 1.4432899320127035e-15,
+          "p_rel": 2.2772672916094424e-15,
+          "selected": 39,
+          "selected_groups": 38,
+          "under": 20,
+          "zero_hits": 8265
+        },
+        "lower": {
+          "bh_abs": 1.5543122344752192e-15,
+          "bh_rel": 2.0834087014484424e-15,
+          "equal": 0,
+          "n": 10552,
+          "over": 9,
+          "p_abs": 1.5543122344752192e-15,
+          "p_rel": 2.308300056557918e-15,
+          "selected": 28,
+          "selected_groups": 27,
+          "under": 19,
+          "zero_hits": 8510
+        }
+      },
+      "table_sha256": "97491b9ab4a6f610622ca2c810890b818ef2b8dcc4c29a6a4f51af451545578a",
+      "unique_groups": 8366
+    },
+    "mitochondrial_shared_over": [
+      "GO:0004129",
+      "GO:0005215",
+      "GO:0005739",
+      "GO:0006091",
+      "GO:0006754",
+      "GO:0008324",
+      "GO:0009055",
+      "GO:0009060",
+      "GO:0015075",
+      "GO:0015078",
+      "GO:0015252",
+      "GO:0015318",
+      "GO:0015399",
+      "GO:0015453",
+      "GO:0015980",
+      "GO:0015986",
+      "GO:0022804",
+      "GO:0022853",
+      "GO:0022857",
+      "GO:0022890",
+      "GO:0022900",
+      "GO:0022904",
+      "GO:0034702",
+      "GO:0034703",
+      "GO:0043226",
+      "GO:0043227",
+      "GO:0043229",
+      "GO:0043231",
+      "GO:0045259",
+      "GO:0045277",
+      "GO:0045333",
+      "GO:0046933",
+      "GO:0070069",
+      "GO:0098796",
+      "GO:0098803",
+      "GO:1902495",
+      "GO:1990351"
+    ],
+    "plant": {
+      "annotated": 25315,
+      "diagnostics": [],
+      "expanded_overlap": 108,
+      "expanded_union": 228,
+      "jaccard": 0.47368421052631576,
+      "obsolete_exclusions": [],
+      "propagated_memberships": 707422,
+      "shared_any_direction": 93,
+      "shared_over": 72,
+      "studies": {
+        "chloroplast": {
+          "bh_abs": 7.771561172376096e-16,
+          "bh_rel": 1.5142884259230427e-15,
+          "equal": 0,
+          "n": 9274,
+          "over": 172,
+          "p_abs": 6.661338147750939e-16,
+          "p_rel": 1.841757457041198e-15,
+          "selected": 188,
+          "selected_groups": 174,
+          "under": 16,
+          "zero_hits": 8860
+        },
+        "mitochondrial": {
+          "bh_abs": 8.881784197001252e-16,
+          "bh_rel": 1.5738954676690464e-15,
+          "equal": 0,
+          "n": 9274,
+          "over": 83,
+          "p_abs": 6.661338147750939e-16,
+          "p_rel": 1.629052072227984e-15,
+          "selected": 118,
+          "selected_groups": 116,
+          "under": 35,
+          "zero_hits": 9022
+        }
+      },
+      "table_sha256": "c7c34658184f5e4e534d332d9d39247a3ce49acc6d8de3f684b91828cc97360e",
+      "unique_groups": 7652
+    },
+    "yeast": {
+      "annotated": 6155,
+      "diagnostics": [
+        "association: 1 obsolete"
+      ],
+      "obsolete_exclusions": [
+        [
+          "YDR248C",
+          "GO:0046177"
+        ]
+      ],
+      "propagated_memberships": 303736,
+      "shared_any_direction": 0,
+      "studies": {
+        "mitochondrial": {
+          "bh_abs": 8.881784197001252e-16,
+          "bh_rel": 1.8145710128371454e-15,
+          "equal": 0,
+          "n": 8061,
+          "over": 71,
+          "p_abs": 9.992007221626409e-16,
+          "p_rel": 1.831337256420301e-15,
+          "selected": 79,
+          "selected_groups": 76,
+          "under": 8,
+          "zero_hits": 7821
+        }
+      },
+      "table_sha256": "85e9d59c8d1a2dc7a5fa993fb5a29e5e272839e521927f5cf89b07c5a5079210",
+      "unique_groups": 6306
+    }
+  },
+  "part": {
+    "fly": {
+      "annotated": 6758,
+      "diagnostics": [],
+      "expanded_overlap": 8,
+      "expanded_union": 76,
+      "jaccard": 0.10526315789473684,
+      "obsolete_exclusions": [],
+      "propagated_memberships": 387781,
+      "shared_any_direction": 32,
+      "shared_over": 2,
+      "studies": {
+        "higher": {
+          "bh_abs": 1.5543122344752192e-15,
+          "bh_rel": 2.4381708112629945e-15,
+          "equal": 0,
+          "n": 10746,
+          "over": 24,
+          "p_abs": 1.3322676295501878e-15,
+          "p_rel": 2.436810224872781e-15,
+          "selected": 61,
+          "selected_groups": 58,
+          "under": 37,
+          "zero_hits": 8267
+        },
+        "lower": {
+          "bh_abs": 7.771561172376096e-16,
+          "bh_rel": 2.5275697759837863e-15,
+          "equal": 0,
+          "n": 10746,
+          "over": 10,
+          "p_abs": 1.5543122344752192e-15,
+          "p_rel": 2.4467231068573536e-15,
+          "selected": 54,
+          "selected_groups": 52,
+          "under": 44,
+          "zero_hits": 8527
+        }
+      },
+      "table_sha256": "645cedafc85b33a46cb5fd72bbe5dca3013c7cb98ed5372a42e3e2be54f81ec8",
+      "unique_groups": 8426
+    },
+    "mitochondrial_shared_over": [
+      "GO:0004129",
+      "GO:0005215",
+      "GO:0005737",
+      "GO:0005739",
+      "GO:0006091",
+      "GO:0006119",
+      "GO:0006754",
+      "GO:0008324",
+      "GO:0009055",
+      "GO:0009060",
+      "GO:0009145",
+      "GO:0009206",
+      "GO:0015075",
+      "GO:0015078",
+      "GO:0015252",
+      "GO:0015318",
+      "GO:0015399",
+      "GO:0015453",
+      "GO:0015980",
+      "GO:0015986",
+      "GO:0022804",
+      "GO:0022853",
+      "GO:0022857",
+      "GO:0022890",
+      "GO:0022900",
+      "GO:0022904",
+      "GO:0034702",
+      "GO:0034703",
+      "GO:0042773",
+      "GO:0043226",
+      "GO:0043227",
+      "GO:0043229",
+      "GO:0043231",
+      "GO:0045259",
+      "GO:0045277",
+      "GO:0045333",
+      "GO:0046933",
+      "GO:0070069",
+      "GO:0098796",
+      "GO:0098803",
+      "GO:1902495",
+      "GO:1990351"
+    ],
+    "plant": {
+      "annotated": 25315,
+      "diagnostics": [],
+      "expanded_overlap": 122,
+      "expanded_union": 241,
+      "jaccard": 0.5062240663900415,
+      "obsolete_exclusions": [],
+      "propagated_memberships": 819798,
+      "shared_any_direction": 102,
+      "shared_over": 78,
+      "studies": {
+        "chloroplast": {
+          "bh_abs": 7.771561172376096e-16,
+          "bh_rel": 1.3642529113671846e-15,
+          "equal": 0,
+          "n": 9375,
+          "over": 182,
+          "p_abs": 8.881784197001252e-16,
+          "p_rel": 1.841757457041198e-15,
+          "selected": 202,
+          "selected_groups": 190,
+          "under": 20,
+          "zero_hits": 8948
+        },
+        "mitochondrial": {
+          "bh_abs": 8.881784197001252e-16,
+          "bh_rel": 1.6236653400424834e-15,
+          "equal": 0,
+          "n": 9375,
+          "over": 88,
+          "p_abs": 6.661338147750939e-16,
+          "p_rel": 1.629052072227984e-15,
+          "selected": 127,
+          "selected_groups": 125,
+          "under": 39,
+          "zero_hits": 9108
+        }
+      },
+      "table_sha256": "7e990cb2aa321421b9bc5729ee2dbe0105e09cf912e5a242f2c802350cc52c30",
+      "unique_groups": 7679
+    },
+    "yeast": {
+      "annotated": 6155,
+      "diagnostics": [
+        "association: 1 obsolete"
+      ],
+      "obsolete_exclusions": [
+        [
+          "YDR248C",
+          "GO:0046177"
+        ]
+      ],
+      "propagated_memberships": 347549,
+      "shared_any_direction": 0,
+      "studies": {
+        "mitochondrial": {
+          "bh_abs": 8.881784197001252e-16,
+          "bh_rel": 1.649645528617972e-15,
+          "equal": 0,
+          "n": 8128,
+          "over": 82,
+          "p_abs": 9.992007221626409e-16,
+          "p_rel": 1.831337256420301e-15,
+          "selected": 90,
+          "selected_groups": 85,
+          "under": 8,
+          "zero_hits": 7870
+        }
+      },
+      "table_sha256": "90de2cdc78a8743347ea871a9ad6e5d77110d8ddc6f2b9f0b8d7c6b5c13a76b0",
+      "unique_groups": 6324
+    }
+  },
+  "sensitivity": {
+    "fly_higher": {
+      "both": 38,
+      "isa_only": 1,
+      "part_only": 23
+    },
+    "fly_lower": {
+      "both": 28,
+      "isa_only": 0,
+      "part_only": 26
+    },
+    "plant_chloroplast": {
+      "both": 186,
+      "isa_only": 2,
+      "part_only": 16
+    },
+    "plant_mitochondrial": {
+      "both": 115,
+      "isa_only": 3,
+      "part_only": 12
+    },
+    "yeast_mitochondrial": {
+      "both": 78,
+      "isa_only": 1,
+      "part_only": 12
+    }
+  },
+  "versions": {
+    "goatools": "1.6.11",
+    "gokit": "0.2.0.dev0",
+    "scipy": "1.15.3",
+    "statsmodels": "0.15.0"
+  }
+}

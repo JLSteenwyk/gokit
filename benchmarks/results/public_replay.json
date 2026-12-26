@@ -1,0 +1,45 @@
+{
+  "alpha": 0.05,
+  "alternative": "two-sided",
+  "contingency_table": [
+    [
+      85,
+      3
+    ],
+    [
+      4822,
+      22506
+    ]
+  ],
+  "direct_hits": 85,
+  "direction": "over",
+  "expected": 15.750510650714912,
+  "family": "population_terms",
+  "family_size": 9274,
+  "fold_enrichment": 5.396650425181096,
+  "go_id": "GO:0009507",
+  "gokit_version": "0.2.0.dev0",
+  "inherited_only_hits": 0,
+  "method": "fdr_bh",
+  "name": "chloroplast",
+  "namespace": "CC",
+  "ontology": {
+    "data_version": "releases/2025-07-22",
+    "doi": "10.5281/zenodo.16423886",
+    "format_version": "1.2"
+  },
+  "p_adjusted": 9.678151838481142e-56,
+  "p_uncorrected": 1.0435790207549215e-59,
+  "pop_count": 4907,
+  "pop_n": 27416,
+  "population_frequency": 0.1789830755763058,
+  "propagate": true,
+  "relationships": [
+    "is_a"
+  ],
+  "study_count": 85,
+  "study_frequency": 0.9659090909090909,
+  "study_id": "chloroplast",
+  "study_n": 88,
+  "verification": "replayed"
+}

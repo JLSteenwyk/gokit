@@ -52,3 +52,7 @@ Verified SHA-256 values for GO.db, the three 3.22.0 organism packages and two fi
 ### Ontology profile on matched GO.db
 
 The independent yeast comparison stopped on an ID absent from the active set. SQL verification found GO:0046177 in `go_obsolete`, mapping to YDR248C. Retain markers for 8,581 obsolete records for the diagnostic while excluding them from propagation and the Fisher family. The discovery exposed a parser bottleneck. At 7b05a1e cProfile attributed 41.289 of 54.378 instrumented seconds to 8,581 intersections of alias sets with a large dictionary. Directly probing the supplied aliases removed that inner scan. All graph fields matched the pre-change cached object. Two new alias-conflict order tests and ten existing graph/cache tests passed. Profiles are diagnostic, sensitive to overlap with other workloads, and excluded from comparative timing claims.
+
+### Matched reference counts and term-level results
+
+`python benchmarks/run_public.py` ran the CLI on five studies and two propagation policies and independently parsed the direct membership data. GOATOOLS and gokit obtained identical propagated sets under both policies. The raw ledger is `benchmarks/results/public.tsv.gz`. Confirmed exactly 47,713 primary and 48,370 sensitivity rows and zero count or threshold mismatches. Also found a headerless tabular layout where a wide row of GO IDs triggered GAF detection. A failing regression was fixed and 18 reader/integration tests passed.
