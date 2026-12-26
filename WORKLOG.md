@@ -36,3 +36,7 @@ Full C4/H1 verification passed 118 tests with 89% overall coverage. Individual s
 ## C5 · Semantic comparisons
 
 Three tests exposed ancestor double expansion, direction-dependent tie handling and absent consistency checks. Defined the Jaccard comparison on closures and the remaining metrics on selected terms, with pooled maxima, separately sorted directional matches and no evidence from empty sets. The CLI can select over or under, and derives propagated frequencies separately for direct-only enrichment. Verified 225 singleton and multi-term scores against GOATOOLS or SciPy with independent NumPy reduction. Maximum absolute difference 4.44 × 10^-16. Next finish result replay.
+
+## H2 · Result replay
+
+A new `gokit explain` resolves schema 2 manifests, checks the selected table and all source digests, rebuilds the graph independently and recomputes the full selected family. It emits counts, expectation, fold enrichment and direct or inherited study evidence. JSON handles TSV, Parquet and JSONL runs. Standalone rows and output-only verification report limits explicitly. Report lookup now finds prefix manifests and displays coverage. Verified movement of a run tree, changes to an input, tampering with a different row and an absent input. All 130 tests passed with 91% overall coverage.

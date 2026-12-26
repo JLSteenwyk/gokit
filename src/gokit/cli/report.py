@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 from pathlib import Path
+
+from gokit.io.results import find_manifest, primary_output, read_manifest
 
 
 def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -21,24 +22,6 @@ def register_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPars
     )
     parser.add_argument("--top-n", type=int, default=10, help="Top terms to include")
     parser.set_defaults(func=run)
-
-
-def _find_manifest(run_path: Path) -> Path | None:
-    if (
-        run_path.is_file()
-        and run_path.suffix == ".json"
-        and run_path.name.endswith(".manifest.json")
-    ):
-        return run_path
-    if run_path.exists():
-        candidate = Path(str(run_path) + ".manifest.json")
-        if candidate.exists():
-            return candidate
-    if run_path.is_dir():
-        local = sorted(run_path.glob("*.manifest.json"))
-        if local:
-            return local[0]
-    return None
 
 
 def _find_primary_tsv(run_path: Path) -> Path:
@@ -89,19 +72,19 @@ def run(args: argparse.Namespace) -> int:
     run_path = Path(args.run)
     # Accept either existing directories/files or output prefixes.
     out_path = Path(args.out) if args.out else _default_out(run_path)
-    manifest_path = _find_manifest(run_path)
+    manifest_path = find_manifest(run_path)
+    manifest = read_manifest(manifest_path) if manifest_path else {}
     try:
-        tsv_path = _find_primary_tsv(run_path)
+        if manifest_path and manifest.get("schema_version") == "2":
+            tsv_path = primary_output(manifest_path, manifest, ["tsv"])
+        else:
+            tsv_path = _find_primary_tsv(run_path)
     except FileNotFoundError:
         print(f"Run path does not exist or no TSV found for report input: {run_path}")
         return 1
 
     rows = _read_tsv_rows(tsv_path)
     top = _sort_rows(rows, args.top_n)
-
-    manifest = {}
-    if manifest_path:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     lines: list[str] = []
     lines.append("# GOKIT Run Report")
@@ -122,6 +105,28 @@ def run(args: argparse.Namespace) -> int:
         lines.append(f"- Namespace: `{manifest.get('namespace', 'na')}`")
         lines.append("")
 
+    if manifest.get("schema_version") == "2":
+        lines.extend(
+            [
+                f"gokit {manifest['gokit_version']} used the {manifest['settings']['alternative']} "
+                f"alternative over {manifest['settings']['family']}.",
+                "",
+                "## Study coverage",
+                "",
+                "| Study | Effective genes | Annotated genes | Terms tested |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for sid, report in manifest["diagnostics"]["studies"].items():
+            lines.append(
+                f"| {sid} | {report['effective']} | {report['annotated']} | "
+                f"{manifest['family_sizes'][sid]} |"
+            )
+        lines.append("")
+        for warning in manifest["diagnostics"]["warnings"]:
+            lines.append(f"- {warning}")
+        lines.append("")
+
     lines.append("## Top Terms")
     lines.append("")
     if not top:
@@ -133,16 +138,16 @@ def run(args: argparse.Namespace) -> int:
             lines.append("|---|---|---|---:|---:|")
             for row in top:
                 lines.append(
-                    f"| {row.get('study_id','')} | {row.get('GO','')} | {row.get('NS','')} | "
-                    f"{row.get('direction','')} | {row.get('p_adjusted','')} |"
+                    f"| {row.get('study_id', '')} | {row.get('GO', '')} | {row.get('NS', '')} | "
+                    f"{row.get('direction', '')} | {row.get('p_adjusted', '')} |"
                 )
         else:
             lines.append("| GO | NS | direction | p_adjusted |")
             lines.append("|---|---|---|---:|")
             for row in top:
                 lines.append(
-                    f"| {row.get('GO','')} | {row.get('NS','')} | "
-                    f"{row.get('direction','')} | {row.get('p_adjusted','')} |"
+                    f"| {row.get('GO', '')} | {row.get('NS', '')} | "
+                    f"{row.get('direction', '')} | {row.get('p_adjusted', '')} |"
                 )
     lines.append("")
 
@@ -150,7 +155,7 @@ def run(args: argparse.Namespace) -> int:
         lines.append("## Output Files")
         lines.append("")
         for p in sorted(run_path.rglob("*")):
-            if p.is_file():
+            if p.is_file() and p.resolve() != out_path.resolve():
                 lines.append(f"- `{p.relative_to(run_path)}`")
         lines.append("")
 
