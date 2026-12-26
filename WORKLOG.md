@@ -10,3 +10,7 @@
 ## Phases 1–2 · Review and scope
 
 Reviewed eight documented workflows against primary sources, recorded audit findings and dependencies in `docs/DEVELOPMENT_ROADMAP.md`. Primary target is the trace from an individual row back to inputs, counts and a reproducible statistical decision. Next task is the reader regression suite.
+
+## C1 · Associations
+
+Nine new regression cases failed against the original readers, including the end-to-end GPAD example with and without propagation. Added version-aware field selection, negative-row exclusion, source-specific evidence filters, optional ID qualification, gzip support and malformed-record accounting. Existing 1.x-style split records with the old `!gpa-version: 2.0` spelling are counted separately. The first full run passed 56 tests. Additional malformed layout checks followed. Next task is typed ontology closure and cache behavior.
