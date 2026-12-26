@@ -9,3 +9,5 @@ Both named OUP journals prohibit prompt-drafted papers. Prepare a research draft
 The 36-item bibliography and citation register now include 33 DOI records, 18 matching MEDLINE records and original source checks for non-DOI items. See `paper/REFERENCE_AUDIT.md` and `paper/VENUE.md`. Final citation usage will be checked against the rendered Markdown.
 
 The saved witness table and per-observation ledgers now drive `paper/scripts/evidence.py`, which exports the main table, seven supplemental tables and a traceable claims file under `paper/results/`. Use `FBgn0010097` to illustrate duplicate ancestry on the higher fly list.
+
+Three figures now cover the path and biological example, the statistical diagnostic and simulations, and timing with peak RSS. Checked rendered PDFs, embedded Arial fonts, RGB TIFF sizes and 600 dpi resolution. The script enforces full inclusion of timing replicates.

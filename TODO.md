@@ -6,7 +6,7 @@
 - [x] Correct parsing, ontology semantics, inference and semantic aggregation.
 - [x] Share diagnostics, capture provenance, explain rows and compare studies.
 - [x] Verify numerical agreement and measure runtime and memory.
-- [ ] Reproduce public examples and generate figures.
+- [x] Reproduce public examples and generate figures.
 - [x] Exercise packaging, CI, documentation and clean installation.
 - [ ] Write the manuscript and check citations, numbers and reproduction.
 - [ ] Review the work from four perspectives and resolve findings.

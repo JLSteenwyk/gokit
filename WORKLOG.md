@@ -98,3 +98,7 @@ Reviewed the software and AI policies of the candidate journals and the GO attri
 ### Manuscript evidence and witnesses
 
 Replayed all five selected terms and recorded every gene and source term with a typed path in `benchmarks/results/paths.tsv`. There were 251 sources across 240 counted hits. `python -W error paper/scripts/evidence.py` independently aggregated the paired results, signed label sets, trial summaries, Monte Carlo errors, Wilson intervals, timing distributions and replay counts. The 2,326 Fisher table instances include 2,324 distinct tables. Twelve R two-sided sums exceeded one by one binary64 step, preserved verbatim. The reference audit also checks the Seaborn paper because pypubfigs uses its theme function.
+
+### Quantitative figures
+
+Rendered vector PDF and SVG, 320 dpi PNG and 600 dpi RGB TIFF files using `python -W error paper/scripts/figures.py`. A plot bound check caught the fastest measured warm run of 0.13065 s. Expanded the axis and reran all checks. Inspected figures via `pdftoppm` and verified embedded fonts via `pdffonts`.
