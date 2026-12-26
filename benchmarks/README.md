@@ -8,7 +8,7 @@ Read [PROTOCOL.md](PROTOCOL.md) for definitions, prespecified tolerances and ide
 python paper/scripts/reproduce.py
 ```
 
-The driver creates an isolated work directory, repeats the reference calculations, prepares the public inputs, evaluates propagation and coverage changes, replays terms, enumerates probabilities and repeats the simulations. It compares the saved results exactly and regenerates the article including [all three figures](publication_figures.py). For a cached run without document generation use `python paper/scripts/reproduce.py --offline --analysis-only`.
+The driver creates an isolated work directory, repeats the reference calculations, prepares the public inputs, evaluates propagation and coverage changes, replays terms, enumerates probabilities and repeats the simulations. It verifies the saved results with a documented [reference rounding check](replication/README.md) and regenerates the article including [all three figures](publication_figures.py). For a cached run without document generation use `python paper/scripts/reproduce.py --offline --analysis-only`.
 
 ## Run individual experiments
 
@@ -31,6 +31,7 @@ python benchmarks/coverage_sensitivity.py
 python benchmarks/validate_replay.py
 python benchmarks/audit_exact.py
 python benchmarks/simulate.py
+Rscript --vanilla benchmarks/check_simulation.R "$GOKIT_BENCH_RESULTS/simulation.tsv.gz" paper/tables
 ```
 
 Use the generated fly batch to inspect the principal example directly. The explanation includes the family size and original files are required for replay.

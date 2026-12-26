@@ -514,6 +514,7 @@ class Evidence:
                         self.save(
                             key + "_" + k, out[k], "simulation.tsv.gz", f"{scenario} {mode} {k}"
                         )
+        self.paired(data)
         self.sim = pd.DataFrame(samples)
         write(self.sim, "S5_simulations")
         require(len(data) == 91000 and len(samples) == 19, "Incomplete simulation")
@@ -533,6 +534,57 @@ class Evidence:
                 mass += count if 20 * tail.sum() <= total else 0
             self.save("illustration_" + mode, mass, "simulation.json", "Rejected samples of size 4")
         self.save("illustration_total", total, "simulation.json", "Choose 4 from 12")
+
+    def paired(self, data):
+        """Compute within-replicate contrasts with Monte Carlo standard errors."""
+        rows = []
+
+        def compare(first, second, metric, a, b):
+            require(len(a) == len(b) == 5000 and a.index.equals(b.index), "Unpaired replicates")
+            require(a.notna().all() and b.notna().all(), "Incomplete pair")
+            delta = a - b
+            n = len(delta)
+            same(delta.mean(), a.mean() - b.mean(), metric + " paired difference")
+            rows.append(
+                {
+                    "first": first,
+                    "second": second,
+                    "metric": metric,
+                    "replicates": n,
+                    "first_larger": int((delta > 0).sum()),
+                    "tie": int((delta == 0).sum()),
+                    "second_larger": int((delta < 0).sum()),
+                    "difference": delta.mean(),
+                    "difference_mcse": delta.sem(),
+                }
+            )
+
+        for design in ("sparse", "null", "dense"):
+            raw = data[data.scenario == design].pivot(
+                index="replicate", columns="mode", values="bh_fp"
+            )
+            require(raw.notna().all().all(), "Missing global null trial")
+            found = raw.gt(0).astype(int)
+            compare(design + "_legacy", design + "_both", "any", found.legacy, found.both)
+        mask = (data["mode"] == "both") & data.scenario.isin(["signal", "random_loss"])
+        require((data.loc[mask, "signals"] == 5).all(), "Expected five planted signals")
+        power = data[mask].pivot(index="replicate", columns="scenario", values="bh_tp") / 5
+        compare("signal_both", "random_loss_both", "power", power.signal, power.random_loss)
+        for row in rows:
+            key = str(row["first"])
+            self.save(
+                key + "_delta_pp",
+                100 * row["difference"],
+                "simulation.tsv.gz",
+                "Paired difference (percentage points)",
+            )
+            self.save(
+                key + "_se_pp",
+                100 * row["difference_mcse"],
+                "simulation.tsv.gz",
+                "Paired Monte Carlo SE (percentage points)",
+            )
+        write(pd.DataFrame(rows), "S5b_paired")
 
     def timings(self):
         records = load("performance")

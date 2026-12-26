@@ -13,6 +13,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from semantic_check import compare_sweeps
+
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parents[1]
 BENCHMARKS = ROOT / "benchmarks"
@@ -38,7 +40,10 @@ def compare(observed, folder):
     actual = {p.name for p in observed.iterdir() if p.is_file()}
     if expected != actual:
         raise RuntimeError(f"Differing output file sets: {sorted(expected ^ actual)}")
+    changes = compare_sweeps(RECORDS, observed, folder / "reference_drift.tsv")
+    auxiliary = {"semantic_seeds.json", "semantic_seeds.tsv"}
     mismatches = []
+    identical = 0
     with (folder / "verification.tsv").open("w", encoding="utf-8") as f:
         out = csv.writer(f, delimiter="\t", lineterminator="\n")
         out.writerow(["file", "comparison", "recorded_sha256", "recomputed_sha256"])
@@ -49,6 +54,9 @@ def compare(observed, folder):
                 status = "retained measurement"
             elif value == baseline:
                 status = "identical"
+                identical += 1
+            elif filename in auxiliary and changes:
+                status = "reference rounding verified"
             else:
                 status = "changed"
                 mismatches.append(filename)
@@ -56,7 +64,9 @@ def compare(observed, folder):
     if mismatches:
         raise RuntimeError(f"Inspect differing ledgers before rendering: {mismatches}")
     print(
-        f"Matched {len(expected)} scientific ledgers (decompressed content for gzip).", flush=True
+        f"Verified {len(expected)} scientific ledgers. {identical} exact matches "
+        f"(decompressed for gzip). {changes} auxiliary Wang reference values changed.",
+        flush=True,
     )
 
 
@@ -140,6 +150,18 @@ def main():
         run(SCRIPTS / "verify_references.py", "--bib-only")
     else:
         run(SCRIPTS / "render.py", *(["--offline"] if options.offline else []))
+    if not options.render_only:
+        subprocess.run(
+            [
+                "Rscript",
+                "--vanilla",
+                BENCHMARKS / "check_simulation.R",
+                folder / "results" / "simulation.tsv.gz",
+                ROOT / "paper/tables",
+            ],
+            cwd=ROOT,
+            check=True,
+        )
     print("Completed all requested checks.")
 
 

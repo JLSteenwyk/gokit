@@ -4,7 +4,7 @@ This is a local research draft for the investigators. Read the [PDF](manuscript.
 
 ## Rebuild from the repository root
 
-The tested research environment is Linux x86-64, CPython 3.10.13, R 4.3.3 with base stats, Pandoc 3.1.3 and Tectonic 0.17.0. The numerical check uses the installed reference engines and compares the regenerated observations exactly. Other versions, platforms or math libraries may change the last bits of reference calculations or the recorded version strings. For identical typography, provide Arial, Lato, Liberation Serif and DejaVu Sans Mono locally. The figure renderer and LaTeX template have fallbacks. No font files are supplied.
+The tested research environment is Linux x86-64, CPython 3.10.13, R 4.3.3 with base stats, Pandoc 3.1.3 and Tectonic 0.17.0. The numerical check uses the installed reference engines. It requires exact matches except for a narrowly defined variation in the secondary GOATOOLS Wang test explained below. Other versions, platforms or math libraries may change the last bits of reference calculations or the recorded version strings. For identical typography, provide Arial, Lato, Liberation Serif and DejaVu Sans Mono locally. The figure renderer and LaTeX template have fallbacks. No font files are supplied.
 
 After installing R with `Rscript`, Pandoc and Tectonic on the executable path, make an isolated Python environment. These commands assume `python3.10` is the intended interpreter. A local checkout of this development branch is required.
 
@@ -30,7 +30,9 @@ The first run downloads the six [biological data files](../benchmarks/sources.js
 | `--render-only` | Recompute summaries and render the article from the existing observations. Use with `--offline` for a fast check. |
 | `--remeasure` | Also execute seven new timing blocks under the run's `timings/` directory. Requires Linux and Git history including the upstream baseline. |
 
-The full command verifies the content of 20 regenerated files, reading gzip files uncompressed. It rebuilds the tables and figures from these matched observations and the original timing trials. Observed execution times, profiling measurements and the five-interpreter matrix are experimental records. Their summaries are checked against the records. Fresh time measurements remain separate because host load and hardware differ. See [benchmark instructions](../benchmarks/README.md) for repetition and [release checks](../docs/RELEASE.md) for the interpreter matrix.
+The full command verifies 20 regenerated files, reading gzip files uncompressed. Eighteen must match their recorded digests. The two auxiliary seed files also require identical gokit scores and identical primary values. Only the GOATOOLS Wang reference in the two secondary seeds may vary by up to 2 × 10⁻¹⁵ in absolute value. Every difference is logged in `reference_drift.tsv`. The driver verifies the seed summaries and their hashes independently and reports how many files matched exactly. See the [diagnostic and safeguards](../benchmarks/replication/README.md). Base R also checks the simulation table and paired differences using the fresh observations.
+
+The command rebuilds the tables and figures from these matched observations and the original timing trials. Observed execution times, profiling measurements and the five-interpreter matrix are experimental records. Their summaries are checked against the records. Fresh time measurements remain separate because host load and hardware differ. See [benchmark instructions](../benchmarks/README.md) for repetition and [release checks](../docs/RELEASE.md) for the interpreter matrix.
 
 ## Inspect and revise
 

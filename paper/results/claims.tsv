@@ -174,6 +174,14 @@ fly_null_both_replicates	1000	simulation.tsv.gz	fly_null both replicates
 fly_null_both_fdr	0.006	simulation.tsv.gz	fly_null both fdr
 fly_null_both_ci_low	0.0027526691418763736	simulation.tsv.gz	fly_null both ci_low
 fly_null_both_ci_high	0.01302816824185209	simulation.tsv.gz	fly_null both ci_high
+sparse_legacy_delta_pp	0.0	simulation.tsv.gz	Paired difference (percentage points)
+sparse_legacy_se_pp	0.0	simulation.tsv.gz	Paired Monte Carlo SE (percentage points)
+null_legacy_delta_pp	2.52	simulation.tsv.gz	Paired difference (percentage points)
+null_legacy_se_pp	0.22167486990994248	simulation.tsv.gz	Paired Monte Carlo SE (percentage points)
+dense_legacy_delta_pp	3.04	simulation.tsv.gz	Paired difference (percentage points)
+dense_legacy_se_pp	0.24282395412013802	simulation.tsv.gz	Paired Monte Carlo SE (percentage points)
+signal_both_delta_pp	37.488	simulation.tsv.gz	Paired difference (percentage points)
+signal_both_se_pp	0.3536481084311344	simulation.tsv.gz	Paired Monte Carlo SE (percentage points)
 simulation_rows	91000	simulation.tsv.gz	Study and rule pairs
 simulation_seed	172935	simulation.json	Root random seed
 illustration_both	0	simulation.json	Rejected samples of size 4

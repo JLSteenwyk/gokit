@@ -63,6 +63,8 @@ jobs:
         run: |
           python paper/scripts/evidence.py
           python paper/scripts/verify_references.py
+          python -m unittest discover -s paper/scripts -p 'test_*.py'
+          Rscript --vanilla benchmarks/check_simulation.R benchmarks/results/simulation.tsv.gz paper/tables
           git diff --exit-code -- paper/tables paper/results/claims.tsv
 
   wheel:

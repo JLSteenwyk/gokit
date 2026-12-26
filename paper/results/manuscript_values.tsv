@@ -27,8 +27,10 @@ null_both_any	0.042	4.20%
 null_both_ci_low	0.03678268629468601	3.68%
 null_both_ci_high	0.04792052868698633	4.79%
 null_legacy_any	0.0672	6.72%
-fly_null_both_events	6	6
+null_legacy_delta_pp	2.52	2.52
+null_legacy_se_pp	0.22167486990994248	0.22
 fly_null_both_replicates	1000	1,000
+fly_null_both_events	6	6
 signal_both_power	0.9541200000000001	95.4%
 random_loss_both_power	0.57924	57.9%
 null_both_replicates	5000	5,000
@@ -82,4 +84,4 @@ plant_goatools_elapsed_s	3.6505563482642174	3.65
 fly_items_peak_mib	115.59375	116
 fly_goatools_peak_mib	304.81640625	305
 reps	7	7
-tests	167	167
+tests	172	172

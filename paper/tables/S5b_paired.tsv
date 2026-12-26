@@ -1,0 +1,5 @@
+first	second	metric	replicates	first_larger	tie	second_larger	difference	difference_mcse
+sparse_legacy	sparse_both	any	5000	0	5000	0	0.0	0.0
+null_legacy	null_both	any	5000	126	4874	0	0.0252	0.0022167486990994248
+dense_legacy	dense_both	any	5000	152	4848	0	0.0304	0.00242823954120138
+signal_both	random_loss_both	power	5000	4325	661	14	0.37488	0.003536481084311344
