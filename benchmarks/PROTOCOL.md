@@ -19,3 +19,14 @@ Keep raw replicates. Measure isolated processes, set one numerical thread, repor
 ### Observed boundary cases
 
 The first strict run flagged two decisions for investigation. For the two complementary one-sided tables with margins (3,3) in a population of six at maximum separation, the exact numerator is one and the denominator is 20. In both cases the stored R and SciPy values are slightly above 0.05. The comparison keeps these flags, proves the boundary independently, and fails for new unexplained cases. No tolerance was relaxed. This check applies to raw p-values only.
+
+## Public applications
+
+Define the following contrasts before examining enrichment results. Use GO.db and the organism packages at 3.22.0. Require equal GO source dates. Export active BP, MF and CC nodes and same-aspect is_a and part_of relationships. Use direct package associations excluding ND (no biological data). Primary results use is_a propagation, probability-ordered two-sided tests, BH within study over all three aspects and cutoff 0.05. Repeat with part_of added as a sensitivity check. Keep the original population denominators including unannotated members.
+
+- Fly. Use all pasilla genes with at least 10 counts in at least 3 of the 7 libraries. For each gene calculate log2(1 + counts per million) using library totals over all count rows. Contrast treated versus untreated means within each read layout, then average the two differences with equal weight. Order by effect then FlyBase ID. Use the 250 genes at each extreme. These are descriptive rankings, without tests of differential expression. Map by FlyBase ID, pooling positive memberships for repeated mappings and reporting collisions.
+- Plant. Use all distinct gene IDs in org.At.tair.db. Select ATCG and ATMG loci separately as chloroplast and mitochondrial gene sets.
+- Yeast. Use distinct nonempty systematic names with a gene record and chromosome assignment in org.Sc.sgd.db. Select mitochondrial chromosome 17. Check the assignment using the chromosome-length table and a known mitochondrial locus.
+- For the two mitochondrial sets, intersect GO IDs selected as overrepresented within each species using its own population. This is a comparison of labels. No inference on orthology or evolutionary conservation is intended.
+
+Run GOATOOLS on the identical propagated memberships and compare every count, raw and adjusted p-value, selected ID and sign by study. Independently derive the native is_a memberships from the exported graph with GOATOOLS. Save all rows and source hashes, record underflows and keep differences visible. Replay a selected result through the public CLI.
