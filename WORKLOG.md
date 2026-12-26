@@ -22,3 +22,7 @@ Eight new graph tests initially failed. Built a typed graph for is_a and explici
 ## C3 and M1 · Exact tests
 
 Five statistical regressions failed on the old implementation. The suite now checks every feasible table through total 12 against direct combinatorial enumeration, asymmetric and extreme probabilities, fixed families and migration behavior. Ruff and all 71 tests passed. A diagnostic profile of the same problem under the new default took 0.819 profiled seconds, including synthetic fixture generation. The statistical contract changed, so this observation alone cannot support a speedup claim. Next run independent comparisons and wire the shared diagnostic workflow.
+
+## Reference comparison
+
+Ran `python benchmarks/validate_numeric.py` using base R 4.3.3, SciPy 1.15.3 and statsmodels 0.15.0. The first run flagged two exact one-in-twenty cases. Inspection verified the values analytically. A rerun retained both in `benchmarks/results/numeric.json` and tested for any additional disagreements. All 6,978 raw and 5,805 correction calculations fell inside the original numeric criteria.

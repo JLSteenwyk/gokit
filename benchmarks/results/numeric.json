@@ -1,0 +1,65 @@
+{
+  "R": "R version 4.3.3 (2024-02-29)",
+  "adjustment": {
+    "R": {
+      "max_abs_error": 3.3306690738754696e-16,
+      "max_relative_error": 4.783123412899265e-16,
+      "outside_tolerance": 0,
+      "threshold_disagreements": 0
+    },
+    "min_positive_p": 1e-280,
+    "n": 5805,
+    "python_reference": {
+      "max_abs_error": 4.440892098500626e-16,
+      "max_relative_error": 5.562298256563891e-16,
+      "outside_tolerance": 0,
+      "threshold_disagreements": 0
+    }
+  },
+  "fisher": {
+    "R": {
+      "max_abs_error": 4.996003610813204e-16,
+      "max_relative_error": 4.8697101733560053e-14,
+      "outside_tolerance": 0,
+      "threshold_disagreements": 2
+    },
+    "min_positive_p": 1.5335431295520405e-242,
+    "n": 6978,
+    "python_reference": {
+      "max_abs_error": 1.5543122344752192e-15,
+      "max_relative_error": 3.572543145292436e-15,
+      "outside_tolerance": 0,
+      "threshold_disagreements": 2
+    }
+  },
+  "flagged_tables": [
+    {
+      "R": 0.050000000000000024,
+      "alternative": "under",
+      "cells": [
+        0,
+        3,
+        3,
+        0
+      ],
+      "gokit": 0.05,
+      "scipy": 0.05000000000000001,
+      "verified_one_in_twenty": true
+    },
+    {
+      "R": 0.050000000000000024,
+      "alternative": "over",
+      "cells": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "gokit": 0.05,
+      "scipy": 0.05000000000000001,
+      "verified_one_in_twenty": true
+    }
+  ],
+  "scipy": "1.15.3",
+  "statsmodels": "0.15.0"
+}

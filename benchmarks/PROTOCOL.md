@@ -15,3 +15,7 @@ Compare unrounded probabilities after identical term selection. Verify BH, BY, H
 ## Performance and operating characteristics
 
 Keep raw replicates. Measure isolated processes, set one numerical thread, report wall-clock time and peak resident memory. Separate cold ontology cache, persisted ontology cache and in-process reuse. Verify scientific outputs match before comparing timing. Compare like-for-like statistics across tools and flag setup differences. Do not infer speed from profiled code alone. Report uncertainty over independently sampled studies for null and planted conditions, and distinguish per-hypothesis false positives, per-study false discovery proportions and true-positive sensitivity. Use a fixed seed and test threshold 0.05.
+
+### Observed boundary cases
+
+The first strict run flagged two decisions for investigation. For the two complementary one-sided tables with margins (3,3) in a population of six at maximum separation, the exact numerator is one and the denominator is 20. In both cases the stored R and SciPy values are slightly above 0.05. The comparison keeps these flags, proves the boundary independently, and fails for new unexplained cases. No tolerance was relaxed. This check applies to raw p-values only.

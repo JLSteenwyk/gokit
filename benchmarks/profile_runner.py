@@ -1,4 +1,5 @@
 """Measure the population preparation and repeated-study calculation in isolation."""
+
 from __future__ import annotations
 
 import cProfile
