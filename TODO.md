@@ -1,8 +1,8 @@
 # Work queue
 
 - [x] Check revision, run baseline, reproduce probes, profile the study loop.
-- [ ] Review repository, primary literature and competing workflows.
-- [ ] Identify a publication milestone and define acceptance tests.
+- [x] Review repository, primary literature and competing workflows.
+- [x] Identify a publication milestone and define acceptance tests.
 - [ ] Correct parsing, ontology semantics, inference and semantic aggregation.
 - [ ] Share diagnostics, capture provenance, explain rows and compare studies.
 - [ ] Verify numerical agreement and measure runtime and memory.

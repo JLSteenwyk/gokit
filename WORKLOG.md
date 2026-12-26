@@ -6,3 +6,7 @@
 - Ran `uv venv --python 3.10 .venv`, activated the environment, then `uv pip install -e '.[dev]' scipy==1.15.3 statsmodels`. Ruff passed. `python -m pytest -ra --cov=src/gokit --cov-report=term-missing` passed 47 tests on Python 3.10.13 with 82% statement coverage. See `benchmarks/baseline/coverage.txt`.
 - `python benchmarks/baseline/probe_gokit.py` reproduced the preliminary JSON byte for byte. `python benchmarks/profile_runner.py` showed 104,271 calls to math.comb. Baseline results are in `benchmarks/baseline/`.
 - Installed research dependencies in the local environment, including GOATOOLS 1.6.11. Used a separate Python 3.12 environment for documentation. The host also provides R 4.3.3.
+
+## Phases 1–2 · Review and scope
+
+Reviewed eight documented workflows against primary sources, recorded audit findings and dependencies in `docs/DEVELOPMENT_ROADMAP.md`. Primary target is the trace from an individual row back to inputs, counts and a reproducible statistical decision. Next task is the reader regression suite.
