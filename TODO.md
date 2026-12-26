@@ -5,7 +5,7 @@
 - [x] Identify a publication milestone and define acceptance tests.
 - [x] Correct parsing, ontology semantics, inference and semantic aggregation.
 - [x] Share diagnostics, capture provenance, explain rows and compare studies.
-- [ ] Verify numerical agreement and measure runtime and memory.
+- [x] Verify numerical agreement and measure runtime and memory.
 - [ ] Reproduce public examples and generate figures.
 - [ ] Exercise packaging, CI, documentation and clean installation.
 - [ ] Write the manuscript and check citations, numbers and reproduction.

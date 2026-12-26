@@ -1,7 +1,7 @@
 # gokit research branch
 
-Local branch `research/reproducible-enrichment`, based on [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). The workspace parent holds `GOKIT_MASTER_PLAN.md` and the initial handoff. Run project commands from this directory. No upstream changes have been published.
+Local branch `research/reproducible-enrichment` from [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). The workspace parent holds `GOKIT_MASTER_PLAN.md`. Run commands from this directory. No publication or upstream changes are authorized.
 
 ## Current milestone
 
-Phases 1–4 are implemented, with 135 passing tests, independent numeric and semantic checks and schema 2 replay. Run the public comparisons, performance and statistical experiments next. Continue with packaging, documentation, manuscript and critical review. Check `git status`, `TODO.md`, `WORKLOG.md` and the separate benchmark and manuscript logs before resuming.
+Phases 1–6 have been implemented and measured, including the public comparisons and the substitution test. Phase 7 has a working example and clean Sphinx build. Finish packaging and the interpreter matrix, then the quantitative manuscript, citation checks, clean reproduction and critical review. Check `git status`, `TODO.md`, `WORKLOG.md` and the benchmark and manuscript logs to resume.

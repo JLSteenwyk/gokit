@@ -74,3 +74,7 @@ The suite passed 142 tests with 92% total coverage, 95% statistics, 100% enrichm
 ### Reporting and trace consistency
 
 Explanations now verify alternative, family, namespace, ID policy, input format and ontology header consistency. The Markdown report reads any verified primary format, keeps top rows in bounded memory and explicitly protects the inputs and output files. Sixteen report and explanation tests passed. Added heatmap filter safeguards, numeric checks for plots, explicit network scores, visual scaling for unbounded Resnik values, effective layout settings and HTTPS downloads with staging against interruption. Fourteen figure, comparison and download tests passed.
+
+### Seven-block measurement and tutorial
+
+`python benchmarks/run_performance.py --out benchmark_results/measure` completed 140 measurements on b93c304. Verified seven different hash seeds and one result hash per condition independently of the harness. Copied the raw TSV and machine record to `benchmarks/results/`. Tested the complete offline tutorial and inspected the heatmap. Sphinx first flagged two section transitions and two short underlines. After correcting the source, `.venv-docs/bin/sphinx-build -E -W --keep-going docs /tmp/gokit-html` passed. Added a parser-generated command reference, Python API, equations, migration guide and coverage and background troubleshooting.
