@@ -1,0 +1,183 @@
+{
+  "fly": {
+    "annotated": 6758,
+    "dates": {
+      "EGSOURCEDATE": "2025-Sep24",
+      "ENSOURCEDATE": "2025-Sep03",
+      "FBSOURCEDATE": "2025-06-22",
+      "GOEGSOURCEDATE": "2025-Sep24",
+      "GOSOURCEDATE": "2025-07-22",
+      "GPSOURCEDATE": "UTC-Sep26",
+      "KEGGSOURCEDATE": "2011-Mar15"
+    },
+    "direct_pairs": 57779,
+    "evidence_before_filter": {
+      "EXP": 4,
+      "HDA": 1156,
+      "HEP": 52,
+      "HGI": 23,
+      "HMP": 305,
+      "IBA": 19267,
+      "IC": 598,
+      "IDA": 10959,
+      "IEA": 11942,
+      "IEP": 345,
+      "IGC": 8,
+      "IGI": 2223,
+      "IMP": 14434,
+      "IPI": 1913,
+      "ISA": 11,
+      "ISM": 835,
+      "ISS": 7415,
+      "NAS": 699,
+      "ND": 1446,
+      "TAS": 1562
+    },
+    "library_counts": {
+      "treated1": 18670279,
+      "treated2": 9571826,
+      "treated3": 10343856,
+      "untreated1": 13972512,
+      "untreated2": 21911438,
+      "untreated3": 8358426,
+      "untreated4": 9841335
+    },
+    "lower_max": -0.5315414901902278,
+    "missing_gene_ids": 667,
+    "multiple_database_rows": 0,
+    "multiple_gene_ids": 0,
+    "original_genes": 14599,
+    "package": "org.Dm.eg.db",
+    "population": 8148,
+    "sha256": {
+      "direct.tsv": "7e4f415eae2f36e0277932762b7f89f6fa05f6de80e4f2d3c16e2840b5c02e3d",
+      "higher.txt": "185084fd1de3a372628f655095f794c5022bf1c48761283d033ac2ea7f699fdd",
+      "lower.txt": "e7d7babd0719c6c272dcb1c168bf05644b63fe5497a1a1dd56ba338bae310352",
+      "population.txt": "cb0bb86fa621f18caac1714d966d9a4f575d5a6f0b65805e31076470d46a777c",
+      "studies.tsv": "259e0422860d21ba566629abfa9851a82dfb03ff4f8576de99116850bb4a65a0"
+    },
+    "study": {
+      "higher": 250,
+      "lower": 250
+    },
+    "study_annotated": {
+      "higher": 201,
+      "lower": 199
+    },
+    "upper_min": 0.692835730032539
+  },
+  "ontology": {
+    "active_terms": 39906,
+    "alt_ids": 3324,
+    "dates": {
+      "GOEGSOURCEDATE": "2025-Sep24",
+      "GOSOURCEDATE": "2025-07-22"
+    },
+    "excluded_negatively regulates": 2607,
+    "excluded_positively regulates": 2608,
+    "excluded_regulates": 2980,
+    "isa": 61720,
+    "outside_aspect_or_root": 3,
+    "part of": 6598,
+    "sha256": "4835f547eb746c4619d2caf9fc29b6a9f86a36870a139035bd9ed094de1b25dc"
+  },
+  "plant": {
+    "annotated": 25315,
+    "dates": {
+      "EGSOURCEDATE": "2025-Sep24",
+      "GOEGSOURCEDATE": "2025-Sep24",
+      "GOSOURCEDATE": "2025-07-22",
+      "KEGGSOURCEDATE": "2011-Mar15",
+      "TAIRSOURCEDATE": "2025-09-24"
+    },
+    "direct_pairs": 128861,
+    "evidence_before_filter": {
+      "HDA": 25950,
+      "HEP": 950,
+      "IBA": 65246,
+      "IC": 218,
+      "IDA": 32862,
+      "IEA": 17592,
+      "IEP": 9359,
+      "IGI": 9075,
+      "IMP": 39907,
+      "IPI": 27539,
+      "ISM": 37190,
+      "ISS": 10817,
+      "NAS": 1422,
+      "ND": 17431,
+      "RCA": 157,
+      "TAS": 8822
+    },
+    "missing_gene_ids": 0,
+    "multiple_database_rows": 0,
+    "multiple_gene_ids": 0,
+    "package": "org.At.tair.db",
+    "population": 27416,
+    "sha256": {
+      "chloroplast.txt": "62dafe444958c1b09c1e0f7a885c57c87f3c0dcfb3ce1096013e43a4a0443b6f",
+      "direct.tsv": "8e10aff7e283b30ccfb66673e24ea8ed471aaeb88f1d897af33a99225e328111",
+      "mitochondrial.txt": "b7db6332c3fa711c2345a404744ab6a072b459fd264aa911106091c60fd1e640",
+      "population.txt": "e06ded1d2716f0147ec0a9b7eee24bc6d9995baf01fbc14fdd5834d223bf2ce4",
+      "studies.tsv": "45bfda3da0edbc40886755c3677cf08c33118a1429a792080c8aa25a3a94bd24"
+    },
+    "study": {
+      "chloroplast": 88,
+      "mitochondrial": 122
+    },
+    "study_annotated": {
+      "chloroplast": 88,
+      "mitochondrial": 110
+    }
+  },
+  "yeast": {
+    "annotated": 6155,
+    "dates": {
+      "EGSOURCEDATE": "2025-Sep24",
+      "ENSOURCEDATE": "2025-Sep03",
+      "GOSOURCEDATE": "2025-07-22",
+      "KEGGSOURCEDATE": "2011-Mar15",
+      "UPSOURCEDATE": "Sat Oct  4 10:27:38 2025",
+      "YGSOURCEDATE": "2025-Sep23"
+    },
+    "direct_pairs": 63590,
+    "evidence_before_filter": {
+      "HDA": 5466,
+      "HGI": 16,
+      "HMP": 54,
+      "IBA": 15546,
+      "IC": 968,
+      "IDA": 14830,
+      "IEA": 34874,
+      "IEP": 23,
+      "IGI": 3242,
+      "IMP": 12008,
+      "IPI": 1542,
+      "ISA": 151,
+      "ISM": 434,
+      "ISO": 13,
+      "ISS": 858,
+      "NAS": 81,
+      "ND": 3445,
+      "RCA": 580,
+      "TAS": 228
+    },
+    "missing_gene_ids": 0,
+    "multiple_database_rows": 0,
+    "multiple_gene_ids": 0,
+    "package": "org.Sc.sgd.db",
+    "population": 6477,
+    "sha256": {
+      "direct.tsv": "63176432d25857c81bd086d9e7388177e3a46350287d91fa95551f5aed1b998d",
+      "mitochondrial.txt": "2e707f4de6b03db21c1d6a2a2e1bfcc0f23bdf704c78435b09e8aa7ed6498a0c",
+      "population.txt": "edda942d2c70a8be2895c3a2d859deedf7a7d862e878fc082479d57965b4f7b4",
+      "studies.tsv": "e316ecaf6daa0515fea63711845d0e4c9d46282f959306f9bddd0800ef4c2682"
+    },
+    "study": {
+      "mitochondrial": 46
+    },
+    "study_annotated": {
+      "mitochondrial": 46
+    }
+  }
+}

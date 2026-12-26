@@ -1,0 +1,16 @@
+# Public input provenance
+
+Run `python benchmarks/prepare_public.py` from the checkout. It downloads six versioned files to `benchmark_results/downloads/`, verifies their SHA-256 digests before use and reconstructs the inputs under `benchmark_results/public/`. Rerun with `--offline` to require a populated cache. `GOKIT_DOWNLOADS` can point to an existing directory. [Source inventory](sources.json) gives URLs in preference order, package versions, dates, licenses, identifiers and hashes. [Generated inventory](results/public_inputs.json) includes the source dates inside each database and hashes of each derived file. The package release date and the GO source date differ.
+
+## Ontology and associations
+
+Credit the [Gene Ontology Consortium](https://geneontology.org/docs/go-citation-policy/) and its contributing databases. GO data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [The GO release of 22 July 2025](https://doi.org/10.5281/zenodo.16423886) identifies the **source date** recorded in these packages. We used Marc Carlson's Bioconductor [GO.db](https://doi.org/10.18129/B9.bioc.GO.db) 3.22.0 SQLite database to derive a reduced OBO file. It contains active terms, labels, aliases, is_a and part_of relationships restricted to a single aspect. We omitted the artificial universal root and regulation edges. The file is a transformation and its hash differs from a downloaded GO archive.
+
+Use the matching [plant](https://doi.org/10.18129/B9.bioc.org.At.tair.db), [fly](https://doi.org/10.18129/B9.bioc.org.Dm.eg.db) and [yeast](https://doi.org/10.18129/B9.bioc.org.Sc.sgd.db) packages at 3.22.0. Use `go_bp`, `go_cc` and `go_mf`, excluding ND before merging identical gene–term pairs. These package mappings lack qualifier and reference fields. They cannot independently establish the treatment of negated annotations upstream. Parser tests use separate versioned examples. The source licenses listed in the inventory refer to the distributed packages. Source databases can have their own attribution or reuse provisions. No raw package archives are included.
+
+## Selection and interpretation
+
+- Fly. Read [pasilla](https://github.com/bioc/pasilla/tree/3c91e8df8add3549129e46b7a7a078fda4e2755a) gene counts and sample information derived from [GSE18508](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE18508), [Brooks et al.](https://doi.org/10.1101/gr.108662.110). The predeclared effect ranking in [the protocol](PROTOCOL.md) describes expression profiles only. Genes lacking a current mapping remain in the selected population.
+- Plant. [TAIR nomenclature](https://pmc.ncbi.nlm.nih.gov/articles/PMC4545719/) identifies chloroplast and mitochondrial loci. Select these IDs by their prefixes.
+- Yeast. The package lists 16 nuclear chromosomes and chrM. Its chromosome 17 includes [Q0045/COX1](https://pathway.yeastgenome.org/gene?id=Q0045&orgid=YEAST) at mitochondrial coordinates 13,818–26,701. Restrict the population to systematic names with a gene record and chromosome assignment.
+- Organellar annotations are connected to the selection criterion. This is a positive-control example subject to circularity. Species have separate denominators, gene catalogues and annotation practices. Shared IDs describe labels and do not establish conserved effects.

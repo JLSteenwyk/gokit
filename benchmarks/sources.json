@@ -1,0 +1,85 @@
+{
+  "GO.db_3.22.0.tar.gz": {
+    "sha256": "aec6fae909caaa323fde5cba15aedfc8a63ddfa3b47b0381550834c162a03ed2",
+    "urls": [
+      "https://depot.galaxyproject.org/software/bioconductor-go.db/bioconductor-go.db_3.22.0_src_all.tar.gz",
+      "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/GO.db_3.22.0.tar.gz"
+    ],
+    "doi": "10.18129/B9.bioc.GO.db",
+    "version": "3.22.0",
+    "packaged": "2025-10-06",
+    "package_license": "Artistic-2.0",
+    "go_source_date": "2025-07-22",
+    "go_release_doi": "10.5281/zenodo.16423886",
+    "go_license": "CC BY 4.0"
+  },
+  "org.Dm.eg.db_3.22.0.tar.gz": {
+    "sha256": "057f346226b4b3dbdbf840bcddf75f393dcb3162615d70fa79d1e14f408851dc",
+    "urls": [
+      "https://bioconductor.statistik.tu-dortmund.de/packages/3.24/data/annotation/src/contrib/org.Dm.eg.db_3.22.0.tar.gz",
+      "https://depot.galaxyproject.org/software/bioconductor-org.dm.eg.db/bioconductor-org.dm.eg.db_3.22.0_src_all.tar.gz",
+      "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/org.Dm.eg.db_3.22.0.tar.gz"
+    ],
+    "doi": "10.18129/B9.bioc.org.Dm.eg.db",
+    "version": "3.22.0",
+    "packaged": "2025-10-06",
+    "package_license": "Artistic-2.0",
+    "go_source_date": "2025-07-22",
+    "go_release_doi": "10.5281/zenodo.16423886",
+    "go_license": "CC BY 4.0"
+  },
+  "org.At.tair.db_3.22.0.tar.gz": {
+    "sha256": "4e9c8bbb72e53d5a5af0e8f26a1994519d098d924a0a7533ae7f84921e99d4ae",
+    "urls": [
+      "https://bioconductor.statistik.tu-dortmund.de/packages/3.24/data/annotation/src/contrib/org.At.tair.db_3.22.0.tar.gz",
+      "https://depot.galaxyproject.org/software/bioconductor-org.at.tair.db/bioconductor-org.at.tair.db_3.22.0_src_all.tar.gz",
+      "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/org.At.tair.db_3.22.0.tar.gz"
+    ],
+    "doi": "10.18129/B9.bioc.org.At.tair.db",
+    "version": "3.22.0",
+    "packaged": "2025-10-06",
+    "package_license": "Artistic-2.0",
+    "go_source_date": "2025-07-22",
+    "go_release_doi": "10.5281/zenodo.16423886",
+    "go_license": "CC BY 4.0"
+  },
+  "org.Sc.sgd.db_3.22.0.tar.gz": {
+    "sha256": "ee9f55012893407eacf20b217ee2a16f9b48a947fca332bc1744806dc036ab97",
+    "urls": [
+      "https://bioconductor.statistik.tu-dortmund.de/packages/3.24/data/annotation/src/contrib/org.Sc.sgd.db_3.22.0.tar.gz",
+      "https://depot.galaxyproject.org/software/bioconductor-org.sc.sgd.db/bioconductor-org.sc.sgd.db_3.22.0_src_all.tar.gz",
+      "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/org.Sc.sgd.db_3.22.0.tar.gz"
+    ],
+    "doi": "10.18129/B9.bioc.org.Sc.sgd.db",
+    "version": "3.22.0",
+    "packaged": "2025-10-06",
+    "package_license": "Artistic-2.0",
+    "go_source_date": "2025-07-22",
+    "go_release_doi": "10.5281/zenodo.16423886",
+    "go_license": "CC BY 4.0"
+  },
+  "pasilla_gene_counts.tsv": {
+    "sha256": "ea0dafbfcc600559644cfe7dd5cc8de809d631eb64ba3089aaa25c2fa0954dad",
+    "urls": [
+      "https://raw.githubusercontent.com/bioc/pasilla/3c91e8df8add3549129e46b7a7a078fda4e2755a/inst/extdata/pasilla_gene_counts.tsv"
+    ],
+    "doi": "10.18129/B9.bioc.pasilla",
+    "version": "1.41.0",
+    "commit_date": "2026-04-28",
+    "package_license": "LGPL",
+    "accession": "GSE18508",
+    "article_doi": "10.1101/gr.108662.110"
+  },
+  "pasilla_sample_annotation.csv": {
+    "sha256": "1844f871ca5d750f41685c73b87bd7dda291ec0d52304c1afb46a17ae88db745",
+    "urls": [
+      "https://raw.githubusercontent.com/bioc/pasilla/3c91e8df8add3549129e46b7a7a078fda4e2755a/inst/extdata/pasilla_sample_annotation.csv"
+    ],
+    "doi": "10.18129/B9.bioc.pasilla",
+    "version": "1.41.0",
+    "commit_date": "2026-04-28",
+    "package_license": "LGPL",
+    "accession": "GSE18508",
+    "article_doi": "10.1101/gr.108662.110"
+  }
+}

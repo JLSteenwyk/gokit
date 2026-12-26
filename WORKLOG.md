@@ -44,3 +44,7 @@ A new `gokit explain` resolves schema 2 manifests, checks the selected table and
 ### Directional comparisons and display groups
 
 The three-study test distinguishes shared, unique, opposite-direction and nonsignificant observations, checks the retained correction family and exercises three plot formats. The comparison table includes GO IDs and labels. A heatmap uses signs as well as color. Fixed missing subscript glyphs after inspecting the PDF rendered by pdftoppm. `python -m pytest --tb=short` passed all 135 tests. `ruff check src tests` passed.
+
+### Source preparation
+
+Verified SHA-256 values for GO.db, the three 3.22.0 organism packages and two files from the pasilla Git commit recorded in `benchmarks/sources.json`. The first-party ontology download was inaccessible from this environment, so all analyses use a matched, explicitly reconstructed GO.db subset. All four databases report the GO date 2025-07-22. The offline generator exported 39,906 nodes, 3,324 alternative IDs, 61,720 is_a edges and 6,598 part_of edges. The fly expression filter retained 8,148 genes. The plant and yeast populations contained 27,416 and 6,477 genes. Statistics for source coverage, missing IDs and evidence are in `benchmarks/results/public_inputs.json`. A probe run yielded 18,548 rows in two plant studies.
