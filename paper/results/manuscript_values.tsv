@@ -19,6 +19,8 @@ corrections	5805	5,805
 semantic	225	225
 semantic_error	4.440892098500626e-16	$4.44\times 10^{-16}$
 semantic_seeds	3	3
+trees	100	100
+merges	940	940
 null_both_events	210	210
 null_both_replicates	5000	5,000
 null_both_any	0.042	4.20%
@@ -80,4 +82,4 @@ plant_goatools_elapsed_s	3.6505563482642174	3.65
 fly_items_peak_mib	115.59375	116
 fly_goatools_peak_mib	304.81640625	305
 reps	7	7
-tests	155	155
+tests	167	167

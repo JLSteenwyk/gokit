@@ -10,10 +10,13 @@ corrections_error	4.440892098500626e-16	corrections.tsv	Maximum absolute discrep
 semantic	225	semantic.tsv	All metric and term-set pairs
 semantic_error	4.440892098500626e-16	semantic.tsv	Maximum absolute discrepancy
 semantic_seeds	3	semantic_seeds.tsv	Distinct interpreter hash seeds
-tests	155	tests.tsv	Passing tests per interpreter
+merges	940	linkage.tsv	Average-linkage merges
+trees	100	linkage.tsv	Distinct validation matrices
+linkage_error	2.220446049250313e-16	linkage.tsv	Maximum absolute height discrepancy
+tests	167	tests.tsv	Passing tests per interpreter
 test_versions	5	tests.tsv	Distinct interpreter runs
-coverage	94.45	tests.tsv	Minimum overall line coverage
-critical	92.95	tests.tsv	Minimum module coverage
+coverage	94.68	tests.tsv	Minimum overall line coverage
+critical	93.29	tests.tsv	Minimum module coverage
 distinct_margins	3328	exact.json	Full enumeration, all policies and filters
 support_points	396248	exact.json	Full enumeration, all policies and filters
 max_abs_bh	1.1102230246251565e-16	exact.json	Full enumeration, all policies and filters

@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A table of enriched Gene Ontology terms can survive a change to the input gene list without a single numerical difference. This makes the table alone a poor record of an analysis. The development version of gokit, a Python command-line toolkit, records the individual files in a batch, reconstructs the complete family of tests for a selected result and identifies the annotations that contributed each gene. It also corrects the choice of Fisher test and defines which terms enter multiple-testing adjustment. In 5 gene lists from fly, plant and yeast, gokit and GOATOOLS agreed on counts and adjusted decisions for 96,083 comparisons across two propagation policies. A separate integer calculation verified these decisions and those from a coverage analysis. In one fly list, 20 of 22 hits to a protein complex term came exclusively through descendant terms. Exchanging two unannotated genes preserved all 21,104 numerical rows but caused replay to fail at the changed file. These checks let collaborators distinguish changes to data from changes to inference. The MIT-licensed development source, example data and reproduction scripts accompany this draft.
+A table of enriched Gene Ontology terms can survive a change to the input gene list without a single numerical difference. This makes the table alone a poor record of an analysis. The development version of gokit, a Python command-line toolkit, records the individual files in a batch, reconstructs the complete family of tests for a selected result and identifies the annotations that contributed each gene. It replaces a data-dependent choice of tail with a two-sided Fisher test and defines which terms enter multiple-testing adjustment. In 5 gene lists from fly, plant and yeast, gokit and GOATOOLS agreed on counts and adjusted decisions for 96,083 comparisons across two propagation policies. A separate integer calculation verified these decisions and those from a coverage analysis. In one fly list, 20 of 22 hits to a protein complex term came exclusively through descendant terms. Replacing one unannotated gene with another preserved all 21,104 numerical rows but caused replay to fail at the changed file. These checks let collaborators distinguish changes to data from changes to inference. The MIT-licensed development source, example data and reproduction scripts accompany this draft.
 
 ## Introduction
 
@@ -45,7 +45,7 @@ Each study tests every term represented in the selected population and aspects, 
 
 The comparison table preserves effect direction. An optional summary groups terms within an aspect that have identical population members, retaining every test and a mapping to its representative. The representative has the most ancestors, with ties broken by GO identifier. A heatmap displays signed results across studies.
 
-For semantic comparisons, the Jaccard coefficient divides the intersection size by the union size after expanding each selected set with its ancestors \[17\]. Resnik and Lin use information content $\log(N/K)$ from propagated population counts \[18, 19\]. Wang similarity uses the maximum product of edge weights along a path, with 0.8 for `is_a` and 0.6 for `part_of` \[20\]. These three methods average the best match for each original term in both directions, pooling the terms. The application explicitly restricted similarity inputs to overrepresented terms with BH-adjusted probabilities at most 0.05.
+For semantic comparisons, the Jaccard coefficient divides the intersection size by the union size after expanding each selected set with its ancestors \[17\]. Resnik and Lin use information content $\log(N/K)$ from propagated population counts \[18, 19\]. Wang similarity uses the maximum product of edge weights along a path, with 0.8 for `is_a` and 0.6 for `part_of` \[20\]. These three methods average the best match for each original term in both directions, pooling the terms. For bounded measures the software can cluster nonempty studies by average linkage on one minus similarity. This is a descriptive hierarchy. The application explicitly restricted similarity inputs to overrepresented terms with BH-adjusted probabilities at most 0.05.
 
 ### Validation design
 
@@ -57,7 +57,7 @@ For each synthetic design, 5,000 studies sampled independent annotation counts f
 
 The analysis used a projection of 39,906 active terms and two relationship types from GO.db 3.22.0. The corresponding GO source date was 22 July 2025 \[26, 27\]. Fly, plant and yeast mappings came from matching Bioconductor packages after removing the ND evidence code \[28–30\]. The projection omits regulation edges. One obsolete yeast assignment (GO:0046177) was excluded. The association tables lack qualifiers, limiting independent verification of upstream negation handling.
 
-The *Drosophila melanogaster* example used seven libraries from the *pasilla* knockdown study, GSE18508 \[31, 32\]. Of 14,599 genes, 8,148 had at least 10 counts in three or more libraries. The ranking used treated minus untreated means of $\log_2(1+\mathrm{counts\ per\ million})$ within each read layout, weighting the two contrasts equally. The 250 genes at either extreme defined descriptive lists. The ranking does not test differential expression.
+The *Drosophila melanogaster* example used seven libraries from the *pasilla* knockdown study, GSE18508 \[31, 32\]. Of 14,599 genes, 8,148 had at least 10 counts in three or more libraries. The ranking used treated minus untreated means of $\log_2(1+\mathrm{counts\ per\ million})$ within each read layout, weighting the two contrasts equally. The top and bottom 250 genes defined two descriptive lists. The ranking does not test differential expression.
 
 Positive controls comprised *Arabidopsis thaliana* chloroplast and mitochondrial loci by ATCG and ATMG prefixes \[33\] and *Saccharomyces cerevisiae* mitochondrial loci by chromosome assignment. Each species used its own background. GOATOOLS 1.6.11 independently propagated associations over the same graph. Both programs then used matching memberships, two-sided tests and BH families.
 
@@ -65,15 +65,15 @@ Positive controls comprised *Arabidopsis thaliana* chloroplast and mitochondrial
 
 ### Why the choice of tail matters
 
-In the upstream version, `both` selected a one-sided tail after observing the direction. With four draws from 12 genes, six carrying the term, observing four hits gives an upper-tail probability of $1/33$. Zero hits is equally probable. The two-sided probability is $2/33$. At 0.05 the earlier rule rejects 30 of 495 equally likely samples. The new rule rejects none for these margins (Fig 2A).
+In the upstream version, `both` selected a one-sided tail after observing the direction. With four draws from 12 genes, six carrying the term, observing four hits gives an upper-tail probability of $1/33$. Zero hits is equally probable. The two-sided probability is $2/33$. At a 0.05 cutoff, the earlier rule rejects 30 of 495 equally likely samples. The new rule rejects none for these margins (Fig 2A).
 
-Across 6,978 Fisher evaluations per reference (2,326 table instances, 2,324 distinct) and 5,805 adjustment results, all comparisons met tolerance. Two one-sided boundary cases had exact probability $1/20$. gokit stored 0.05, whereas R and SciPy rounded slightly above the inclusive threshold. All adjusted decisions agreed. The largest absolute discrepancy across 225 semantic comparisons was $4.44\times 10^{-16}$. All gokit scores were identical under 3 Python hash seeds.
+Across 6,978 Fisher evaluations per reference (2,326 table instances, 2,324 distinct) and 5,805 adjustment results, all comparisons met tolerance. Two one-sided boundary cases had exact probability $1/20$. gokit stored 0.05, whereas R and SciPy rounded slightly above the inclusive threshold. All adjusted decisions agreed. The largest absolute discrepancy across 225 semantic comparisons was $4.44\times 10^{-16}$. All gokit scores were identical under 3 Python hash seeds. On 100 untied test matrices, all 940 study clustering merges agreed with SciPy.
 
 With 10% null annotation probability, 210 of 5,000 studies had a BH discovery (4.20%, 95% interval 3.68%–4.79%), compared with 6.72% under the selected-tail rule (Fig 2B). Uniform random lists from the fly population yielded 6 discoveries at the study level in 1,000 trials. Mean sensitivity for five signals fell from 95.4% to 57.9% after independent removal of half the annotations on average. Removing half only in the study, or adding an ineligible background with lower coverage, produced discoveries in every trial. Both changes violate exchangeability under the original biological null.
 
 ![Exact conditional probabilities and null discoveries.](figures/Fig2.png)
 
-**Fig 2. Tail choice and null discoveries.** (A) Points show the unadjusted probability for each feasible hit count, offset horizontally for visibility. (B) Points show the percentage of studies with any BH discovery. Bars are 95% Wilson intervals from 5,000 trials per synthetic annotation probability or 1,000 random lists of 250 eligible fly genes under the new rule. Synthetic alternatives use the same draws. Dashed lines mark 0.05 or 5%. OpenAI Codex assisted with plotting code. Independent enumeration and recalculation checked the plotted values.
+**Fig 2. Tail choice and null discoveries.** (A) Points show the unadjusted probability for each feasible hit count, offset horizontally for visibility. (B) Points show the percentage of studies with any BH discovery. Bars are 95% Wilson intervals from 5,000 trials per synthetic annotation probability or 1,000 random lists of 250 eligible fly genes under the new rule. The two rules used the same synthetic draws. Dashed lines mark 0.05 or 5%. OpenAI Codex assisted with plotting code. Independent enumeration and recalculation checked the plotted values.
 
 ### Agreement, inheritance and sensitivity
 
@@ -89,7 +89,7 @@ GOATOOLS and gokit agreed on counts and adjusted decisions for all 96,083 study�
 | Plant, mitochondria | 27,416 | 122 |  9,274 | 9,022 |   83 |    35 |    116 |
 | Yeast, mitochondria |  6,477 |  46 |  8,061 | 7,821 |   71 |     8 |     76 |
 
-$N$ and $n$ are population and study sizes. Zero counts terms without study hits. Over and under count selected terms by direction. Groups count distinct selected population membership sets within aspects. Grouping follows correction.
+$N$ and $n$ are population and study sizes. Zero gives the number of terms without study hits. Over and under count selected terms by direction. Groups count distinct selected population membership sets within aspects. Grouping follows correction.
 
 Among 8,148 eligible fly genes, 667 lacked a FlyBase mapping to the annotation package. Both fly lists showed an excess of extracellular space annotations. This was their only shared overrepresented term. After ancestor expansion, 5 of 56 distinct terms were shared (Jaccard 0.089). Both lists contained fewer protein-containing complex annotations than expected (Fig 1B,C). In the higher list, 2 genes carried the broad annotation directly and 20 contributed only through descendants. The expected count was 65.05 from 2,120 population assignments. The observed 22 yielded a fold enrichment of 0.338 and adjusted probability $4.57\times 10^{-8}$.
 
@@ -117,7 +117,7 @@ gokit is most useful for explicitly defined, unranked gene sets. Large supports 
 
 ## Availability and implementation
 
-The MIT-licensed [upstream project](https://github.com/JLSteenwyk/gokit) and its [documentation](https://jlsteenwyk.com/gokit/) describe the public series. This draft includes development version 0.2.0.dev0. To install it and run the offline example, use `python -m pip install .` and `bash examples/mini/run.sh` in the supplied checkout. All 155 tests passed on Linux with Python 3.10–3.14. Other platforms remain untested here.
+The MIT-licensed [upstream project](https://github.com/JLSteenwyk/gokit) and its [documentation](https://jlsteenwyk.com/gokit/) describe the public series. This draft includes development version 0.2.0.dev0. To install it and run the offline example, use `python -m pip install .` and `bash examples/mini/run.sh` in the supplied checkout. All 167 tests passed on Linux with Python 3.10–3.14. Other platforms remain untested here.
 
 Source URLs, accession numbers, checksums, analysis scripts and result tables accompany the manuscript. GO data are credited to the Gene Ontology Consortium and contributing databases under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The graph was transformed as described above.
 

@@ -122,3 +122,7 @@ A review probe found that two databases reusing the same local identifier could 
 ### Final interpreter and reporting checks
 
 Ran `python tools/test_interpreters.py .venv/bin/python .venv-test-*/bin/python` on Linux. CPython 3.10.13, 3.11.16, 3.12.14, 3.13.15 and 3.14.7 each passed all 167 tests, none skipped, with warnings as errors. Overall line coverage was 94.68%. Individual critical modules ranged from 93.29% to 100%, now including clustering. Updated the recorded test matrix and CI checks for table regeneration, bibliography usage and script lint. Trimmed trailing empty lines in three archived baseline logs without changing measurements. Ruff and `git diff --check` passed.
+
+### Article revision after review
+
+Clarified the change of one input gene, the tail choice, the matched simulation draws and the study hierarchy. `python paper/scripts/reproduce.py --render-only --offline` checked 233 derived quantities, 84 insertions in the manuscript and 36 citations, and rendered the PDF, Word and all three figures. The 2,264-word count excludes headings, legends and references and includes the 185-word abstract. Checked page breaks and the absence of TeX layout warnings.
