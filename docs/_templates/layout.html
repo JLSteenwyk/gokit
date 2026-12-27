@@ -8,7 +8,15 @@
 {{ super() }}
 <link rel="sitemap" type="application/xml" href="{{ pathto('sitemap.xml', 1) }}">
 <link rel="help" type="text/plain" href="{{ pathto('llms.txt', 1) }}" title="{{ project|e }} documentation index">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ pathto('_static/fonts/source-serif-4-latin-600-normal.woff2', 1) }}">
+<link rel="help" type="text/plain" href="{{ pathto('llms-full.txt', 1) }}" title="Full gokit manual">
 {% if structured %}
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="{{ heading|striptags|e }}">
+<meta name="twitter:description" content="{{ summary|e }}">
+<meta name="twitter:image" content="{{ social_image|e }}">
+<meta name="twitter:image:alt" content="{{ social_image_alt|e }}">
 {% if summary %}
 <meta name="description" content="{{ summary|e }}">
 <meta property="og:description" content="{{ summary|e }}">
@@ -29,4 +37,25 @@
 {% elif pagename in ('search', 'genindex') %}
 <meta name="robots" content="noindex,follow">
 {% endif %}
+{% endblock %}
+
+{% block sidebartitle %}
+<a class="wordmark" href="{{ pathto(master_doc) }}" aria-label="gokit documentation home">
+  <svg viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M20 7L7 23l13 16 13-16L20 7v32"/>
+    <g fill="currentColor"><circle cx="20" cy="7" r="4"/><circle cx="7" cy="23" r="4"/><circle cx="33" cy="23" r="4"/></g>
+    <circle cx="20" cy="39" r="5" fill="white"/>
+  </svg>gokit</a>
+{% include "searchbox.html" %}
+{% endblock %}
+
+{% block mobile_nav %}
+<button type="button" data-toggle="wy-nav-top" aria-label="Toggle documentation menu"><span class="fa fa-bars" aria-hidden="true"></span></button>
+<a href="{{ pathto(master_doc) }}">gokit</a>
+{% endblock %}
+
+{% block document %}
+{% if pagename == master_doc %}<div class="home">{% endif %}
+{{ super() }}
+{% if pagename == master_doc %}</div>{% endif %}
 {% endblock %}

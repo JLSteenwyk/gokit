@@ -6,10 +6,15 @@ The exercise tests whether eight selected genes are enriched for an
 assembly process. It also shows why selection, annotation and statistical
 evidence should be inspected separately.
 
-1. Install from this checkout
+.. _1-install-from-this-checkout:
+
+1. Install gokit
 -----------------------------
 
-In a terminal at the project root, create an isolated environment.
+Download the `example files (ZIP) <gokit-example.zip>`_ or use the
+`v0.2.0 source tree <https://github.com/JLSteenwyk/gokit/tree/v0.2.0>`_.
+Open a terminal in the folder containing ``examples/`` and create an
+isolated environment with Python 3.10 or newer.
 The commands below use Bash. Windows users can run the demonstration
 in WSL or activate the virtual environment in PowerShell using
 ``.venv\Scripts\Activate.ps1`` and replace shell variables with file paths.
@@ -18,10 +23,10 @@ in WSL or activate the virtual environment in PowerShell using
 
    python -m venv .venv
    source .venv/bin/activate
-   python -m pip install .
+   python -m pip install gokit==0.2.0
    gokit --version
 
-The source installation reports |release|. Use ``python -m pip install '.[io]'``
+The installed version should be |release|. Use ``python -m pip install 'gokit[io]==0.2.0'``
 if you need Parquet. For a single executable walkthrough use
 ``bash examples/mini/run.sh``. The detailed steps below use a separate
 output directory so you can compare them.
