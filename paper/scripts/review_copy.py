@@ -1,4 +1,4 @@
-"""Add continuous line numbering, double spacing and page numbers to the Word draft."""
+"""Style a compact, editable preprint with native tables, equations and page numbers."""
 
 from __future__ import annotations
 
@@ -59,10 +59,10 @@ def style_paragraph(p):
     child(
         props,
         "spacing",
-        line=260 if (table or figure) else 480,
+        line=240 if (table or figure or caption or bibliography) else 258,
         lineRule="auto",
         before=80 if header else 0,
-        after=40 if table else 60,
+        after=32 if table else 62 if bibliography else 84,
     )
     for run in p.iter(W + "r"):
         fmt = run.find(W + "rPr")
@@ -76,7 +76,7 @@ def style_paragraph(p):
         elif table or caption or bibliography:
             child(fmt, "sz", val=19 if table else 20)
         elif fmt.find(W + "rStyle") is None:
-            child(fmt, "sz", val=23)
+            child(fmt, "sz", val=22)
 
 
 def as_xml(element):
@@ -87,6 +87,16 @@ def review(source: Path, dest: Path):
     with ZipFile(source) as f:
         parts = {path: f.read(path) for path in f.namelist()}
     document = ET.fromstring(parts["word/document.xml"])
+    metadata = ET.fromstring(parts["docProps/core.xml"])
+    heading = next(document.iter(W + "p"))
+    title = "".join(t.text or "" for t in heading.iter(W + "t")).strip()
+    for key, value in (("creator", "Jacob L. Steenwyk"), ("title", title)):
+        tag = "{http://purl.org/dc/elements/1.1/}" + key
+        element = metadata.find(tag)
+        if element is None:
+            element = ET.SubElement(metadata, tag)
+        element.text = value
+    parts["docProps/core.xml"] = as_xml(metadata)
     section = document.find(".//" + W + "sectPr")
     if section is None:
         raise ValueError("Missing page settings in Pandoc document")
@@ -96,15 +106,14 @@ def review(source: Path, dest: Path):
     child(
         section,
         "pgMar",
-        left=1440,
-        right=1440,
+        left=1260,
+        right=1260,
         top=1170,
         bottom=1170,
         header=620,
         footer=620,
         gutter=0,
     )
-    child(section, "lnNumType", countBy=1, restart="continuous", distance=310)
     for p in document.iter(W + "p"):
         style_paragraph(p)
     for row in document.iter(W + "tr"):
@@ -117,13 +126,10 @@ def review(source: Path, dest: Path):
     parts["word/document.xml"] = as_xml(document)
     footer = ET.Element(W + "ftr")
     line = child(footer, "p")
-    # Keep line numbers in the body. LibreOffice otherwise counts the footer
-    # paragraph as a numbered line and duplicates the page number at left.
-    child(child(line, "pPr"), "suppressLineNumbers")
     child(child(line, "pPr"), "jc", val="right")
     run = child(line, "r")
     child(child(run, "rPr"), "sz", val=18)
-    child(run, "t").text = "gokit   /   Research draft   /   "
+    child(run, "t").text = "Preprint   /   Not peer reviewed   /   gokit v0.2.0   /   "
     child(run, "t").set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
     field = child(line, "fldSimple", instr="PAGE")
     child(child(field, "r"), "t").text = "1"

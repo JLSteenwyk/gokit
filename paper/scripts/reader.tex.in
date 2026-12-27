@@ -9,7 +9,7 @@
 \definecolor{slate}{HTML}{4B546C}
 \definecolor{border}{HTML}{CAD4DD}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=ink,
-  pdftitle={__TITLE__},pdfauthor={},pdfsubject={Methods research draft}}
+  pdftitle={__TITLE__},pdfauthor={Jacob L. Steenwyk},pdfsubject={gokit v0.2.0 technical note}}
 \urlstyle{same}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4.2pt plus 0.5pt}
@@ -20,9 +20,9 @@
 \setlength{\belowdisplayskip}{6pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\bfseries\color{blue}gokit\quad{\normalfont\sffamily\small\color{slate}METHODS}}
+\fancyhead[L]{\sffamily\bfseries\color{blue}gokit\quad{\normalfont\sffamily\small\color{slate}TECHNICAL NOTE}}
 \fancyhead[R]{\sffamily\small\color{slate}Gene Ontology enrichment}
-\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research draft\enspace / \enspace Software version 0.2.0.dev0}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Preprint\enspace / \enspace Not peer reviewed\enspace / \enspace gokit v0.2.0}
 \fancyfoot[R]{\sffamily\small\bfseries\color{blue}\thepage}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{border}\leaders\hrule height 0.55pt\hfill}}
 \DeclareMathSizes{10.7}{10.95}{8}{6}

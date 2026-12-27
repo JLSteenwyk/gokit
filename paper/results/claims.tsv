@@ -187,64 +187,66 @@ simulation_seed	172935	simulation.json	Root random seed
 illustration_both	0	simulation.json	Rejected samples of size 4
 illustration_legacy	30	simulation.json	Rejected samples of size 4
 illustration_total	495	simulation.json	Choose 4 from 12
-small_cold_elapsed_s	0.17065436765551567	performance.tsv	small/cold median elapsed_s
-small_cold_peak_mib	22.5	performance.tsv	small/cold median peak_mib
-fly_warm_elapsed_s	2.828282051719725	performance.tsv	fly/warm median elapsed_s
-fly_warm_peak_mib	134.16796875	performance.tsv	fly/warm median peak_mib
-plant_warm_elapsed_s	3.4935935819521546	performance.tsv	plant/warm median elapsed_s
-plant_warm_peak_mib	182.07421875	performance.tsv	plant/warm median peak_mib
-branched_cold_elapsed_s	4.19802771974355	performance.tsv	branched/cold median elapsed_s
-branched_cold_peak_mib	150.9609375	performance.tsv	branched/cold median peak_mib
-fly_items_elapsed_s	1.3644452132284641	performance.tsv	fly/items median elapsed_s
-fly_items_elapsed_s_q1	1.1784749813377857	performance.tsv	fly/items elapsed_s q1
-fly_items_elapsed_s_q3	1.4079835857264698	performance.tsv	fly/items elapsed_s q3
-fly_items_peak_mib	114.453125	performance.tsv	fly/items median peak_mib
-batch_cold_elapsed_s	0.7864976692944765	performance.tsv	batch/cold median elapsed_s
-batch_cold_peak_mib	36.0	performance.tsv	batch/cold median peak_mib
-medium_warm_elapsed_s	0.4710121126845479	performance.tsv	medium/warm median elapsed_s
-medium_warm_peak_mib	34.5	performance.tsv	medium/warm median peak_mib
-batch_warm_elapsed_s	0.8648504838347435	performance.tsv	batch/warm median elapsed_s
+small_cold_elapsed_s	0.21902497857809067	performance.tsv	small/cold median elapsed_s
+small_cold_peak_mib	21.0	performance.tsv	small/cold median peak_mib
+fly_warm_elapsed_s	2.853175424039364	performance.tsv	fly/warm median elapsed_s
+fly_warm_peak_mib	135.86328125	performance.tsv	fly/warm median peak_mib
+plant_warm_elapsed_s	3.5014106864109635	performance.tsv	plant/warm median elapsed_s
+plant_warm_peak_mib	181.5390625	performance.tsv	plant/warm median peak_mib
+branched_cold_elapsed_s	4.739940860308707	performance.tsv	branched/cold median elapsed_s
+branched_cold_peak_mib	149.30859375	performance.tsv	branched/cold median peak_mib
+fly_items_elapsed_s	1.0748089207336307	performance.tsv	fly/items median elapsed_s
+fly_items_elapsed_s_q1	1.0271033295430243	performance.tsv	fly/items elapsed_s q1
+fly_items_elapsed_s_q3	1.2264227122068405	performance.tsv	fly/items elapsed_s q3
+fly_items_peak_mib	116.36328125	performance.tsv	fly/items median peak_mib
+batch_cold_elapsed_s	1.1960882330313325	performance.tsv	batch/cold median elapsed_s
+batch_cold_peak_mib	39.0	performance.tsv	batch/cold median peak_mib
+medium_warm_elapsed_s	0.43035648111253977	performance.tsv	medium/warm median elapsed_s
+medium_warm_peak_mib	36.0	performance.tsv	medium/warm median peak_mib
+batch_warm_elapsed_s	0.7370101921260357	performance.tsv	batch/warm median elapsed_s
 batch_warm_peak_mib	37.5	performance.tsv	batch/warm median peak_mib
-historical_upstream_elapsed_s	5.342887066304684	performance.tsv	historical/upstream median elapsed_s
+historical_upstream_elapsed_s	6.572532322257757	performance.tsv	historical/upstream median elapsed_s
 historical_upstream_peak_mib	19.5	performance.tsv	historical/upstream median peak_mib
-plant_goatools_elapsed_s	3.537134326994419	performance.tsv	plant/goatools median elapsed_s
-plant_goatools_elapsed_s_q1	3.3204405601136386	performance.tsv	plant/goatools elapsed_s q1
-plant_goatools_elapsed_s_q3	3.8260406549088657	performance.tsv	plant/goatools elapsed_s q3
-plant_goatools_peak_mib	375.82421875	performance.tsv	plant/goatools median peak_mib
-plant_items_elapsed_s	1.9609980825334787	performance.tsv	plant/items median elapsed_s
-plant_items_elapsed_s_q1	1.7911929939873517	performance.tsv	plant/items elapsed_s q1
-plant_items_elapsed_s_q3	2.1398283331654966	performance.tsv	plant/items elapsed_s q3
-plant_items_peak_mib	208.1640625	performance.tsv	plant/items median peak_mib
-fly_counts_elapsed_s	0.5688025541603565	performance.tsv	fly/counts median elapsed_s
-fly_counts_peak_mib	82.02734375	performance.tsv	fly/counts median peak_mib
-plant_cold_elapsed_s	4.761968758888543	performance.tsv	plant/cold median elapsed_s
-plant_cold_peak_mib	157.7578125	performance.tsv	plant/cold median peak_mib
-fly_goatools_elapsed_s	3.3990858560428023	performance.tsv	fly/goatools median elapsed_s
-fly_goatools_elapsed_s_q1	3.271186930127442	performance.tsv	fly/goatools elapsed_s q1
-fly_goatools_elapsed_s_q3	3.592858135700226	performance.tsv	fly/goatools elapsed_s q3
-fly_goatools_peak_mib	302.3828125	performance.tsv	fly/goatools median peak_mib
-small_warm_elapsed_s	0.18657990265637636	performance.tsv	small/warm median elapsed_s
-small_warm_peak_mib	22.5	performance.tsv	small/warm median peak_mib
-branched_warm_elapsed_s	4.232442336156964	performance.tsv	branched/warm median elapsed_s
-branched_warm_peak_mib	154.9140625	performance.tsv	branched/warm median peak_mib
-medium_cold_elapsed_s	0.4788400996476412	performance.tsv	medium/cold median elapsed_s
+plant_goatools_elapsed_s	4.383545991964638	performance.tsv	plant/goatools median elapsed_s
+plant_goatools_elapsed_s_q1	3.480798162985593	performance.tsv	plant/goatools elapsed_s q1
+plant_goatools_elapsed_s_q3	5.2256583934649825	performance.tsv	plant/goatools elapsed_s q3
+plant_goatools_peak_mib	369.35546875	performance.tsv	plant/goatools median peak_mib
+plant_items_elapsed_s	2.687051738612354	performance.tsv	plant/items median elapsed_s
+plant_items_elapsed_s_q1	2.135164608247578	performance.tsv	plant/items elapsed_s q1
+plant_items_elapsed_s_q3	2.878081410191953	performance.tsv	plant/items elapsed_s q3
+plant_items_peak_mib	207.515625	performance.tsv	plant/items median peak_mib
+fly_counts_elapsed_s	0.6156907137483358	performance.tsv	fly/counts median elapsed_s
+fly_counts_peak_mib	83.3671875	performance.tsv	fly/counts median peak_mib
+plant_cold_elapsed_s	6.073286261409521	performance.tsv	plant/cold median elapsed_s
+plant_cold_peak_mib	157.6171875	performance.tsv	plant/cold median peak_mib
+fly_goatools_elapsed_s	3.5622182972729206	performance.tsv	fly/goatools median elapsed_s
+fly_goatools_elapsed_s_q1	3.479283517692238	performance.tsv	fly/goatools elapsed_s q1
+fly_goatools_elapsed_s_q3	5.004957089200616	performance.tsv	fly/goatools elapsed_s q3
+fly_goatools_peak_mib	297.3984375	performance.tsv	fly/goatools median peak_mib
+small_warm_elapsed_s	0.2186710350215435	performance.tsv	small/warm median elapsed_s
+small_warm_peak_mib	21.0	performance.tsv	small/warm median peak_mib
+branched_warm_elapsed_s	4.88469369430095	performance.tsv	branched/warm median elapsed_s
+branched_warm_peak_mib	155.50390625	performance.tsv	branched/warm median peak_mib
+medium_cold_elapsed_s	0.4911142559722066	performance.tsv	medium/cold median elapsed_s
 medium_cold_peak_mib	36.0	performance.tsv	medium/cold median peak_mib
-fly_cold_elapsed_s	3.8144375160336494	performance.tsv	fly/cold median elapsed_s
-fly_cold_peak_mib	112.1328125	performance.tsv	fly/cold median peak_mib
-historical_legacy_elapsed_s	0.042068145237863064	performance.tsv	historical/legacy median elapsed_s
-historical_legacy_peak_mib	19.5	performance.tsv	historical/legacy median peak_mib
-plant_counts_elapsed_s	0.6517933085560799	performance.tsv	plant/counts median elapsed_s
-plant_counts_peak_mib	137.3203125	performance.tsv	plant/counts median peak_mib
+fly_cold_elapsed_s	3.8292535096406937	performance.tsv	fly/cold median elapsed_s
+fly_cold_peak_mib	114.20703125	performance.tsv	fly/cold median peak_mib
+historical_legacy_elapsed_s	0.053031498566269875	performance.tsv	historical/legacy median elapsed_s
+historical_legacy_peak_mib	16.5	performance.tsv	historical/legacy median peak_mib
+plant_counts_elapsed_s	0.6509400038048625	performance.tsv	plant/counts median elapsed_s
+plant_counts_peak_mib	133.5625	performance.tsv	plant/counts median peak_mib
 timings	140	performance.tsv	Fresh processes
+longest_cli_elapsed_s	24.03714665863663	performance.tsv	Longest CLI trial by elapsed time, fly/cold
+longest_cli_cpu_s	3.9366779889999997	performance.tsv	Longest CLI trial by elapsed time, fly/cold
 conditions	20	performance.tsv	Distinct workload–mode pairs
 reps	7	performance.tsv	Replicates per workload–mode pair
-slower	3	performance.tsv	Median warm cache slower than median cold
+slower	1	performance.tsv	Median warm cache slower than median cold
 cache_pairs	6	performance.tsv	Paired CLI workloads
 timing_processor	AMD Ryzen Threadripper PRO 7995WX 96-Cores	performance.json	Host metadata
-timing_revision	ab6b67fd497e5b96c3dac33b802c6f49f3fc4632	performance.json	Host metadata
+timing_revision	a1f0304e2e7c65f2f1943550ed466f4da327041e	performance.json	Host metadata
 timing_python	3.10.13	performance.json	Host metadata
-series_count	3	performance.tsv + ../replication/*/performance.tsv	Distinct timing series
-processes	420	performance.tsv + ../replication/*/performance.tsv	Measured processes across revisions
-cache_reversals	3	performance.tsv + ../replication/*/performance.tsv	Cases where a saved cache had a higher median in some series only
-api_pairs	6	performance.tsv + ../replication/*/performance.tsv	Membership-returning API comparisons
-api_lower	6	performance.tsv + ../replication/*/performance.tsv	Matched membership API comparisons with lower gokit median
+series_count	4	performance.tsv + ../replication/*/performance.tsv	Distinct timing series
+processes	560	performance.tsv + ../replication/*/performance.tsv	Measured processes across revisions
+cache_reversals	4	performance.tsv + ../replication/*/performance.tsv	Cases where a saved cache had a higher median in some series only
+api_pairs	8	performance.tsv + ../replication/*/performance.tsv	Membership-returning API comparisons
+api_lower	8	performance.tsv + ../replication/*/performance.tsv	Matched membership API comparisons with lower gokit median

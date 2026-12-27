@@ -11,6 +11,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from PIL import Image
+from release import PIN, SOURCE_HASH
 
 PAPER = Path(__file__).resolve().parents[1]
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -22,6 +23,35 @@ def check(condition, message):
         raise ValueError(message)
 
 
+def verify_text(content):
+    content = " ".join(content.split())
+    check("For author confirmation" not in content, "Remove resolved editorial notes")
+    for token in (
+        "Jacob L. Steenwyk",
+        "jlsteenwyk@gmail.com",
+        "0000-0002-8436-595X",
+        "Independent Researcher",
+        "Keywords",
+        "Abstract",
+        "v0.2.0",
+        "gokit-0.2.0.tar.gz",
+        "Competing interests",
+        "Serova Bio, Inc.",
+        "SPARKIT Science Inc.",
+        "ForensisGroup Inc.",
+        "specific grant",
+        "These companies did not participate",
+        "Author contributions",
+        "Funding",
+        "Acknowledgments",
+    ):
+        check(token in content, "Missing " + token)
+    check(
+        not re.search(r"GOKIT[A-Z]+|\{\{|\ufffd|0\.2\.0\.dev|Research draft", content),
+        "Unrendered text or obsolete version",
+    )
+
+
 def editable(pngs):
     with ZipFile(PAPER / "manuscript.docx") as file:
         check(file.testzip() is None, "Damaged Word archive")
@@ -31,15 +61,8 @@ def editable(pngs):
     check(sorted(images) == sorted(pngs), "Word images differ from generated PNGs")
     check(len(list(doc.iter(W + "drawing"))) == len(pngs), "Missing Word drawing")
     check(doc.find(".//" + M + "oMath") is not None, "Native equations missing")
-    numbering = doc.find(".//" + W + "lnNumType")
-    check(
-        numbering is not None and numbering.get(W + "restart") == "continuous",
-        "Continuous line numbering missing",
-    )
-    check(
-        footer.find(".//" + W + "suppressLineNumbers") is not None,
-        "Line numbers should be restricted to the body",
-    )
+    content = "".join(t.text or "" for t in doc.iter(W + "t"))
+    verify_text(content)
     page = footer.find(".//" + W + "fldSimple")
     check(page is not None and page.get(W + "instr") == "PAGE", "Missing page number")
     tables = list(doc.iter(W + "tbl"))
@@ -67,11 +90,29 @@ def pdf(path):
 
 def main():
     pdf(PAPER / "manuscript.pdf")
+    supplement = PAPER / "supplementary/Supplementary_material.pdf"
+    pdf(supplement)
     if shutil.which("pdftotext"):
         text = subprocess.check_output(
             ["pdftotext", "-layout", PAPER / "manuscript.pdf", "-"], text=True
         )
-        check(not re.search(r"GOKIT(TABLE|FIGURE)|\{\{|\ufffd", text), "Unrendered text")
+        verify_text(text)
+        appendix = subprocess.check_output(["pdftotext", "-layout", supplement, "-"], text=True)
+        for item in ("1", "2", "3", "4", "5", "5b", "6", "7", "8"):
+            check("Table S" + item + "." in appendix, "Missing supplementary table S" + item)
+        for item in (PIN["package_revision"], SOURCE_HASH):
+            check(item in appendix, "Missing software identifier " + item)
+        check(len(appendix.rstrip().split("\f")) == 7, "Check supplementary pagination")
+        for token in (
+            "Jacob L. Steenwyk",
+            "0000-0002-8436-595X",
+            "jlsteenwyk@gmail.com",
+            "Independent Researcher",
+            "Keywords",
+            "Abstract",
+            "v0.2.0",
+        ):
+            check(token in text.split("\f")[0], f"First page lacks {token}")
         for heading in ("Abstract", "Table 1.", "Fig 1.", "Fig 2.", "Fig 3.", "References"):
             check(heading in text, f"Expected {heading} in the reader PDF")
     pngs = []
@@ -90,7 +131,14 @@ def main():
             check(min(img.info["dpi"]) == 600 and img.width == 4140, "TIFF resolution")
             img.load()
     editable(pngs)
-    print("Verified reader PDF and all 3 figure sets.")
+    base = PAPER / "figures/Graphical_abstract"
+    pdf(base.with_suffix(".pdf"))
+    svg = ET.parse(base.with_suffix(".svg"))
+    check("21,104" in "".join(svg.getroot().itertext()), "Graphical abstract lacks verified count")
+    with Image.open(base.with_suffix(".png")) as img:
+        check(img.width == 3200 and img.height == 1860, "Graphical abstract dimensions")
+        img.verify()
+    print("Verified preprint PDF, graphical abstract and all 3 figure sets.")
 
 
 if __name__ == "__main__":

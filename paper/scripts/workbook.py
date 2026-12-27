@@ -209,7 +209,11 @@ def kind(tab, key, value):
 def build():
     with xlsxwriter.Workbook(BOOK, {"strings_to_formulas": False, "strings_to_urls": False}) as wb:
         wb.set_properties(
-            {"title": "gokit | Methods tables", "author": "", "created": datetime(2026, 12, 26)}
+            {
+                "title": "gokit | Methods tables",
+                "author": "Jacob L. Steenwyk",
+                "created": datetime(2026, 12, 26),
+            }
         )
 
         def fmt(**opts):
@@ -259,7 +263,7 @@ def build():
             0,
             1,
             2,
-            "Development version 0.2.0.dev0     •     Select a table number to view "
+            "gokit v0.2.0     •     Select a table number to view "
             "or filter its records. "
             "Each sheet links back here.",
             note,
@@ -282,7 +286,7 @@ def build():
             page.fit_to_pages(2 if len(keys) > 18 else 1, 0)
             page.repeat_rows(0, 3)
             page.repeat_columns(0, frozen - 1)
-            page.set_footer("&Lgokit   /   0.2.0.dev0&R&P  /  &N")
+            page.set_footer("&Lgokit   /   v0.2.0&R&P  /  &N")
             page.set_row(0, 36)
             page.set_row(1, 40)
             page.set_row(3, 38)

@@ -1,4 +1,4 @@
-"""Render the three figures from the audited measurements and verified witness paths."""
+"""Render the figures and graphical abstract from verified results and witness paths."""
 
 from __future__ import annotations
 
@@ -380,19 +380,23 @@ def timing(d):
                 yticklabels=labels if j == 0 else [],
                 xlabel=xlabel,
             )
+            relevant = d.times[d.times["mode"].isin([v[0] for v in variants])]
+            bound = 1.1 * relevant[method].max()
             if j == 0 and i == 0:
                 ax.set_xscale("log")
-                ax.set(xlim=(0.105, 8.5), xlabel="Wall time (s, log scale)")
-                ax.set_xticks([0.2, 0.5, 1, 2, 4, 8], ["0.2", "0.5", "1", "2", "4", "8"])
+                edge = max(bound, 8.5)
+                tick = [t for t in (0.2, 0.5, 1, 2, 5, 10, 20, 50, 100) if t < edge]
+                ax.set(xlim=(0.105, edge), xlabel="Wall time (s, log scale)")
+                ax.set_xticks(tick, [str(t) for t in tick])
                 ax.minorticks_off()
             elif j == 0:
-                ax.set(xlim=(0, 6), xticks=range(7))
+                top = max(6, int(np.ceil(bound)))
+                ax.set(xlim=(0, top), xticks=range(0, top + 1, int(np.ceil(top / 7))))
             elif i == 0:
                 ax.set(xlim=(0, 210), xticks=range(0, 201, 50))
             else:
                 ax.set(xlim=(0, 410), xticks=range(0, 401, 100))
             lo, hi = ax.get_xlim()
-            relevant = d.times[d.times["mode"].isin([v[0] for v in variants])]
             require(relevant[method].between(lo, hi).all(), "Increase plot bounds")
             tidy(ax)
             if j == 0:
@@ -408,7 +412,91 @@ def timing(d):
     save(fig, 3)
 
 
+def graphical_abstract(d):
+    """Show the single, verified substitution in the original two-list fly analysis."""
+    v = d.values
+    record = d.substitution
+    n = v["higher_isa_n"]
+    require(n == 250 and record["study"] == "higher" and record["species"] == "fly", "Fly list")
+    require(record["removed"] != record["added"], "Exchange one gene")
+    fig = plt.figure(figsize=(8, 4.65))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 1), ylim=(0, 1))
+    ax.axis("off")
+
+    def label(x, y, value, size, color=INK, weight="normal", align="center", **kwargs):
+        ax.text(
+            x, y, value, fontsize=size, ha=align, va="center", color=color, weight=weight, **kwargs
+        )
+
+    def rule(y, alpha=0.3):
+        ax.plot([0.045, 0.955], [y, y], lw=0.8, color=GRAY, alpha=alpha)
+
+    label(0.045, 0.938, "gokit v0.2.0", 13.5, BLUE, "bold", "left")
+    label(0.955, 0.938, "Gene Ontology enrichment   /   GSE18508", 10.2, GRAY, align="right")
+    rule(0.888)
+    label(
+        0.5,
+        0.812,
+        f"One gene changed. All {v['swap_rows']:,} rows stayed the same.",
+        15.2,
+        INK,
+        "bold",
+    )
+    label(
+        0.5,
+        0.736,
+        f"One unannotated gene replaced another in the higher-ranked list of {n} fly genes.",
+        10.2,
+    )
+    xs = np.tile(np.linspace(-0.154, 0.154, 25), 10)
+    ys = np.repeat(np.linspace(0.59, 0.395, 10), 25)
+    for x, group, key, side, color, marker in (
+        (0.254, "Original", "before", "removed", BLUE, "s"),
+        (0.746, "Edited", "after", "added", ROSE, "D"),
+    ):
+        label(x, 0.652, f"{group} list", 11.2, color, "bold")
+        ax.scatter(x + xs[:-1], ys[:-1], s=15, c=GRAY, alpha=0.33, edgecolors="none")
+        ax.scatter(x + xs[-1], ys[-1], s=41, c=color, marker=marker, edgecolors="none")
+        ax.scatter(x - 0.096, 0.336, s=36, c=color, marker=marker, edgecolors="none")
+        label(x + 0.015, 0.336, record[side], 10.3, color, "bold", family="DejaVu Sans Mono")
+        label(x, 0.240, record[key][:14], 10, color, "bold", family="DejaVu Sans Mono")
+        label(x, 0.179, record["table_" + key][:14], 10, INK, "bold", family="DejaVu Sans Mono")
+    ax.annotate(
+        "",
+        xy=(0.561, 0.495),
+        xytext=(0.439, 0.495),
+        arrowprops={"arrowstyle": "-|>", "lw": 1.3, "color": INK, "mutation_scale": 12},
+    )
+    rule(0.289)
+    label(0.5, 0.24, "Study file", 9.6, GRAY)
+    label(0.5, 0.179, "Results file", 9.6, GRAY)
+    rule(0.135)
+    label(
+        0.5,
+        0.087,
+        "gokit flagged the changed study file when replaying the analysis.",
+        11.0,
+        BLUE,
+        "bold",
+    )
+    label(
+        0.5,
+        0.036,
+        "File identifiers are SHA-256 prefixes. Each symbol in a grid represents one gene.",
+        8.1,
+        GRAY,
+    )
+    path = FOLDER / "Graphical_abstract"
+    for ext in (".pdf", ".svg", ".png"):
+        fig.savefig(path.with_suffix(ext), dpi=400)
+    svg = path.with_suffix(".svg")
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
+    plt.close(fig)
+    print(f"{path.stem} rendered with {FONT}")
+
+
 def draw(data):
     replay(data)
     simulation(data)
     timing(data)
+    graphical_abstract(data)

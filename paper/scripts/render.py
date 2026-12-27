@@ -13,6 +13,7 @@ from pathlib import Path
 
 from evidence import PAPER, Evidence, require
 from figures import draw
+from release import SOURCE, SOURCE_HASH, TAG
 from review_copy import review
 
 SCRIPTS = PAPER / "scripts"
@@ -45,6 +46,12 @@ def insert_values(data):
         return result
 
     body = re.sub(r"\{\{(\w+)(?::([^}]+))?\}\}", substitute, TEMPLATE.read_text(encoding="utf-8"))
+    for token, value in (
+        ("GOKITTAG", TAG),
+        ("GOKITSOURCE", SOURCE),
+        ("GOKITSHA", SOURCE_HASH[:16]),
+    ):
+        body = body.replace(token, value)
     require("{{" not in body, "Unresolved manuscript substitution")
     with (PAPER / "results/manuscript_values.tsv").open("w", encoding="utf-8") as f:
         writer = csv.writer(f, delimiter="\t", lineterminator="\n")
@@ -53,14 +60,16 @@ def insert_values(data):
     abstract = body.split("## Abstract\n\n")[1].split("\n\n")[0]
     text = "\n".join(
         p
-        for p in body.split("\n\n")
-        if not p.startswith(("#", "**Fig", "**Table", "GOKIT", "*Research"))
+        for p in body.split("## Abstract")[1]
+        .split("## Code and data availability")[0]
+        .split("\n\n")
+        if not p.startswith(("#", "**Fig", "**Table", "GOKIT", "**Keywords"))
     )
     require("@" not in abstract and len(abstract.split()) <= 300, "Abstract limit")
     nwords = len(text.split())
     require(1500 <= nwords <= 2500, "Check body length")
     print(
-        f"{nwords} whitespace-separated words excluding headings and legends, "
+        f"{nwords} words from abstract through discussion excluding titles, keywords and legends, "
         f"{len(abstract.split())} in the abstract, {len(rows)} interpolated values."
     )
     return body.rstrip() + "\n\n## References\n"
@@ -176,7 +185,11 @@ def typeset(body, offline):
         + r"\end{table}"
     )
     tex = tex.replace(caption + "\n\nGOKITTABLE1\n\n" + note, table)
-    for token in ("By default, each gene", r"\hypertarget{results}", r"\begin{table}[!htbp]"):
+    for token in (
+        "By default, each gene",
+        r"\hypertarget{results}",
+        r"\begin{table}[!htbp]",
+    ):
         if token not in tex:
             raise ValueError(f"Check reader pagination near {token}")
         tex = tex.replace(token, r"\clearpage" + "\n" + token, 1)
@@ -184,20 +197,24 @@ def typeset(body, offline):
     tex = tex[:fig3] + r"\clearpage" + "\n" + tex[fig3:]
     document = (SCRIPTS / "reader.tex.in").read_text().replace("__TITLE__", title)
     document = document.replace("__CONTENT__", tex)
-    texfile = PAPER / "manuscript.tex"
+    compile_pdf(document, PAPER / "manuscript.tex", offline)
+
+
+def compile_pdf(document: str, texfile: Path, offline: bool):
+    """Compile a standalone typescript, keeping logs outside the manuscript tree."""
     texfile.write_text(document)
     command = ["tectonic", "--untrusted"]
     if offline:
         command.append("--only-cached")
     with tempfile.TemporaryDirectory() as tmp:
-        command.extend(["--keep-logs", "-o", tmp, texfile.name])
+        command.extend(["--keep-logs", "-o", tmp, str(texfile.relative_to(PAPER))])
         process = subprocess.run(
             command, cwd=PAPER, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
         )
         logs = PAPER.parent / "benchmark_results/typesetting"
         logs.mkdir(parents=True, exist_ok=True)
-        (logs / "tectonic.txt").write_text(process.stdout)
-        log = Path(tmp) / "manuscript.log"
+        (logs / f"{texfile.stem}.txt").write_text(process.stdout)
+        log = Path(tmp) / (texfile.stem + ".log")
         if log.exists():
             (logs / log.name).write_bytes(log.read_bytes())
         if process.returncode:
@@ -209,12 +226,12 @@ def typeset(body, offline):
         ]
         if issues:
             print("\n".join(issues[:10]))
-        (PAPER / "manuscript.pdf").write_bytes((Path(tmp) / "manuscript.pdf").read_bytes())
+        texfile.with_suffix(".pdf").write_bytes((Path(tmp) / (texfile.stem + ".pdf")).read_bytes())
 
 
 def editable(body):
     with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "draft.docx"
+        path = Path(tmp) / "preprint.docx"
         pandoc(as_markdown(body, word=True), "docx", "--standalone", "-o", str(path))
         review(path, PAPER / "manuscript.docx")
 

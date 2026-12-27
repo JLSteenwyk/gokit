@@ -13,6 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from release import TAG, VERSION, verify_installation, verify_sources
 from semantic_check import compare_sweeps
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -31,6 +32,34 @@ def digest(path):
         while block := source.read(1 << 20):
             h.update(block)
     return h.hexdigest()
+
+
+def verify_transition():
+    """Validate retained release results and reconstruct the prior version fields exactly."""
+    record = BENCHMARKS / "replication" / TAG / "version_check.tsv"
+    with record.open(encoding="utf-8") as f:
+        report = list(csv.DictReader(f, delimiter="\t"))
+    expected = {p.name for p in RECORDS.iterdir() if p.is_file()} - RETAINED
+    if {r["file"] for r in report} != expected or len(report) != len(expected):
+        raise ValueError("Release transition inventory differs")
+    for item in report:
+        path = RECORDS / item["file"]
+        current = digest(path)
+        if current != item[TAG + "_sha256"]:
+            raise ValueError(f"Release observations changed in {path.name}")
+        if path.name in {"public.json", "public_replay.json"}:
+            change = "software version only"
+            label = "gokit" if path.name == "public.json" else "gokit_version"
+            key = f'"{label}": "{VERSION}"'
+            text = path.read_text()
+            if text.count(key) != 1:
+                raise ValueError(f"Unexpected version field in {path.name}")
+            prior = text.replace(key, f'"{label}": "0.2.0.dev0"')
+            previous = hashlib.sha256(prior.encode()).hexdigest()
+        else:
+            change, previous = "identical", current
+        if previous != item["development_sha256"] or item["comparison"] != change:
+            raise ValueError(f"Unexpected release change in {path.name}")
 
 
 def compare(observed, folder):
@@ -122,6 +151,9 @@ def main():
         help="also time fresh runs, preserving the original measurements",
     )
     options = parser.parse_args()
+    verify_sources()
+    verify_installation()
+    verify_transition()
     if options.render_only and options.remeasure:
         parser.error("remeasurement requires the regenerated inputs")
     executables = []
@@ -150,6 +182,7 @@ def main():
         run(SCRIPTS / "verify_references.py", "--bib-only")
     else:
         run(SCRIPTS / "render.py", *(["--offline"] if options.offline else []))
+        run(SCRIPTS / "supplement.py", *(["--offline"] if options.offline else []))
         run(SCRIPTS / "check_exports.py")
     run(SCRIPTS / "workbook.py")
     if not options.render_only:

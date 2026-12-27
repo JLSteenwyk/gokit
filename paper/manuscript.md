@@ -1,83 +1,89 @@
-# gokit traces Gene Ontology enrichment results to genes and annotation paths
+# gokit: A reproducible command-line toolkit for Gene Ontology enrichment analysis and comparative functional profiling
 
-*Research draft for review. Authorship and declarations await confirmation.*
+**Jacob L. Steenwyk**
+Independent Researcher, Berkeley, California, USA
+Correspondence <jlsteenwyk@gmail.com> \| ORCID [0000-0002-8436-595X](https://orcid.org/0000-0002-8436-595X)
 
 ## Abstract
 
-A table of enriched Gene Ontology terms can survive a change to the input gene list without a single numerical difference. This makes the table alone a poor record of an analysis. The development version of gokit, a Python command-line toolkit, records the individual files in a batch, reconstructs the complete family of tests for a selected result and identifies the annotations that contributed each gene. It replaces a data-dependent choice of tail with a two-sided Fisher test and defines which terms enter multiple-testing adjustment. In 5 gene lists from fly, plant and yeast, gokit and GOATOOLS agreed on counts and adjusted decisions for 96,083 comparisons across two propagation policies. A separate integer calculation verified these decisions and those from a coverage analysis. In one fly list, 20 of 22 hits to a protein complex term came exclusively through descendant terms. Replacing one unannotated gene with another preserved all 21,104 numerical rows but caused replay to fail at the changed file. These checks help collaborators distinguish changes to data from changes to inference. The MIT-licensed development source, example data and reproduction scripts accompany this draft.
+An enrichment table can remain unchanged when the gene list that produced it changes. This makes it difficult to verify which genes contributed to a reported result. gokit v0.2.0 is a Python command-line toolkit for Gene Ontology enrichment and comparison of gene sets. It records each input file, reconstructs the family of tests behind a selected result and traces each contributing gene to its source annotations. A probability-ordered Fisher test replaces an earlier rule that chose a one-sided tail after observing the data. Across 5 lists from fly, plant and yeast, gokit and GOATOOLS agreed on counts and adjusted decisions for 96,083 study–term comparisons under two inheritance policies. In one fly list, 20 of 22 genes assigned to the term protein-containing complex inherited that assignment from descendant terms alone. Replacing one unannotated gene with another left all 21,104 rows in the two-list table identical. Replaying the analysis identified the altered file. These results illustrate how retaining the inputs and their checksums lets collaborators verify both the statistics and the genes behind an enrichment result.
+
+**Keywords** Gene Ontology, enrichment analysis, functional annotation, Fisher’s exact test, reproducibility
 
 ## Introduction
 
-A Gene Ontology (GO) term can describe a gene through a direct annotation or through several paths from more specific terms \[1, 2\]. Enrichment analysis asks whether a selected list contains an unusual number of genes assigned to a term. Two analysts can agree on the name of that term yet test different hypotheses if they choose different backgrounds, transfer annotations along different edges or omit terms with no hits. Incomplete reporting and unequal opportunities for gene selection both complicate interpretation \[3, 4\].
+Gene Ontology (GO) enrichment analysis asks whether a list contains more or fewer genes assigned to a term than expected. A gene can acquire that assignment directly or along several paths from more specific terms \[1, 2\]. Even when two analysts report the same term, their conclusions can depend on background eligibility, annotation propagation and inclusion of terms with zero hits. Incomplete reporting and unequal opportunities for gene selection complicate interpretation \[3, 4\].
 
-Several tools help analysts explore these choices. GOATOOLS provides local Python analysis, clusterProfiler integrates multiple lists in R, and graph-aware procedures in topGO can use relationships during scoring \[5–7\]. g:Profiler, PANTHER, DAVID and Enrichr connect queries to reference collections and analysis services \[8–11\]. REVIGO helps summarize long lists of GO terms \[12\]. Their different choices of input, scoring and summarization make a comparison of default rankings difficult to interpret.
+GOATOOLS supports local analysis in Python, clusterProfiler compares lists in R and topGO uses graph structure during scoring \[5–7\]. g:Profiler, PANTHER, DAVID and Enrichr provide access to reference collections \[8–11\]. REVIGO summarizes long lists of terms \[12\].
 
-A practical question motivated this work. Given one row from a batch analysis, can a collaborator recover its genes, trace inherited assignments and recompute the adjusted probability? gokit already supported local enrichment, batch input and semantic comparison. This study extends those capabilities with a common input check, explicit statistical alternatives and a replay procedure. It evaluates the procedure against independently computed memberships, conditional probabilities and a deliberate change to one study.
+A collaborator receiving one result from a batch analysis may want to recover the contributing genes, trace inherited assignments and recompute the adjusted probability. This study extends gokit’s local enrichment and semantic comparisons with a replay procedure for that task. It evaluates replay against independently computed memberships, conditional probabilities and a deliberate change to one input.
 
 ## Implementation and methods
 
 ### From files to a testable population
 
-The `validate` and `enrich` commands share parsers for study lists, a user-supplied population, OBO graphs and GAF, GPAD, gene2go or ID-to-GO associations. Diagnostics describe identifier normalization, duplicates, out-of-population genes and annotation coverage. The parsers exclude records marked `NOT` in formats carrying negation and support evidence filters. An unambiguous alternate GO identifier resolves to its active term. Obsolete terms are excluded. Missing parents and cycles stop graph construction.
+The `validate` and `enrich` commands share parsers for gene lists, a population, OBO graphs and GAF, GPAD, gene2go or ID-to-GO associations. Diagnostics report identifier normalization, duplicates, genes outside the population and annotation coverage. Evidence filters are optional. The parsers exclude negated records where the format carries negation, resolve unambiguous alternate GO identifiers and exclude obsolete terms. Missing parents and cycles halt graph construction.
 
-By default, each gene receives the union of its direct terms and their `is_a` ancestors. Users can add `part_of` or suppress propagation. Multiple paths count once per gene and term (Fig 1). The program reuses the graph and population counts across studies. A run manifest records SHA-256 digests of the inputs, including each listed study, and of the outputs, along with parameters, source labels and software information. The `explain` command verifies the input files and primary result, reruns the study and recovers the contributing genes, source terms and one path per source. This requires the original data and a trusted manifest.
+By default, each gene receives the union of its direct terms and their `is_a` ancestors. Users can add `part_of` or suppress propagation. Multiple paths count once per gene and term (Fig 1). Studies reuse the graph and population counts. A manifest records SHA-256 checksums of inputs, including each listed study, and outputs, together with parameters, source labels and software versions. Given the original files and a trusted manifest, `gokit explain` verifies the inputs and primary result, reruns the study and reports the contributing genes, source terms and one path per source.
 
 ![Two source annotations contribute one hit in the higher-ranked list.](figures/Fig1.png)
 
-**Fig 1. Tracing a term in the fly analysis.** (A) The higher-ranked list includes FBgn0010097. Its two annotated terms reach GO:0032991, yielding one hit. (B) Bars separate genes directly assigned to that target from those assigned only through inheritance. Vertical marks show the expected count under uniform selection of 250 genes. (C) The fold enrichment of protein-containing complex (GO:0032991), extracellular space (GO:0005615) and cellular component organization or biogenesis (GO:0071840) is shown on a logarithmic axis. Blue and rose denote excess and deficit. The open circle exceeds the adjusted cutoff of 0.05. OpenAI Codex assisted with plotting code. Plotted values were checked against the result and path tables.
+**Fig 1. Tracing a term in the fly analysis.** (A) Two annotations for FBgn0010097 reach GO:0032991 and yield one hit. (B) Bars separate direct and exclusively inherited hits. Vertical marks show expected counts under uniform selection of 250 genes. (C) Fold enrichment for protein-containing complex (GO:0032991), extracellular space (GO:0005615) and cellular component organization or biogenesis (GO:0071840) uses a logarithmic axis. Blue and rose denote excess and deficit. The open circle exceeds the adjusted cutoff of 0.05. OpenAI Codex assisted with plotting code. Values were checked against the result and path tables.
 
 ### Conditional inference
 
-Let $N$ be the eligible population size, $n$ the study size, $K$ the population count for a term and $x$ its observed study count. Unannotated genes remain in both denominators. Under uniform sampling without replacement, the expected count is $nK/N$ and fold enrichment equals $Nx/(nK)$. The two rows of the contingency table contain $(x,n-x)$ and $(K-x,N-K-n+x)$. For Fisher’s exact test \[13\], the conditional mass and default two-sided probability are
+Let $N$ be the eligible population size, $n$ the study size, $K$ the population count for a term and $x$ its study count. Unannotated genes remain in both denominators. Under uniform sampling without replacement, the expected count is $nK/N$ and fold enrichment is $Nx/(nK)$. The contingency table has rows $(x,n-x)$ and $(K-x,N-K-n+x)$. Fisher’s exact test \[13\] uses the conditional mass and default two-sided probability
 
 $$
 f(k)=\frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}},
 \qquad p=\sum_{k:\ f(k)\leq f(x)} f(k).
 $$
 
-Unimodality makes the strictly more probable outcomes contiguous. Subtracting their integer weight from the denominator before division preserves ties and avoids floating-point cancellation.
+The strictly more probable outcomes form a contiguous interval. Subtracting their integer weight from the denominator before division preserves ties and avoids floating-point cancellation. A recurrence, table symmetries and bounded caches reduce repeated work. Prespecified one-sided alternatives include the observed count.
 
-A recurrence, table symmetries and bounded caches reduce repeated work. Prespecified alternatives use inclusive tails.
+Each study tests every term represented in the population and selected aspects, including zero study hits. The default pools all three aspects within a study. For $m$ ordered probabilities, the Benjamini–Hochberg (BH) adjustment is $q_{(i)}=\min(1,\min_{j\ge i}mp_{(j)}/j)$ \[14\]. Selection uses $q\leq0.05$ by default. Alternatives include Benjamini–Yekutieli, Holm, Bonferroni and unadjusted probabilities \[15, 16\].
 
-Each study tests every term represented in the selected population and aspects, including zero study hits. The default pools all three GO aspects. For $m$ ordered probabilities, the Benjamini–Hochberg (BH) adjustment is $q_{(i)}=\min(1,\min_{j\ge i}mp_{(j)}/j)$ \[14\]. Selection uses $q\leq0.05$ unless changed. Options include Benjamini–Yekutieli, Holm, Bonferroni and unadjusted probabilities \[15, 16\]. Each study has its own family.
+### Comparing studies
 
-### Comparing and displaying studies
+An optional summary groups terms within an aspect that have identical population members. All tests remain available. The representative has the most ancestors, with ties broken by GO identifier. A comparison table and heatmap retain effect direction.
 
-The comparison table preserves effect direction. An optional summary groups terms within an aspect that have identical population members, retaining every test and a mapping to its representative. The representative has the most ancestors, with ties broken by GO identifier. A heatmap displays signed results across studies.
+The Jaccard coefficient compares sets expanded with their ancestors \[17\]. Resnik and Lin use information content $\log(N/K)$ from propagated counts \[18, 19\]. Wang similarity uses the maximum product of edge weights along a path, with 0.8 for `is_a` and 0.6 for `part_of` \[20\]. These three methods average the best match for each original term in both directions, pooling the terms. Bounded measures support descriptive average-linkage clustering of nonempty studies using one minus similarity. The application compared overrepresented terms with $q\leq0.05$.
 
-For semantic comparisons, the Jaccard coefficient divides the intersection size by the union size after expanding each selected set with its ancestors \[17\]. Resnik and Lin use information content $\log(N/K)$ from propagated population counts \[18, 19\]. Wang similarity uses the maximum product of edge weights along a path, with 0.8 for `is_a` and 0.6 for `part_of` \[20\]. These three methods average the best match for each original term in both directions, pooling the terms. For bounded measures the software can cluster nonempty studies by average linkage on one minus similarity. This is a descriptive hierarchy. The application explicitly restricted similarity inputs to overrepresented terms with BH-adjusted probabilities at most 0.05.
+### Validation
 
-### Validation design
+Checks used R 4.3.3, SciPy 1.15.3, statsmodels 0.15.0 and NumPy 2.2.6 \[21–24\]. The grid covered every nonempty contingency table of total size up to 12, specified extremes and seeded random tables. Prespecified tolerances were $2\times10^{-12}$ absolute for reference values at least $10^{-4}$ and $10^{-8}$ relative below that boundary. Cutoff decisions were checked separately. A multiple-parent graph tested semantic comparisons against independently aggregated term scores.
 
-Independent checks used R 4.3.3, SciPy 1.15.3, statsmodels 0.15.0 and NumPy 2.2.6 \[21–24\]. The test grid covered every nonempty contingency table of total size up to 12, specified extremes and seeded random tables. The prespecified tolerance was $2\times10^{-12}$ absolute for reference values at least $10^{-4}$ and $10^{-8}$ relative below that boundary. A separate check compared cutoff decisions. Semantic comparisons used a multiple-parent graph, GOATOOLS term scores and an independent aggregation.
-
-For each synthetic design, 5,000 studies sampled independent annotation counts for 50 terms in a base population of 2,000 genes. The standard study contained 200 genes. Five signal terms, when present, had annotation probabilities of 0.22 inside the study and 0.10 elsewhere. Additional experiments varied list size, annotation loss and population eligibility. The simulation estimated the proportion of studies with any discovery, its 95% Wilson interval \[25\], mean false discovery proportion and mean sensitivity (S5 Table). Paired differences used the same draws (S5b Table).
+Each synthetic design sampled 5,000 studies with independent annotation counts for 50 terms. The standard design selected 200 of 2,000 genes. Five signal terms, when present, had annotation probabilities of 0.22 inside the study and 0.10 elsewhere. Experiments varied list size, annotation loss and population eligibility. Outcomes included the proportion of studies with any discovery, its 95% Wilson interval \[25\], mean false discovery proportion and sensitivity. Paired contrasts used the same draws (Tables S5 and S5b).
 
 ### Public data
 
-The analysis used a projection of 39,906 active terms and two relationship types from GO.db 3.22.0. The corresponding GO source date was 22 July 2025 \[26, 27\]. Fly, plant and yeast mappings came from matching Bioconductor packages after removing the ND evidence code \[28–30\]. The projection omits regulation edges. One obsolete yeast assignment (GO:0046177) was excluded. The association tables lack qualifiers, limiting independent verification of upstream negation handling.
+The analysis projected 39,906 active terms and two relationship types from GO.db 3.22.0, with GO source date 22 July 2025 \[26, 27\]. Fly, plant and yeast mappings came from matching Bioconductor packages after excluding evidence code ND \[28–30\]. The projection omits regulation edges. One obsolete yeast assignment was excluded. The association tables lack qualifiers, limiting verification of upstream negation handling.
 
-The *Drosophila melanogaster* example used seven libraries from the *pasilla* knockdown study, GSE18508 \[31, 32\]. Of 14,599 genes, 8,148 had at least 10 counts in three or more libraries. The ranking used treated minus untreated means of $\log_2(1+\mathrm{counts\ per\ million})$ within each read layout, weighting the two contrasts equally. The top and bottom 250 genes defined two descriptive lists. The ranking does not test differential expression.
+The *Drosophila melanogaster* example used seven libraries from the *pasilla* knockdown study GSE18508 \[31, 32\]. Of 14,599 genes, 8,148 had at least 10 counts in three or more libraries. Ranking used treated minus untreated means of $\log_2(1+\mathrm{counts\ per\ million})$ within each read layout, weighting the two contrasts equally. The top and bottom 250 genes defined descriptive lists. This ranking does not test differential expression.
 
-Positive controls comprised *Arabidopsis thaliana* chloroplast and mitochondrial loci by ATCG and ATMG prefixes \[33\] and *Saccharomyces cerevisiae* mitochondrial loci by chromosome assignment. Each species used its own background. GOATOOLS 1.6.11 independently propagated associations over the same graph. Both programs then used matching memberships, two-sided tests and BH families.
+Controls comprised *Arabidopsis thaliana* chloroplast and mitochondrial loci by ATCG and ATMG prefixes \[33\] and *Saccharomyces cerevisiae* mitochondrial loci by chromosome. Each species had its own background. GOATOOLS 1.6.11 independently propagated associations over the same graph. Both programs used matched two-sided tests and BH families.
+
+### Analysis and figure preparation
+
+OpenAI Codex (GPT-6) helped design and implement the software, comparisons, simulations and verification scripts in response to instructions to improve gokit, test its statistical behavior and reproduce the results. Figures were drawn from saved observations with Matplotlib 3.10.9, seaborn 0.13.2 and pypubfigs 1.1.3, the Python implementation of ggpubfigs \[34–36\].
 
 ## Results
 
 ### Why the choice of tail matters
 
-In the upstream version, `both` selected a one-sided tail after observing the direction. With four draws from 12 genes, six carrying the term, observing four hits gives an upper-tail probability of $1/33$. Zero hits is equally probable. The two-sided probability is $2/33$. At a 0.05 cutoff, the earlier rule rejects 30 of 495 equally likely samples. The new rule rejects none for these margins (Fig 2A).
+The earlier `both` option chose a one-sided tail after observing the direction. Suppose six of 12 genes carry a term. Drawing four genes and observing four hits gives an upper-tail probability of $1/33$. Zero hits is equally probable, so the two-sided probability is $2/33$. At a 0.05 cutoff, the earlier rule rejects 30 of 495 equally likely samples. The new rule rejects none for these margins (Fig 2A).
 
-Across 6,978 Fisher evaluations per reference (2,326 table instances, 2,324 distinct) and 5,805 adjustment results, all comparisons met tolerance. Two one-sided boundary cases had exact probability $1/20$. gokit stored 0.05, whereas R and SciPy rounded slightly above the inclusive threshold. All adjusted decisions agreed. The largest absolute discrepancy across 225 semantic comparisons was $4.44\times 10^{-16}$. All gokit scores were identical under 3 Python hash seeds. On 100 untied test matrices, all 940 study clustering merges agreed with SciPy.
+All 6,978 Fisher evaluations per reference (2,326 tables, 2,324 distinct) and 5,805 adjustment results met tolerance. Two one-sided cases had exact probability $1/20$. gokit stored 0.05, whereas R and SciPy rounded slightly above the inclusive threshold. All adjusted decisions agreed. Across 225 semantic comparisons the largest absolute discrepancy was $4.44\times 10^{-16}$. All gokit scores matched across 3 Python hash seeds. All 940 clustering merges on 100 untied matrices agreed with SciPy.
 
-With 10% null annotation probability, 210 of 5,000 studies had a BH discovery (4.20%, 95% interval 3.68%–4.79%), compared with 6.72% under the selected-tail rule (Fig 2B). The paired difference was 2.52 percentage points (Monte Carlo standard error 0.22). Of 1,000 random fly lists, 6 yielded a discovery. Mean sensitivity for five signals fell from 95.4% to 57.9% after independent removal of half the annotations on average. Removing half only in the study, or adding an ineligible background with lower coverage, produced discoveries in every trial. Both changes violate exchangeability under the original biological null.
+At 10% null annotation probability, 210 of 5,000 studies had a BH discovery (4.20%, 95% interval 3.68%–4.79%), compared with 6.72% under the earlier rule (Fig 2B). The paired difference was 2.52 percentage points (Monte Carlo standard error 0.22). Of 1,000 random fly lists, 6 yielded a discovery. Mean sensitivity for five signals fell from 95.4% to 57.9% after independent removal of half the annotations on average. Removing half only in the study or adding an ineligible background with lower coverage produced discoveries in every trial. Both changes violate exchangeability under the original biological null.
 
 ![Exact conditional probabilities and null discoveries.](figures/Fig2.png)
 
-**Fig 2. Tail choice and null discoveries.** (A) Points show the unadjusted probability for each feasible hit count, offset horizontally for visibility. (B) Points show the percentage of studies with any BH discovery. Bars are 95% Wilson intervals from 5,000 trials per synthetic annotation probability or 1,000 random lists of 250 eligible fly genes under the new rule. The two rules used the same synthetic draws. Dashed lines mark 0.05 or 5%. OpenAI Codex assisted with plotting code. Independent enumeration and recalculation checked the plotted values.
+**Fig 2. Tail choice and null discoveries.** (A) Points show the unadjusted probability for each feasible hit count, offset horizontally for visibility. (B) Points show the percentage of studies with any BH discovery. Bars are 95% Wilson intervals from 5,000 trials per synthetic annotation probability or 1,000 random lists of 250 eligible fly genes under the new rule. Both rules used the same synthetic draws. Dashed lines mark 0.05 or 5%. OpenAI Codex assisted with plotting code. Independent enumeration and recalculation checked the plotted values.
 
 ### Agreement, inheritance and sensitivity
 
-GOATOOLS and gokit agreed on counts and adjusted decisions for all 96,083 study–term rows under the two graph policies. The largest absolute probability difference was $1.55\times 10^{-15}$. Of 47,713 primary rows, 42,478 had no study hits. These included 25 significant deficits (Table 1). Adding `part_of` increased the number of signed selections from 452 to 534, with 89 gained and 7 lost (S2 Table). Plant and yeast mitochondrial lists shared 37 overrepresented labels. Selection by genome location makes these controls partly circular. Shared labels alone cannot establish evolutionary conservation.
+GOATOOLS and gokit agreed on counts and adjusted decisions for all 96,083 study–term rows across both graph policies. The largest absolute probability difference was $1.55\times 10^{-15}$. Of 47,713 primary rows, 42,478 had no study hits, including 25 significant deficits (Table 1). Adding `part_of` increased signed selections from 452 to 534, with 89 gained and 7 lost (Table S2). Plant and yeast mitochondrial lists shared 37 overrepresented labels. Selection by genome location makes these controls partly circular. Shared labels alone cannot establish evolutionary conservation.
 
 **Table 1. Primary results using only `is_a` edges.**
 
@@ -89,43 +95,53 @@ GOATOOLS and gokit agreed on counts and adjusted decisions for all 96,083 study�
 | Plant, mitochondria | 27,416 | 122 |  9,274 | 9,022 |   83 |    35 |    116 |
 | Yeast, mitochondria |  6,477 |  46 |  8,061 | 7,821 |   71 |     8 |     76 |
 
-$N$ and $n$ are population and study sizes. Zero gives the number of terms without study hits. Over and under count selected terms by direction. Groups count distinct selected population membership sets within aspects. Grouping follows correction.
+$N$ and $n$ are population and study sizes. Zero counts terms without study hits. Over and under count selected terms by direction. Groups count distinct selected population membership sets within aspects after correction.
 
-Among 8,148 eligible fly genes, 667 lacked a FlyBase mapping to the annotation package. Both fly lists showed an excess of extracellular space annotations. This was their only shared overrepresented term. After ancestor expansion, 5 of 56 distinct terms were shared (Jaccard 0.089). Both lists contained fewer protein-containing complex annotations than expected (Fig 1B,C). In the higher list, 2 genes carried the broad annotation directly and 20 contributed only through descendants. The expected count was 65.05 from 2,120 population assignments. The observed 22 yielded a fold enrichment of 0.338 and adjusted probability $4.57\times 10^{-8}$.
+Among 8,148 eligible fly genes, 667 lacked a FlyBase mapping to the annotation package. Extracellular space was the only overrepresented term shared by both lists. Ancestor expansion yielded 5 shared terms among 56 distinct terms (Jaccard 0.089). Both lists had fewer protein-containing complex annotations than expected (Fig 1B,C). In the higher list, 2 genes carried this annotation directly and 20 contributed only through descendants. The 2,120 population assignments implied 65.05 expected hits. The observed 22 yielded a fold enrichment of 0.338 and adjusted probability $4.57\times 10^{-8}$.
 
-A post hoc analysis restricted both lists and their background to annotated genes. This retained 201 higher-ranked genes, 199 lower-ranked genes and 6,758 eligible genes. Of 67 signed findings, 66 persisted. The lower-list adjusted probability for GO:0071840 changed from 0.030 to 0.065. Direct enumeration with rational BH adjustment independently confirmed the decisions for all 117,187 rows including this sensitivity analysis.
+Restricting both lists and their background to annotated genes retained 201 higher-ranked genes, 199 lower-ranked genes and 6,758 eligible genes. Of 67 signed findings, 66 persisted in this post hoc analysis. The lower-list adjusted probability for GO:0071840 changed from 0.030 to 0.065. Direct enumeration with rational BH adjustment confirmed all 117,187 decisions including this analysis.
 
-Replaying the lowest adjusted probability in each study recovered 240 hits, including 31 supported only by inheritance. A separate graph traversal verified every contributing gene and 41 nonempty source paths. Replacing one unannotated gene in the higher list with another eligible unannotated gene left the entire two-study table byte-identical. Replay identified the altered study file.
+Replaying the smallest adjusted probability in each study recovered 240 hits, including 31 supported only by inheritance. An independent traversal verified every contributing gene and 41 nonempty source paths. Replacing FBgn0003501 with FBgn0000054 in the higher list exchanged two eligible genes without retained annotations. All 21,104 rows in the combined table remained byte-identical. Replay identified the altered file (Table S4).
 
 ### Computational cost
 
-Seven randomized blocks of fresh processes measured elapsed time and peak resident memory on a shared Linux workstation with an AMD Ryzen Threadripper PRO 7995WX (Fig 3). Numerical libraries used one thread (S6 and S7 Tables). For the two fly lists, the median command-line time fell from 3.81 to 2.83 seconds with a saved ontology cache. Cache reuse increased median time in 3 of 6 workloads.
+Seven randomized blocks of fresh processes measured wall time and peak resident memory on a shared Linux workstation with an AMD Ryzen Threadripper PRO 7995WX (Fig 3). Numerical libraries used one thread (Tables S6 and S7). For the two fly lists, median command-line times were 3.83 seconds with a fresh ontology cache and 2.85 seconds with a saved cache. Reuse increased median time in 1 of 6 workloads. The longest command-line run took 24.04 seconds of wall time and 3.94 seconds of CPU time.
 
-Using identical pre-expanded memberships, the median time for Python analyses returning gene members was 1.36 seconds for gokit (interquartile range 1.18–1.41) and 3.40 for GOATOOLS (3.27–3.59) on fly. Corresponding plant medians were 1.96 and 3.54 seconds. Median peak resident memory for the fly processes was 114 and 302 MiB, respectively. These measurements include population setup and result construction. They exclude imports and graph parsing. Differences in returned objects and machine load limit comparisons.
+With identical pre-expanded memberships, Python analyses returning gene members took a median 1.07 seconds for gokit (interquartile range 1.03–1.23) and 3.56 for GOATOOLS (3.48–5.00) on fly. Plant medians were 2.69 and 4.38 seconds. Median peak resident memory on fly was 116 and 297 MiB, respectively. Timings include population setup and result construction and exclude imports and graph parsing.
 
-Fig 3 reports the final implementation. Across 3 software revisions (420 measured processes), output hashes matched within each workload and mode. The gokit median was lower in 6 of 6 membership comparisons. The ordering of fresh and saved cache medians changed in 3 workloads (S8 Table).
+Across 4 revisions (560 measured processes), output hashes matched within each workload and mode. The gokit median was lower in 8 of 8 membership comparisons. Cache timing order changed in 4 workloads (Table S8). Differences in returned objects and machine load limit comparisons.
 
 ![Measured wall time and peak resident memory by workload, cache and API.](figures/Fig3.png)
 
-**Fig 3. Wall time and peak resident set size (RSS).** (A) Timing starts before command-line module import and ends after TSV and manifest output. Fresh and saved refer to the ontology cache. The operating-system cache was uncontrolled. (B) API timings exclude input loading. GOATOOLS returns members. gokit was timed with and without them. RSS includes imports and loaded data. Open points show 7 runs per condition, filled symbols the median and lines the interquartile range. The first time axis is logarithmic. OpenAI Codex assisted with plotting code. Quantiles and bounds were checked against individual measurements.
+**Fig 3. Wall time and peak resident set size (RSS) for gokit v0.2.0.** (A) Timing starts before command-line import and ends after table and manifest output. Fresh and saved refer to the ontology cache. The operating-system cache was uncontrolled. (B) API timings exclude input loading. GOATOOLS returns members. gokit was timed with and without them. RSS includes imports and loaded data. Open points show 7 runs per condition, filled symbols the median and lines the interquartile range. The first time axis is logarithmic. OpenAI Codex assisted with plotting code. Quantiles and bounds were checked against individual measurements.
 
 ## Discussion and conclusion
 
-The clearest practical benefit of replay appears when numerical agreement conceals a change in study membership. A collaborator can check the source files, reconstruct a probability and inspect the individual paths behind a broad term without storing every membership list in every output row. This depends on retaining the files. A digest cannot establish that the original background was appropriate.
+The gene substitution shows why retaining a results table alone is insufficient. A collaborator with the original files and manifest can recover the genes, inspect their paths and reconstruct an adjusted probability without storing every membership list in every output row. Checksums cannot establish whether the background was appropriate.
 
-The simulations illustrate why this distinction matters. Selective annotation loss can create systematic count differences even when the original labels were exchangeable. Restricting eligibility to annotated genes changes the population of interest. It cannot generally repair biased selection. Dependence among overlapping GO terms also limits extrapolation from the observed null frequencies to other datasets. BH guarantees require assumptions on dependence \[15\].
+Selective annotation loss can create systematic differences even when the original labels were exchangeable. Restricting eligibility to annotated genes changes the population of interest and cannot generally repair selection bias. Dependence among overlapping terms limits extrapolation from the observed null frequencies. BH guarantees require assumptions on dependence \[15\].
 
-gokit is most useful for explicitly defined, unranked gene sets. Large supports make exact integer arithmetic costly, extremely small probabilities can underflow on conversion to floating point, and termwise comparisons can grow quadratically. Future evaluations should examine use by independent laboratories, alternative annotation releases and selection models for unequal gene detectability.
+gokit is intended for explicitly defined, unranked gene sets. Large supports make exact integer arithmetic costly, very small probabilities can underflow on conversion to floating point and termwise comparisons can grow quadratically. Independent evaluations across annotation releases and models of unequal gene detectability would help assess generalizability.
 
-## Availability and implementation
+## Code and data availability
 
-The MIT-licensed [upstream project](https://github.com/JLSteenwyk/gokit) and its [documentation](https://jlsteenwyk.com/gokit/) describe the public series. This draft includes development version 0.2.0.dev0. To install it and run the offline example, use `python -m pip install .` and `bash examples/mini/run.sh` in the supplied checkout. All 172 tests passed on Linux with Python 3.10–3.14. Other platforms remain untested here.
+The analyses use the MIT-licensed [gokit](https://github.com/JLSteenwyk/gokit) release **v0.2.0**. The supplement includes the exact source archive `gokit-0.2.0.tar.gz` (SHA-256 prefix `a06e0fef78f27ede`), scripts, tables, source identifiers and checksums. Install with `python -m pip install gokit-0.2.0.tar.gz`. All 172 tests passed on Linux with Python 3.10–3.14. The Gene Ontology Consortium and contributing databases provide GO content under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Graph projection and filtering are described above.
 
-Source URLs, accession numbers, checksums, analysis scripts and result tables accompany the manuscript. GO data are credited to the Gene Ontology Consortium and contributing databases under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The graph was transformed as described above.
+## Author contributions
 
-## Research and writing disclosure
+Jacob L. Steenwyk developed gokit, defined the goals of this evaluation and directed software development and manuscript preparation.
 
-OpenAI Codex assisted with software changes, analysis design, executable validation, literature checks, figures, supporting materials and manuscript drafting. Cross-implementation comparisons, integer enumeration, input verification and recalculation from saved observations checked numerical outputs. Figures used Matplotlib 3.10.9, seaborn 0.13.2 and pypubfigs 1.1.3, the Python implementation of ggpubfigs \[34–36\]. Human investigators must independently evaluate these contributions and the scientific interpretation before submission.
+## Funding
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+## Competing interests
+
+Jacob L. Steenwyk is an employee of Serova Bio, Inc., Founder and CEO of SPARKIT Science Inc., and advisor to ForensisGroup Inc. These companies did not participate in the design of the study, collection or analysis of data, preparation of the manuscript, or decision to publish. Steenwyk developed the software evaluated here.
+
+## Acknowledgments
+
+OpenAI Codex (GPT-6) assisted with literature checks, code, analyses, graphical abstract, figures, supporting materials and manuscript drafting. Independent implementations, integer enumeration and recalculation from recorded observations checked the numerical results. The author is responsible for the interpretation and final text.
 
 ## References
 

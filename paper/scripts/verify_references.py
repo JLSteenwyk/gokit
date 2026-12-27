@@ -127,7 +127,11 @@ def main():
     if len(rows) != len(keys) or set(entries) != keys:
         raise ValueError("BibTeX keys and source inventory must match one to one")
     if not args.bib_only:
-        cites = set(re.findall(r"@([a-zA-Z]\w*)", (PAPER / "scripts/manuscript.md.in").read_text()))
+        cites = set(
+            re.findall(
+                r"(?<![\w.])@([a-zA-Z]\w*)", (PAPER / "scripts/manuscript.md.in").read_text()
+            )
+        )
         if cites != keys:
             raise ValueError(f"Missing or unused references: {sorted(cites ^ keys)}")
         rendered = (PAPER / "manuscript.md").read_text().lower()

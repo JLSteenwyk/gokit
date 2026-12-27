@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from release import PIN, VERSION
 from statsmodels.stats.proportion import proportion_confint
 
 PAPER = Path(__file__).resolve().parents[1]
@@ -173,6 +174,10 @@ class Evidence:
         main, restricted = read("public.tsv.gz"), read("coverage.tsv.gz")
         summary, inputs = load("public"), load("public_inputs")
         exact, diagnostic = load("exact"), load("coverage")
+        require(
+            summary["versions"]["gokit"] == load("public_replay")["gokit_version"] == VERSION,
+            "Release version must match in public analysis and replay",
+        )
         require(not summary["disagreements"], "Unresolved public disagreement")
         all_data = pd.concat([main, restricted], ignore_index=True)
         all_data["case"] = all_data.species + "_" + all_data.study
@@ -379,7 +384,7 @@ class Evidence:
                 "Invalid path endpoints",
             )
         self.save("witnesses", len(self.paths), "paths.tsv", "Study, gene and source term tuples")
-        evidence = audit["input_substitution"]
+        evidence = self.substitution = audit["input_substitution"]
         require(
             evidence["table_before"] == evidence["table_after"]
             and evidence["before"] != evidence["after"]
@@ -641,6 +646,15 @@ class Evidence:
         n = records["reps"]
         write(self.perf, "S6_performance")
         self.save("timings", len(times), "performance.tsv", "Fresh processes")
+        cli = times[times["mode"].isin(["cold", "warm"])]
+        longest = cli.loc[cli.elapsed_s.idxmax()]
+        for name in ("elapsed_s", "cpu_s"):
+            self.save(
+                "longest_cli_" + name,
+                longest[name],
+                "performance.tsv",
+                "Longest CLI trial by elapsed time, " + longest["case"] + "/" + longest["mode"],
+            )
         self.save("conditions", len(self.perf), "performance.tsv", "Distinct workload–mode pairs")
         self.save("reps", n, "performance.tsv", "Replicates per workload–mode pair")
         cache = self.perf.pivot(index="case", columns="mode", values="elapsed_s_median")
@@ -671,18 +685,23 @@ class Evidence:
             "processor",
             "python",
             "upstream",
-            "versions",
         )
+        require(primary["versions"]["gokit"] == VERSION, "Wrong release in timing record")
+        require(primary["revision"] == PIN["package_revision"], "Wrong release revision")
         design = ["case", "mode", "replicate", "order", "hash_seed", "n_studies", "rows", "sha256"]
         history = []
         trials = 0
-        for label in ("initial", "review", "final"):
-            if label == "final":
+        for label in ("initial", "review", "development", "release"):
+            if label == "release":
                 machine, frame, summary = primary, times, self.perf
             else:
                 folder = INPUT.parent / "replication" / label
                 machine = json.loads((folder / "performance.json").read_text())
                 frame = read(folder / "performance.tsv")
+                require(
+                    machine["versions"] == dict(primary["versions"], gokit="0.2.0.dev0"),
+                    f"Unexpected package versions in {label}",
+                )
                 for item in metadata:
                     require(machine[item] == primary[item], f"Different {item} for {label}")
                 require(frame[design].equals(times[design]), f"Different design for {label}")
@@ -690,7 +709,7 @@ class Evidence:
             history.append(summary.assign(series=label, revision=machine["revision"]))
             trials += len(frame)
         all_runs = pd.concat(history, ignore_index=True)
-        require(all_runs.revision.nunique() == 3, "Three separate timing revisions required")
+        require(all_runs.revision.nunique() == 4, "Four separate timing revisions required")
         columns = [
             "series",
             "revision",
