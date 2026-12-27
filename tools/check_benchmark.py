@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 
@@ -49,11 +48,13 @@ def main() -> int:
         base_warm = float(baseline.get("warm_elapsed_seconds", 0.0))
         if base_cold > 0 and (cold_elapsed / base_cold) > max_cold_regression_x:
             errors.append(
-                f"cold_elapsed_seconds regression too high ({cold_elapsed/base_cold:.3f}x > {max_cold_regression_x}x)"
+                "cold_elapsed_seconds regression too high "
+                f"({cold_elapsed / base_cold:.3f}x > {max_cold_regression_x}x)"
             )
         if base_warm > 0 and (warm_elapsed / base_warm) > max_warm_regression_x:
             errors.append(
-                f"warm_elapsed_seconds regression too high ({warm_elapsed/base_warm:.3f}x > {max_warm_regression_x}x)"
+                "warm_elapsed_seconds regression too high "
+                f"({warm_elapsed / base_warm:.3f}x > {max_warm_regression_x}x)"
             )
 
     print("Benchmark gate report")

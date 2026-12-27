@@ -1,6 +1,6 @@
 # Local milestone review
 
-This index maps the nine phases and 16 completion criteria of the workspace's `GOKIT_MASTER_PLAN.md` to the local development branch. The [work log](../WORKLOG.md) records the order of the experiments. Human authorship, public archiving and submission remain separate decisions.
+This index maps the nine phases and 16 completion criteria of the workspace's `GOKIT_MASTER_PLAN.md` to the local v0.2.0 release. The [work log](../WORKLOG.md) records the order of the experiments. The author retains scientific responsibility. Any public action requires explicit authorization.
 
 | Phase | Criterion | Where to check |
 |---|---|---|
@@ -12,14 +12,14 @@ This index maps the nine phases and 16 completion criteria of the workspace's `G
 | 5–6 | Computational benchmarks | [Before](../benchmarks/baseline/profile_workflow.json) and [after](../benchmarks/results/profile_workflow.json) profiles, [times and memory](../paper/tables/S6_performance.tsv), [workload sizes](../paper/tables/S7_workloads.tsv), [repeat measurements](../benchmarks/replication/) |
 | 6 | Fair comparative analyses | [Matched protocol](../benchmarks/PROTOCOL.md), [GOATOOLS agreement](../benchmarks/results/public.json), [sensitivity to edges](../paper/tables/S2_edges.tsv), [paired simulations](../paper/tables/S5b_paired.tsv) |
 | 6 | Biological applications | [Public data and selection](../benchmarks/DATA.md), [five study lists](../paper/tables/S1_studies.tsv), [fly sensitivity](../paper/tables/S3_fly.tsv), [reconstructed results](../paper/tables/S4_replay.tsv) |
-| 7 | Automated tests | [Five-version matrix](../benchmarks/results/tests.tsv), [independent harness checks](../paper/scripts/test_semantic_check.py), [CI configuration](../.github/workflows/ci.yml), [release checks](RELEASE.md) |
+| 7 | Automated tests | [Five-version matrix](../benchmarks/results/tests.tsv), [reference checks](../paper/scripts/test_semantic_check.py), [release checksums](../paper/scripts/test_release.py), [CI configuration](../.github/workflows/ci.yml), [release checks](RELEASE.md) |
 | 7 | Documentation and tutorial | [Getting started](../README.md), [walkthrough](tutorial.rst), [mathematical methods](methods.rst), [API](api.rst), [troubleshooting](frequently_asked_questions/index.rst), [change log](change_log/index.rst), [citation](../CITATION.cff) |
-| 8 | Figures and tables | [Figure sources and formats](../paper/figures/README.md), [workbook](../paper/tables/gokit-tables.xlsx), [source tables](../paper/tables/), [supplementary methods](../paper/supplementary/README.md) |
-| 8 | Complete short methods manuscript | [Reader PDF](../paper/manuscript.pdf), [review DOCX](../paper/manuscript.docx), [Markdown](../paper/manuscript.md), [LaTeX](../paper/manuscript.tex), [journal assessment](../paper/VENUE.md) |
+| 8 | Figures and tables | [Figure sources and formats](../paper/figures/README.md), [workbook](../paper/tables/gokit-tables.xlsx), [source tables](../paper/tables/), [supplementary methods](../paper/supplementary/README.md), [graphical abstract](../paper/figures/Graphical_abstract.png), [supplement](../paper/supplementary/Supplementary_material.pdf) |
+| 8 | Complete short methods manuscript | [Reader PDF](../paper/manuscript.pdf), [editable DOCX](../paper/manuscript.docx), [Markdown](../paper/manuscript.md), [LaTeX](../paper/manuscript.tex), [preprint plan](../paper/VENUE.md) |
 | 8 | Citation and quantitative verification | [Bibliography audit](../paper/REFERENCE_AUDIT.md), [citations](../paper/results/citations.tsv), [quantitative ledger](../paper/results/claims.tsv), [typeset numbers](../paper/results/manuscript_values.tsv) |
 | 8–9 | Clean reconstruction | [Single-command instructions](../paper/README.md), [verification record](../paper/results/REPRODUCTION.md) and [reference drift experiment](../benchmarks/replication/README.md) |
-| 9 | Critical review | [Biology, statistics, software and journal assessment](CRITICAL_REVIEW.md) |
-| 9 | Limits and future work | [Known issues](../KNOWN_ISSUES.md), [roadmap](DEVELOPMENT_ROADMAP.md), [journal and human review requirements](../paper/VENUE.md) |
+| 9 | Critical review | [Biology, statistics, software and manuscript assessment](CRITICAL_REVIEW.md) |
+| 9 | Limits and future work | [Known issues](../KNOWN_ISSUES.md), [roadmap](DEVELOPMENT_ROADMAP.md), [preprint and human review requirements](../paper/VENUE.md) |
 
 ## Quick independent checks
 

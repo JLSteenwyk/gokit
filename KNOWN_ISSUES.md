@@ -25,4 +25,4 @@ The [starting audit](docs/REPOSITORY_AUDIT.md) is historical. The current [migra
 
 ## Release and publication
 
-No upstream change, package release, public archive or submission is authorized. [Journal suitability and disclosure](paper/VENUE.md) require human assessment. Investigators must verify interpretation, authorship, affiliations, competing interests, funding, contributions and maintenance plans. External replication and a user study would strengthen the utility claim. See the [roadmap](docs/DEVELOPMENT_ROADMAP.md) for further evaluations.
+The repository contains a local v0.2.0 release and a [standalone preprint](paper/VENUE.md). Public release, upload, submission and deployment require explicit authorization. The author confirmed the study-specific declarations. External replication and a user study would strengthen the utility claim. See the [roadmap](docs/DEVELOPMENT_ROADMAP.md) for further evaluations.

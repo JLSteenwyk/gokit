@@ -8,7 +8,7 @@ Read [PROTOCOL.md](PROTOCOL.md) for definitions, prespecified tolerances and ide
 python paper/scripts/reproduce.py
 ```
 
-The driver creates an isolated work directory, repeats the reference calculations, prepares the public inputs, evaluates propagation and coverage changes, replays terms, enumerates probabilities and repeats the simulations. It verifies the saved results with a documented [reference rounding check](replication/README.md) and regenerates the article including [all three figures](publication_figures.py). For a cached run without document generation use `python paper/scripts/reproduce.py --offline --analysis-only`.
+The driver creates an isolated work directory, repeats the reference calculations, prepares the public inputs, evaluates propagation and coverage changes, replays terms, enumerates probabilities and repeats the simulations. It verifies the saved results with a documented [reference rounding check](replication/README.md) and regenerates the article including [the figures and graphical abstract](publication_figures.py) and [supplement](../paper/supplementary/Supplementary_material.pdf). For a cached run without document generation use `python paper/scripts/reproduce.py --offline --analysis-only`.
 
 ## Run individual experiments
 

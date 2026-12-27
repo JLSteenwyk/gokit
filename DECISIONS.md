@@ -9,7 +9,7 @@
 - `both` and `two-sided` mean probability-ordered Fisher inference. `legacy` reproduces the selected-tail rule and `legacy-over` the prior hit-only family. Standard alternatives label effect direction from integer cross products, including `equal`. Use the whole selected population-supported family, including zero-study hits, once per study.
 - Canonicalize row and column margins to minimize the support and sum integer hypergeometric weights with exact tie inclusion. Round once at the final division. A bounded lookup stores only final probabilities. See `benchmarks/PROTOCOL.md` for validation criteria.
 
-- 0.2.0.dev0 is a local development identifier. Hatch reads it directly from `src/gokit/__init__.py`. No release is created. Manifests store paths relative to their directory and separate normalized settings from the original argument vector. Dry runs use the same input preparation but skip inference.
+- The original research milestone used the local identifier 0.2.0.dev0. The standalone preprint uses v0.2.0. Hatch reads the version directly from `src/gokit/__init__.py`. Manifests store paths relative to their directory and separate normalized settings from the original argument vector. Dry runs use the same input preparation but skip inference.
 - Count unannotated background genes in denominators. Allow completely unannotated studies as potential depletion examples with a warning if the population has usable annotations. Reject empty overlap with the population or unusable background mappings. String-to-integer autodetection must improve overlap without dropping or merging population or association keys.
 
 - Replay verifies the declared primary table and original inputs, then checks every statistic in the selected study's family. Hashes detect changes relative to a trusted manifest. They do not authenticate an untrusted run. Each original assigned term contributing to the selected GO row has one deterministic shortest witness path. Alternate paths are not enumerated.
@@ -39,5 +39,5 @@ Preserve all unrounded external results. At a fixed Python hash seed, GOATOOLS c
 
 ## Preprint milestone
 
-- Prepare a standalone technical note for Preprints.org. Use the exact local version 0.2.0, not the public 0.1.7 package, which implements different inference and has no full replay. Identify the distribution by tag, source filename and SHA-256. Include it with the reproduction materials so the paper has no dependency on a separate repository deposit or software DOI.
+- Prepare a standalone technical note for Preprints.org. Use the exact local version 0.2.0. The public 0.1.7 package implements different inference and has no full replay. Identify the distribution by tag, source filename and SHA-256. Include it with the reproduction materials so the paper has no dependency on a separate repository deposit or software DOI.
 - The earlier research package at e7d088d remains a historical record. Preserve its measurements. Repeat the verification and timing protocol on the package being described. External distribution and posting require explicit authorization.

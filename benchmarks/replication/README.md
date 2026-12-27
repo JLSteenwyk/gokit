@@ -20,14 +20,19 @@ The [reproduction driver](../../paper/scripts/reproduce.py) still compares prima
 3. Any auxiliary reference drift is at most 2 × 10⁻¹⁵. This follow-up bound is a thousand times tighter than the original agreement criterion. It applies to this seven-node test. A changed score in any other category stops reproduction.
 4. Each recorded and regenerated seed report is derived again from the corresponding raw rows, including the SHA-256 digest of each seed table. The driver records variations in `reference_drift.tsv` and labels the comparison in `verification.tsv`. It never rounds the original files to force equality.
 
+## Release comparison
+
+A clean installation of the 0.2.0 wheel ran the same science scripts that produced the development observations. The [comparison file](v0.2.0/version_check.tsv) records SHA-256 digests of both versions, after decompressing gzip inputs. All 18 files that do not encode the package version matched exactly, including the full auxiliary seed sweep. The version in `public.json` and `public_replay.json` changed from 0.2.0.dev0 to 0.2.0. The [driver](../../paper/scripts/reproduce.py) verifies each current digest, reverses just those two version strings in memory and requires the resulting hashes to match the developmental records. This test is independent of the fresh scientific comparisons.
+
 ## Performance series
 
-The [timing protocol](../PROTOCOL.md#review-stage-timing-replication) defines three series. Each uses a matched design of 20 conditions measured in seven randomized blocks. The article uses the series collected on the final inference implementation. The [initial](initial/) and [review](review/) files preserve earlier observations. Process load, individual measurements and revisions are recorded. Do not pool these series or attribute timing differences between revisions to a particular change. The host was shared.
+The [review protocol](../PROTOCOL.md#review-stage-timing-replication) covers the development series. The [release protocol](../PROTOCOL.md#release-verification-for-v020) designated v0.2.0 as the primary series before the new trial. Each series uses 20 matched conditions in seven randomized blocks. The host was shared. Interpret the observations within each series. Other work on the machine and software changes both limit attribution across revisions.
 
-| Series | Source revision | Slower with saved cache | Fly API, gokit / GOATOOLS | Plant API, gokit / GOATOOLS |
+| Series | Package revision | Slower with saved cache | Fly API, gokit / GOATOOLS | Plant API, gokit / GOATOOLS |
 |---|---|---|---:|---:|
-| Initial | `b93c304` | Batch, medium | 1.38 / 3.98 s | 2.45 / 3.65 s |
-| Review | `5e4edd3` | Batch | 1.25 / 3.32 s | 1.86 / 3.31 s |
-| Final | `ab6b67f` | Batch, branched, small | 1.36 / 3.40 s | 1.96 / 3.54 s |
+| [Initial](initial/performance.tsv) | `b93c304` | Batch, medium | 1.38 / 3.98 s | 2.45 / 3.65 s |
+| [Review](review/performance.tsv) | `5e4edd3` | Batch | 1.25 / 3.32 s | 1.86 / 3.31 s |
+| [Development](development/performance.tsv) | `ab6b67f` | Batch, branched, small | 1.36 / 3.40 s | 1.96 / 3.54 s |
+| [Release](../results/performance.tsv) | `a1f0304` | Branched | 1.07 / 3.56 s | 2.69 / 4.38 s |
 
-Values are medians from the two APIs returning gene members. [S8 Table](../../paper/tables/S8_replication.tsv) reports quartiles, throughput, peak RSS and load for every condition. The [evidence script](../../paper/scripts/evidence.py) checks all three raw tables and machine records, verifies the shared design and recomputes the quartiles. The output hash of each condition matched across 21 trials. Only the final series contributes to Fig 3 and S6. The 0.1.7 workload uses the historical test at both revisions and is separate from the public-dataset comparison.
+Values are medians for APIs returning gene members. [Table S8](../../paper/tables/S8_replication.tsv) reports quartiles, throughput, peak RSS and load. The [evidence script](../../paper/scripts/evidence.py) checks all four raw tables and machine records, verifies the shared design, checks the expected version change and recomputes quartiles. Each condition has a single output digest across 28 trials. Only the release series contributes to Fig 3 and Table S6. A separate historical workload uses the old tail selection at both revisions.

@@ -1,6 +1,6 @@
-# Critical review of gokit 0.2.0.dev0
+# Critical review of gokit v0.2.0
 
-**Review scope.** This is a self-review of the local development branch on 26 December 2026. The quantitative checks use other software, separate calculations, fresh installations and changed inputs. Independent human peer review and replication at another laboratory remain outstanding.
+**Review scope.** The computational self-review took place on 26 December 2026 with a release check on 27 December 2026 UTC. The quantitative checks use other software, separate calculations, fresh installations and changed inputs. Independent human peer review and replication at another laboratory remain outstanding.
 
 ## 1. Computational biologist
 
@@ -38,8 +38,12 @@
 
 **Does the timing comparison favor gokit by construction?** End-to-end CLI time includes graph work and file output. API measurements start with the same pre-expanded memberships. GOATOOLS produces rich records. Compare the membership-returning modes first and show count-only separately. Record peak memory, process order, graph policy and workload. Retain all timing repeats, including slower cache cases. The legacy upstream benchmark addresses a different test. It stays separate from the comparison of current two-sided procedures.
 
-**Can a reader check the paper?** Source records accompany the figures, calculations, table values and [bibliography](../paper/REFERENCE_AUDIT.md). The [reconstruction command](../paper/README.md) checks generated records before rendering. External URLs, font availability and host load can change. The [venue assessment](../paper/VENUE.md) documents why the investigators must review the draft, its interpretation, the AI disclosure, long-term maintenance and archival plans. The release identifier is developmental. No external deposit or submission has been made.
+**Can a reader check the paper?** Source records accompany the figures, calculations, table values and [bibliography](../paper/REFERENCE_AUDIT.md). The [reconstruction command](../paper/README.md) checks generated records before rendering. External URLs, font availability and host load can change. The [preprint plan](../paper/VENUE.md) identifies the remaining human review and distribution decisions. The software is pinned to v0.2.0. No submission or upload has been made.
 
 ## Disposition
 
 The local implementation and article are suitable for maintainer and investigator review. The evidence supports a narrowly defined reproducibility claim on the tested inputs. The [remaining limitations](../KNOWN_ISSUES.md) and [development roadmap](DEVELOPMENT_ROADMAP.md) separate future features and external evaluation from the current milestone.
+
+## Release follow-up
+
+The earlier review covered 0.2.0.dev0. For v0.2.0, 18 scientific files matched exactly, and two changed only in the reported package version. The [release comparison](../benchmarks/replication/v0.2.0/version_check.tsv) keeps the before and after digests. The [four timing series](../benchmarks/replication/README.md) now retain 560 processes, including slow runs. The earlier observations cannot substitute for release performance. A collaborator can install [the tested distribution](RELEASE.md), inspect the [supplement](../paper/supplementary/Supplementary_material.pdf) and recompute the analysis without a public release tag. This remains a local computational review on a single host. It does not establish utility for independent laboratories.

@@ -6,7 +6,7 @@
 - [x] Correct parsing, ontology semantics, inference, provenance and semantic aggregation.
 - [x] Implement shared diagnostics, replay, directional comparison, exact grouping and study clustering.
 - [x] Verify probabilities, corrections, readers and similarity against independent calculations.
-- [x] Complete the public examples, simulations, profiling and three timing series.
+- [x] Complete the public examples, simulations, profiling and three development timing series.
 - [x] Exercise five Python versions, strict documentation builds, citation metadata and real installations.
 - [x] Draft the article, figures, supporting methods and tables. Verify citations, numbers and file formats.
 - [x] Review from four perspectives and resolve the scientific, numerical and packaging findings.
@@ -16,6 +16,6 @@ Scientific follow-ups are listed in the [roadmap](docs/DEVELOPMENT_ROADMAP.md). 
 
 ## Release-specific preprint
 
-- [ ] Verify the package, empirical data and benchmarks on 0.2.0.
-- [ ] Prepare the Technical Note, supplement and a standalone graphical abstract.
+- [x] Verify the package, empirical data and benchmarks on 0.2.0.
+- [x] Prepare the Technical Note, supplement and a standalone graphical abstract.
 - [ ] Verify the distribution, clean rebuild and local handoff. Keep posting separate.

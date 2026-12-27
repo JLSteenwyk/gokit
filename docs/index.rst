@@ -6,7 +6,7 @@ of genes, an eligible population, local Gene Ontology (GO) annotations and
 an OBO file. It tests each term, compares study profiles and can reconstruct
 the genes, paths and correction family behind a result.
 
-This documentation describes the **unreleased** |release| source tree.
+This documentation describes the |release| source tree used for the gokit preprint.
 The default Fisher test changed after the 0.1 series. Read the
 :doc:`migration guide <migration>` before comparing earlier results.
 
@@ -52,5 +52,5 @@ once. The example makes no requests to data services.
    other_software/index
 
 The source checkout also includes a validation protocol, raw comparison
-tables, figures, public input checksums, and a research manuscript draft.
+tables, figures, public input checksums, a preprint, and its supplement.
 See ``benchmarks/README.md`` and ``paper/README.md`` locally.
