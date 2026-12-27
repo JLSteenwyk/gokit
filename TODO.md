@@ -18,4 +18,4 @@ Scientific follow-ups are listed in the [roadmap](docs/DEVELOPMENT_ROADMAP.md). 
 
 - [x] Verify the package, empirical data and benchmarks on 0.2.0.
 - [x] Prepare the Technical Note, supplement and a standalone graphical abstract.
-- [ ] Verify the distribution, clean rebuild and local handoff. Keep posting separate.
+- [x] Verify the distribution, clean rebuild and local handoff. Keep posting separate.
