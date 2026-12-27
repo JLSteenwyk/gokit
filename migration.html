@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Migration from 0.1</title>
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=daa968c9" />
+
+  
+    <link rel="canonical" href="https://jlsteenwyk.com/gokit/migration.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=938c9ccc"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Change log" href="change_log/index.html" />
+    <link rel="prev" title="FAQ and troubleshooting" href="frequently_asked_questions/index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="help" type="text/plain" href="llms.txt" title="gokit documentation index">
+
+
+<meta name="description" content="Understand changes to inference, annotation and output.">
+<meta property="og:description" content="Understand changes to inference, annotation and output.">
+
+<meta property="og:title" content="Migration from 0.1">
+<meta property="og:site_name" content="gokit">
+<meta property="og:url" content="https://jlsteenwyk.com/gokit/migration.html">
+<meta property="og:type" content="article">
+
+<meta property="og:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
+<meta property="og:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
+
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "description": "Understand changes to inference, annotation and output.", "headline": "Migration from 0.1", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/migration.html"}</script>
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            gokit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">An enrichment analysis you can check</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">What is tested</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Command and file reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ and troubleshooting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Migrating from 0.1</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#default-inference-has-changed">Default inference has changed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#other-changes-that-can-affect-conclusions">Other changes that can affect conclusions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">gokit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Migrating from 0.1</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="migrating-from-0-1">
+<h1>Migrating from 0.1<a class="headerlink" href="#migrating-from-0-1" title="Link to this heading"></a></h1>
+<p>Preserve the old results, inputs, environment and command. Record the
+installed distribution version with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">show</span> <span class="pre">gokit</span></code>. The
+audited 0.1.7 distribution wrote 0.1.5 into manifests. Use the package
+record or a source revision to disambiguate old runs.</p>
+<section id="default-inference-has-changed">
+<h2>Default inference has changed<a class="headerlink" href="#default-inference-has-changed" title="Link to this heading"></a></h2>
+<p>With 6 annotated genes among 12, a study of 4 can contain 0 to 4 hits.
+The numbers of subsets with each possible count are 15, 120, 225, 120
+and 15. With four hits, the old choice of an upper tail was 15/495,
+about 0.030303. The probability-ordered two-sided test includes both
+extremes and gives 30/495, about 0.060606. At 0.05, a post hoc choice
+would reject 30 of 495 equally likely subsets under this null.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 35.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Old setting</p></th>
+<th class="head"><p>New analysis</p></th>
+<th class="head"><p>Historical comparison</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">both</span></code> (default)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">both</span></code> or <code class="docutils literal notranslate"><span class="pre">two-sided</span></code>, fixed probability ordering</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">legacy</span></code>, observed-direction tail</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">over</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">over</span></code>, all population terms</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">legacy-over</span></code>, only terms hit in the study</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">under</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">under</span></code>, all population terms</p></td>
+<td><p>Same tail. The direction label now describes the observed effect.</p></td>
+</tr>
+</tbody>
+</table>
+<p>One-sided alternatives require a prespecified question. Recalculate
+each complete family from the original data. Do not double a historical
+one-sided p-value to reconstruct two-sided significance. Legacy modes
+retain six-significant-digit TSV formatting. The annotation corrections
+still apply, so exact replication of older errors may require the
+old release itself.</p>
+</section>
+<section id="other-changes-that-can-affect-conclusions">
+<h2>Other changes that can affect conclusions<a class="headerlink" href="#other-changes-that-can-affect-conclusions" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>GAF, GPAD and gene2go negations are excluded. GPAD 2 uses a qualified
+first-column ID. Choose <code class="docutils literal notranslate"><span class="pre">--assoc-id</span> <span class="pre">local</span></code> for a local population
+only after checking identifier collisions.</p></li>
+<li><p>Alternative IDs resolve to active primaries. Unknown and obsolete
+assignments are excluded and reported. <code class="docutils literal notranslate"><span class="pre">--relationships</span></code> now controls
+the graph used in both counting and similarity. Regenerate caches.</p></li>
+<li><p>Invalid and disjoint studies fail. Study paths resolve relative to the
+list. Conflicting current-directory paths must be made unambiguous.</p></li>
+<li><p>Overlap Jaccard expands the selected terms. Resnik, Lin and Wang compare
+original terms with pooled best matches. Empty comparisons score zero.
+Information content always uses propagated population frequencies.
+Set <code class="docutils literal notranslate"><span class="pre">--semantic-min-padjsig</span></code> deliberately.</p></li>
+<li><p>Use new output prefixes. Modern TSV retains unrounded values, and
+equal frequencies have their own label. Store the schema 2 manifest
+with all inputs. Older JSONL results support standalone inspection
+only. Old metadata do not identify all inputs or permit verified replay.</p></li>
+</ul>
+<p>For a legacy script that took study, population and associations as
+positional arguments, name the files and ontology explicitly.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>enrich<span class="w"> </span>--study<span class="w"> </span>study.txt<span class="w"> </span>--population<span class="w"> </span>population.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--assoc<span class="w"> </span>association.txt<span class="w"> </span>--assoc-format<span class="w"> </span>id2gos<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--obo<span class="w"> </span>go-basic.obo<span class="w"> </span>--out<span class="w"> </span>results/current
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="frequently_asked_questions/index.html" class="btn btn-neutral float-left" title="FAQ and troubleshooting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="change_log/index.html" class="btn btn-neutral float-right" title="Change log" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

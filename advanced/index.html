@@ -10,13 +10,13 @@
 
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b745eb55" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=daa968c9" />
 
   
     <link rel="canonical" href="https://jlsteenwyk.com/gokit/advanced/" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/documentation_options.js?v=938c9ccc"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>if (location.hostname === 'jlsteenwyk.com') {
@@ -27,8 +27,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Change log" href="../change_log/index.html" />
-    <link rel="prev" title="About" href="../about/index.html" />
+    <link rel="next" title="Python API" href="../api.html" />
+    <link rel="prev" title="What is tested" href="../methods.html" />
  
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
 <link rel="help" type="text/plain" href="../llms.txt" title="gokit documentation index">
@@ -42,7 +42,7 @@
 <meta property="og:url" content="https://jlsteenwyk.com/gokit/advanced/">
 <meta property="og:type" content="article">
 
-<meta property="og:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/realistic_direction_summary.png">
+<meta property="og:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
 <meta property="og:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
 
 <meta name="twitter:card" content="summary">
@@ -60,8 +60,8 @@
 
           
           
-          <a href="../index.html">
-            
+          <a href="../index.html" class="icon icon-home">
+            gokit
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -71,23 +71,33 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Advanced Usage</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#enrichment">Enrichment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#batch-mode">Batch Mode</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#validation">Validation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#download">Download</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#plotting">Plotting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#report">Report</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#semantic-similarity">Semantic Similarity</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#input-file-formats">Input File Formats</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#all-options">All Options</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">An enrichment analysis you can check</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../methods.html">What is tested</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command and file reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#input-files">Input files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#association-formats">Association formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#validate">validate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#enrich">enrich</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#output-layout">Output layout</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#explain">explain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plot">plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#report">report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#download">download</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">FAQ and troubleshooting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../migration.html">Migrating from 0.1</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Related genomics tools</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">FAQ</a></li>
 </ul>
 
         </div>
@@ -104,7 +114,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Advanced Usage</li>
+      <li class="breadcrumb-item active">Command and file reference</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -113,340 +123,394 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="advanced-usage">
-<h1>Advanced Usage<a class="headerlink" href="#advanced-usage" title="Link to this heading"></a></h1>
-<p>This section describes the various features and options of gokit.</p>
+  <section id="command-and-file-reference">
+<h1>Command and file reference<a class="headerlink" href="#command-and-file-reference" title="Link to this heading"></a></h1>
+<p>Run <code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">--help</span></code> or <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">gokit</span> <span class="pre">--help</span></code>. The argument summaries
+below come from the installed source parser at documentation build time.
+The equivalent console aliases are <code class="docutils literal notranslate"><span class="pre">gk_validate</span></code>, <code class="docutils literal notranslate"><span class="pre">gk_enrich</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gk_explain</span></code>, <code class="docutils literal notranslate"><span class="pre">gk_plot</span></code>, <code class="docutils literal notranslate"><span class="pre">gk_report</span></code> and <code class="docutils literal notranslate"><span class="pre">gk_download</span></code>.</p>
+<section id="input-files">
+<h2>Input files<a class="headerlink" href="#input-files" title="Link to this heading"></a></h2>
+<p>Use one identifier per non-comment line in UTF-8 population and study
+files. Empty lines and lines beginning with <code class="docutils literal notranslate"><span class="pre">#</span></code> are skipped. Use the same
+identifier system throughout. Duplicates collapse into sets. A study is
+intersected with the effective population. A disjoint study is an error.
+Every remaining gene belongs to its denominator whether or not annotated.</p>
+<p>Batch lists have one path per line or a unique study ID, tab, and path.
+There is no header. Missing IDs default to the filename stem. Keep IDs
+short and avoid path separators. Relative paths are resolved beside the
+list with a fallback to the working directory for old lists. If two
+different files would match, provide an absolute path.</p>
+<p>The automatic ID mode uses integers only when that increases overlap
+without dropping or merging population or association IDs. Use
+<code class="docutils literal notranslate"><span class="pre">--id-type</span> <span class="pre">str</span></code> to preserve significant leading zeros. Explicit
+<code class="docutils literal notranslate"><span class="pre">--id-type</span> <span class="pre">int</span></code> normalizes signed decimal strings and can merge IDs
+or remove nonnumeric IDs. Check the normalization losses in validation.</p>
+</section>
+<section id="association-formats">
+<h2>Association formats<a class="headerlink" href="#association-formats" title="Link to this heading"></a></h2>
+<p>Plain text and gzip-compressed association files are supported. Set
+<code class="docutils literal notranslate"><span class="pre">--assoc-format</span></code> explicitly for ambiguous or headerless files. The reader
+checks the fields required for enrichment. It is not a full validator of
+every field in the upstream interchange specifications.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 38.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Format</p></th>
+<th class="head"><p>Identifier and GO field</p></th>
+<th class="head"><p>Positive membership rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>id2gos</p></td>
+<td><p>First token and remaining GO IDs</p></td>
+<td><p>Whitespace, comma or semicolon separation. No evidence or negation fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p>GAF 2.x</p></td>
+<td><p>Local ID in column 2, term in 5</p></td>
+<td><p>Exclude NOT in column 4. Evidence in 7.</p></td>
+</tr>
+<tr class="row-even"><td><p>GPAD 1.x</p></td>
+<td><p>Database and local ID in columns 1–2, term in 4</p></td>
+<td><p>Exclude NOT in column 3. Evidence in 6.</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPAD 2.0</p></td>
+<td><p>Qualified object in column 1, term in 4</p></td>
+<td><p>Negation in 2 and relation in 3. Evidence in 6.</p></td>
+</tr>
+<tr class="row-even"><td><p>NCBI gene2go</p></td>
+<td><p>GeneID in column 2, term in 3</p></td>
+<td><p>Exclude NOT in qualifier column 5. Evidence in 4. Supply the correct taxon and population.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--assoc-id</span> <span class="pre">local</span></code> or <code class="docutils literal notranslate"><span class="pre">--assoc-id</span> <span class="pre">qualified</span></code> to override GAF/GPAD
+ID style. If a retained local population ID occurs under more than one
+database prefix, validation reports the number and up to five examples.
+Strict mode rejects this merge. Use matching qualified IDs in the study,
+population and associations to keep them separate, or first reconcile
+them using a curated mapping. For GAF, qualified means the literal database
+and object ID joined by one colon. For example, database <code class="docutils literal notranslate"><span class="pre">MGI</span></code> and
+object ID <code class="docutils literal notranslate"><span class="pre">MGI:101757</span></code> give <code class="docutils literal notranslate"><span class="pre">MGI:MGI:101757</span></code> in qualified mode and
+<code class="docutils literal notranslate"><span class="pre">MGI:101757</span></code> in local mode. In GPAD 2.0 the first colon separates the
+database from the remainder. Check these strings against your lists.</p>
+<p>GO identifiers use
+<code class="docutils literal notranslate"><span class="pre">GO:</span></code> followed by seven digits. Repeat annotations or multiple references
+never multiply a gene’s contribution to one term.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--include-evidence</span> <span class="pre">EXP,IDA</span></code> restricts a GAF to those codes.
+<code class="docutils literal notranslate"><span class="pre">--exclude-evidence</span> <span class="pre">IEA,ND</span></code> removes both codes. GPAD normally uses ECO
+identifiers, which must be supplied literally. No evidence filtering is
+applied by default. Removing a negated record does not erase independent
+positive evidence for the same gene and term. An old split GPAD layout
+with the header <code class="docutils literal notranslate"><span class="pre">!gpa-version:</span> <span class="pre">2.0</span></code> is accepted with diagnostics. Prefer a
+correct source header.</p>
+<p>Source references include the <a class="reference external" href="https://geneontology.org/docs/go-annotation-file-gaf-format-2.2/">GAF specification</a>,
+<a class="reference external" href="https://geneontology.org/docs/gene-product-association-data-gpad-format/">GPAD specification</a>
+and <a class="reference external" href="https://ftp.ncbi.nlm.nih.gov/gene/DATA/README">NCBI gene file descriptions</a>.</p>
+</section>
+<section id="validate">
+<h2>validate<a class="headerlink" href="#validate" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--json</span></code> for counts, detected schemas, resolved aliases, losses,
+malformed line numbers and warnings. Inspect coverage independently for
+the population and each study. Treat unexpected low coverage as a reason
+to investigate the input vocabulary.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: gokit validate [-h] (--study STUDY | --studies STUDIES) --population
+                      POPULATION --assoc ASSOC
+                      [--assoc-format {auto,gaf,gpad,gene2go,id2gos}]
+                      [--assoc-id {default,local,qualified}]
+                      [--id-type {auto,str,int}]
+                      [--include-evidence INCLUDE_EVIDENCE]
+                      [--exclude-evidence EXCLUDE_EVIDENCE] [--obo OBO]
+                      [--namespace {all,BP,MF,CC}]
+                      [--relationships RELATIONSHIPS] [--cache-dir CACHE_DIR]
+                      [--no-propagate-counts] [--strict] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --study STUDY         One gene ID per line
+  --studies STUDIES     Batch list of paths with optional study ID and tab
+  --population POPULATION
+                        All eligible genes, one ID per line
+  --assoc ASSOC         Positive annotations, optionally gzip compressed
+  --assoc-format {auto,gaf,gpad,gene2go,id2gos}
+  --assoc-id {default,local,qualified}
+                        GAF and GPAD ID style. GPAD 2 defaults to qualified,
+                        other layouts to local.
+  --id-type {auto,str,int}
+  --include-evidence INCLUDE_EVIDENCE
+                        Comma-separated source codes to keep
+  --exclude-evidence EXCLUDE_EVIDENCE
+                        Comma-separated source codes to omit
+  --obo OBO             GO OBO ontology (default: go-basic.obo)
+  --namespace {all,BP,MF,CC}
+  --relationships RELATIONSHIPS
+                        Comma-separated GO edges: is_a (default), part_of
+  --cache-dir CACHE_DIR
+                        Parsed ontology cache
+  --no-propagate-counts
+                        Use only directly assigned terms in the enrichment
+                        table
+  --strict              Treat input warnings as errors
+  --json                Emit machine-readable diagnostics
+</pre></div>
+</div>
+</section>
+<section id="enrich">
+<h2>enrich<a class="headerlink" href="#enrich" title="Link to this heading"></a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">--namespace</span></code> to choose the family before testing. Inspect the
+<a class="reference internal" href="../methods.html"><span class="doc">statistical definitions</span></a> before choosing a direction.
+The procedure is deterministic. <code class="docutils literal notranslate"><span class="pre">--seed</span></code> is metadata for compatibility.
+Nonzero <code class="docutils literal notranslate"><span class="pre">--fdr-resamples</span></code> is rejected.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: gokit enrich [-h] (--study STUDY | --studies STUDIES) --population
+                    POPULATION --assoc ASSOC
+                    [--assoc-format {auto,gaf,gpad,gene2go,id2gos}]
+                    [--assoc-id {default,local,qualified}]
+                    [--id-type {auto,str,int}]
+                    [--include-evidence INCLUDE_EVIDENCE]
+                    [--exclude-evidence EXCLUDE_EVIDENCE] [--obo OBO]
+                    [--namespace {all,BP,MF,CC}]
+                    [--relationships RELATIONSHIPS] [--cache-dir CACHE_DIR]
+                    [--no-propagate-counts] [--strict]
+                    [--method {fdr_bh,fdr_by,bonferroni,holm,none}]
+                    [--test-direction {both,two-sided,over,under,legacy,legacy-over}]
+                    [--alpha ALPHA] [--seed SEED]
+                    [--fdr-resamples FDR_RESAMPLES] [--go-doi GO_DOI]
+                    [--association-version ASSOCIATION_VERSION]
+                    [--store-items {auto,always,never}] --out OUT
+                    [--out-formats OUT_FORMATS] [--compare-terms]
+                    [--group-identical] [--compare-semantic]
+                    [--cluster-studies] [--semantic-direction {over,under}]
+                    [--semantic-metric {jaccard,resnik,lin,wang}]
+                    [--semantic-top-k SEMANTIC_TOP_K]
+                    [--semantic-min-padjsig SEMANTIC_MIN_PADJSIG]
+                    [--semantic-namespace {BP,MF,CC,all}]
+                    [--manifest MANIFEST] [--emit-plots EMIT_PLOTS]
+                    [--plot-dir PLOT_DIR] [--plot-format {png,svg,pdf}]
+                    [--plot-top-n PLOT_TOP_N] [--plot-alpha PLOT_ALPHA]
+                    [--plot-min-similarity PLOT_MIN_SIMILARITY]
+                    [--plot-max-edges PLOT_MAX_EDGES] [--dry-run]
+
+options:
+  -h, --help            show this help message and exit
+  --study STUDY         One gene ID per line
+  --studies STUDIES     Batch list of paths with optional study ID and tab
+  --population POPULATION
+                        All eligible genes, one ID per line
+  --assoc ASSOC         Positive annotations, optionally gzip compressed
+  --assoc-format {auto,gaf,gpad,gene2go,id2gos}
+  --assoc-id {default,local,qualified}
+                        GAF and GPAD ID style. GPAD 2 defaults to qualified,
+                        other layouts to local.
+  --id-type {auto,str,int}
+  --include-evidence INCLUDE_EVIDENCE
+                        Comma-separated source codes to keep
+  --exclude-evidence EXCLUDE_EVIDENCE
+                        Comma-separated source codes to omit
+  --obo OBO             GO OBO ontology (default: go-basic.obo)
+  --namespace {all,BP,MF,CC}
+  --relationships RELATIONSHIPS
+                        Comma-separated GO edges: is_a (default), part_of
+  --cache-dir CACHE_DIR
+                        Parsed ontology cache
+  --no-propagate-counts
+                        Use only directly assigned terms in the enrichment
+                        table
+  --strict              Treat input warnings as errors
+  --method {fdr_bh,fdr_by,bonferroni,holm,none}
+                        Multiple-testing correction method
+  --test-direction {both,two-sided,over,under,legacy,legacy-over}
+                        Fisher alternative: both (default) or two-sided uses
+                        probability ordering. Use over or under for a
+                        prespecified tail. Legacy modes reproduce old
+                        policies.
+  --alpha ALPHA
+  --seed SEED
+  --fdr-resamples FDR_RESAMPLES
+  --go-doi GO_DOI       Release DOI supplied by the data provider
+  --association-version ASSOCIATION_VERSION
+                        Release identifier for the association data
+  --store-items {auto,always,never}
+  --out OUT             Output prefix path
+  --out-formats OUT_FORMATS
+                        Comma-separated output formats
+  --compare-terms       Write a descriptive direction matrix for significant
+                        terms, batch only
+  --group-identical     Group terms with exactly matching population
+                        membership for display
+  --compare-semantic    In batch mode, compute ontology-aware pairwise
+                        similarity between enriched term sets
+  --cluster-studies     Write average-linkage merges for nonempty profiles
+                        with --compare-semantic
+  --semantic-direction {over,under}
+                        Effect direction for similarity (default over, under
+                        for under tests)
+  --semantic-metric {jaccard,resnik,lin,wang}
+                        Semantic metric for --compare-semantic
+  --semantic-top-k SEMANTIC_TOP_K
+                        Top contributing GO term pairs to emit per study pair
+  --semantic-min-padjsig SEMANTIC_MIN_PADJSIG
+                        Only include enriched terms with p_adjusted &lt;=
+                        threshold in semantic comparison
+  --semantic-namespace {BP,MF,CC,all}
+                        Namespace filter applied before semantic comparison
+  --manifest MANIFEST   Optional manifest output path
+  --emit-plots EMIT_PLOTS
+                        Comma-separated plot kinds to emit after enrichment
+                        (term-bar,direction-summary,semantic-network,study-
+                        heatmap)
+  --plot-dir PLOT_DIR   Optional output directory for emitted plots
+  --plot-format {png,svg,pdf}
+  --plot-top-n PLOT_TOP_N
+  --plot-alpha PLOT_ALPHA
+                        Plot threshold (default: --alpha)
+  --plot-min-similarity PLOT_MIN_SIMILARITY
+  --plot-max-edges PLOT_MAX_EDGES
+  --dry-run             Validate and emit manifest only
+</pre></div>
+</div>
+<section id="output-layout">
+<h3>Output layout<a class="headerlink" href="#output-layout" title="Link to this heading"></a></h3>
+<p>For one study, <code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">path/run</span></code> is a prefix. The default outputs are
+<code class="docutils literal notranslate"><span class="pre">run.tsv</span></code>, <code class="docutils literal notranslate"><span class="pre">run.summary.tsv</span></code>, <code class="docutils literal notranslate"><span class="pre">run.jsonl</span></code> and <code class="docutils literal notranslate"><span class="pre">run.manifest.json</span></code>.
+For a batch, <code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">path/run</span></code> is a directory with <code class="docutils literal notranslate"><span class="pre">studies/</span></code>,
+<code class="docutils literal notranslate"><span class="pre">all_studies.tsv</span></code>, <code class="docutils literal notranslate"><span class="pre">all_studies.jsonl</span></code> and <code class="docutils literal notranslate"><span class="pre">grouped_summary.tsv</span></code>.
+The manifest is adjacent to the directory. A custom manifest path
+overrides the default.</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#enrichment">Enrichment</a></p></li>
-<li><p><a class="reference internal" href="#batch-mode">Batch Mode</a></p></li>
-<li><p><a class="reference internal" href="#validation">Validation</a></p></li>
-<li><p><a class="reference internal" href="#download">Download</a></p></li>
-<li><p><a class="reference internal" href="#plotting">Plotting</a></p></li>
-<li><p><a class="reference internal" href="#report">Report</a></p></li>
-<li><p><a class="reference internal" href="#semantic-similarity">Semantic Similarity</a></p></li>
-<li><p><a class="reference internal" href="#input-file-formats">Input File Formats</a></p></li>
-<li><p><a class="reference internal" href="#all-options">All Options</a></p></li>
+<li><p>Primary rows contain the GO ID, aspect, effect direction, study
+numerator and denominator, population numerator and denominator,
+raw p and adjusted p. TSV uses <code class="docutils literal notranslate"><span class="pre">GO</span></code> and <code class="docutils literal notranslate"><span class="pre">NS</span></code> where JSONL and
+Parquet use <code class="docutils literal notranslate"><span class="pre">go_id</span></code> and <code class="docutils literal notranslate"><span class="pre">namespace</span></code>. Combined tables add
+<code class="docutils literal notranslate"><span class="pre">study_id</span></code>. Sorted results use adjusted p, raw p, direction and GO ID.</p></li>
+<li><p>Choose <code class="docutils literal notranslate"><span class="pre">--out-formats</span> <span class="pre">tsv,jsonl,parquet</span></code> as needed. Summary tables
+accompany TSV. <code class="docutils literal notranslate"><span class="pre">--store-items</span> <span class="pre">always</span></code> adds sorted gene lists to
+JSONL and Parquet. The current <code class="docutils literal notranslate"><span class="pre">auto</span></code> and <code class="docutils literal notranslate"><span class="pre">never</span></code> omit them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--compare-terms</span></code> writes <code class="docutils literal notranslate"><span class="pre">term_comparison.tsv</span></code>. Selection counts
+either direction. Scope is unique for one study, shared for several,
+or all when every study selects the term. The signs need not agree.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--group-identical</span></code> writes <code class="docutils literal notranslate"><span class="pre">term_groups.tsv</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&lt;prefix&gt;.term_groups.tsv</span></code> for a single study. All tests remain.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--cluster-studies</span></code> with <code class="docutils literal notranslate"><span class="pre">--compare-semantic</span></code> adds average-linkage
+merges in <code class="docutils literal notranslate"><span class="pre">study_clusters.tsv</span></code> for Jaccard, Lin and Wang. Empty
+profiles are excluded explicitly. See <a class="reference internal" href="../methods.html"><span class="doc">What is tested</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--compare-semantic</span></code> writes <code class="docutils literal notranslate"><span class="pre">semantic_similarity.tsv</span></code>,
+<code class="docutils literal notranslate"><span class="pre">semantic_pair_summary.tsv</span></code> and <code class="docutils literal notranslate"><span class="pre">semantic_top_pairs.tsv</span></code> if any
+terms pass. The last file is header-only for Jaccard. The display
+files round similarity scores to six decimals.</p></li>
+<li><p>The schema 2 manifest records checksums, software and dependency
+versions, source revision when available, CLI arguments, ontology
+metadata, effective policies, coverage and family sizes. Provenance
+fields such as time can differ even for identical numeric tables.
+Use a new prefix per analysis. Files left over from older runs are
+outside the new manifest.</p></li>
 </ul>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-<section id="enrichment">
-<span id="id1"></span><h2>Enrichment<a class="headerlink" href="#enrichment" title="Link to this heading"></a></h2>
-<p>gokit performs Gene Ontology enrichment analysis using Fisher’s exact test
-for overrepresentation analysis (ORA). To run a single-study enrichment
-analysis, use the following command:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>enrich<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--study<span class="w"> </span>study.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--population<span class="w"> </span>population.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--assoc<span class="w"> </span>assoc.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out<span class="w"> </span>results/goea
+</section>
+</section>
+<section id="explain">
+<h2>explain<a class="headerlink" href="#explain" title="Link to this heading"></a></h2>
+<p>Pass a prefix, batch directory, primary table or explicit manifest.
+Specify <code class="docutils literal notranslate"><span class="pre">--study-id</span></code> for batch results. Replay checks the selected
+output and every original input by hash before recomputing the selected
+family. It checks a witness path from each contributing direct annotation
+to the selected term. <code class="docutils literal notranslate"><span class="pre">--no-replay</span></code> checks only the selected output.
+Standalone JSON and JSONL support row inspection with <code class="docutils literal notranslate"><span class="pre">--result-json</span></code>.
+These checks depend on a trusted manifest, which is not digitally signed.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: gokit explain [-h] (--run RUN | --result-json RESULT_JSON)
+                     [--go-id GO_ID] [--study-id STUDY_ID] [--json]
+                     [--no-replay]
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Run prefix, directory, primary table or schema 2
+                        manifest
+  --result-json RESULT_JSON
+                        Standalone result object or JSONL file (no replay)
+  --go-id GO_ID         GO ID, required for multi-row results
+  --study-id STUDY_ID   Study ID for a batch
+  --json                Write machine-readable output
+  --no-replay           Check only the result digest. Useful if inputs have
+                        moved.
 </pre></div>
-</div>
-<p>Defaults that reduce flags:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--obo</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">./go-basic.obo</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--assoc-format</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">auto</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--test-direction</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">both</span></code></p></li>
-</ul>
-<div class="line-block">
-<div class="line"><br /></div>
 </div>
 </section>
-<section id="batch-mode">
-<span id="id2"></span><h2>Batch Mode<a class="headerlink" href="#batch-mode" title="Link to this heading"></a></h2>
-<p>gokit supports batch enrichment of multiple study sets with cross-study
-semantic similarity comparisons.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>enrich<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--studies<span class="w"> </span>studies.tsv<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--population<span class="w"> </span>population.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--assoc<span class="w"> </span>assoc.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out<span class="w"> </span>results_batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out-formats<span class="w"> </span>tsv,jsonl<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--compare-semantic<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--semantic-metric<span class="w"> </span>wang<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--semantic-top-k<span class="w"> </span><span class="m">5</span>
+<section id="plot">
+<h2>plot<a class="headerlink" href="#plot" title="Link to this heading"></a></h2>
+<p>Use enrichment TSV for bar, direction summary and study heatmap plots.
+Use the similarity TSV for networks. A heatmap needs at least two studies
+and displays selected rows with signs. A network labels weights for
+up to 12 displayed edges. Larger graphs are filtered by minimum weight
+and maximum edge count. Line width is relative to the largest displayed
+weight when scores exceed one. Resnik has no fixed upper bound. Plot
+scores floor adjusted p at <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msup>
+    <mn>10</mn>
+    <mrow>
+      <mo>−</mo>
+      <mn>300</mn>
+    </mrow>
+  </msup>
+</math></span> for display. PNGs use
+320 dpi. PDF and SVG retain vector labels. Image cells are rasterized.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: gokit plot [-h] --input INPUT --out OUT [--format {png,svg,pdf}]
+                  [--kind {term-bar,direction-summary,semantic-network,study-heatmap}]
+                  [--top-n TOP_N] [--alpha ALPHA] [--namespace {BP,MF,CC,all}]
+                  [--direction {over,under,both}] [--study-id STUDY_ID]
+                  [--min-similarity MIN_SIMILARITY] [--max-edges MAX_EDGES]
+                  [--title TITLE]
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT         Input enrichment TSV path
+  --out OUT             Output figure path or prefix
+  --format {png,svg,pdf}
+  --kind {term-bar,direction-summary,semantic-network,study-heatmap}
+  --top-n TOP_N         Top terms to plot for term-bar
+  --alpha ALPHA         Significance threshold for summary plots
+  --namespace {BP,MF,CC,all}
+  --direction {over,under,both}
+  --study-id STUDY_ID   Optional study ID filter for batch tables
+  --min-similarity MIN_SIMILARITY
+                        Minimum edge weight for semantic-network plots
+  --max-edges MAX_EDGES
+                        Maximum number of edges to draw in semantic-network
+                        plots
+  --title TITLE         Optional custom figure title
 </pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">studies.tsv</span></code> accepts either:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">study_name&lt;TAB&gt;/path/to/study.txt</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/path/to/study.txt</span></code> (name inferred from filename)</p></li>
-</ul>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-</section>
-<section id="validation">
-<span id="id3"></span><h2>Validation<a class="headerlink" href="#validation" title="Link to this heading"></a></h2>
-<p>Before running enrichment, it is recommended to validate your input files.
-The <code class="docutils literal notranslate"><span class="pre">validate</span></code> command checks that study, population, and association
-files are properly formatted and consistent.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>validate<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--study<span class="w"> </span>study.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--population<span class="w"> </span>population.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--assoc<span class="w"> </span>assoc.txt
-</pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-</section>
-<section id="download">
-<span id="id4"></span><h2>Download<a class="headerlink" href="#download" title="Link to this heading"></a></h2>
-<p>gokit can download the Gene Ontology files needed for enrichment analysis.
-By default, this downloads <code class="docutils literal notranslate"><span class="pre">go-basic.obo</span></code> and <code class="docutils literal notranslate"><span class="pre">goslim_generic.obo</span></code>
-into the current directory.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>download
-</pre></div>
-</div>
-<p>This is equivalent to:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>http://current.geneontology.org/ontology/go-basic.obo
-wget<span class="w"> </span>http://current.geneontology.org/ontology/subsets/goslim_generic.obo
-</pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-</section>
-<section id="plotting">
-<span id="id5"></span><h2>Plotting<a class="headerlink" href="#plotting" title="Link to this heading"></a></h2>
-<p>gokit supports several plot types for visualizing enrichment results.</p>
-<p><strong>Term bar plot:</strong></p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>plot<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--input<span class="w"> </span>results_batch/all_studies.tsv<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--study-id<span class="w"> </span>study_a<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--kind<span class="w"> </span>term-bar<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--direction<span class="w"> </span>both<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--top-n<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out<span class="w"> </span>figures/study_a_terms<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--format<span class="w"> </span>png
-</pre></div>
-</div>
-<p><strong>Direction summary plot:</strong></p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>plot<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--input<span class="w"> </span>results_batch/all_studies.tsv<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--study-id<span class="w"> </span>study_a<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--kind<span class="w"> </span>direction-summary<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--alpha<span class="w"> </span><span class="m">0</span>.05<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out<span class="w"> </span>figures/study_a_direction_summary.png
-</pre></div>
-</div>
-<p><strong>Semantic network plot:</strong></p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>plot<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--input<span class="w"> </span>results_batch/semantic_similarity.tsv<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--kind<span class="w"> </span>semantic-network<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--min-similarity<span class="w"> </span><span class="m">0</span>.25<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--max-edges<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out<span class="w"> </span>figures/semantic_network.png
-</pre></div>
-</div>
-<p><strong>Auto-plot emission from enrich:</strong></p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>enrich<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--studies<span class="w"> </span>studies.tsv<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--population<span class="w"> </span>population.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--assoc<span class="w"> </span>assoc.txt<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out<span class="w"> </span>results_batch<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--compare-semantic<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--emit-plots<span class="w"> </span>term-bar,direction-summary,semantic-network<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--plot-format<span class="w"> </span>png
-</pre></div>
-</div>
-<p><strong>Example generated figures:</strong></p>
-<figure class="align-default" id="id10">
-<a class="reference internal image-reference" href="../_images/realistic_term_bar.png"><img alt="Example term bar figure generated by gokit" src="../_images/realistic_term_bar.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">term-bar</span></code> output from a larger, multi-study example table.</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
-</figcaption>
-</figure>
-<figure class="align-default" id="id11">
-<a class="reference internal image-reference" href="../_images/realistic_direction_summary.png"><img alt="Example directional summary figure generated by gokit" src="../_images/realistic_direction_summary.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">direction-summary</span></code> output from a larger, multi-study example table.</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
-</figcaption>
-</figure>
-<figure class="align-default" id="id12">
-<a class="reference internal image-reference" href="../_images/realistic_semantic_network.png"><img alt="Example semantic network figure generated by gokit" src="../_images/realistic_semantic_network.png" style="width: 100%;" />
-</a>
-<figcaption>
-<p><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">semantic-network</span></code> output from an 8-study similarity matrix.</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
-</figcaption>
-</figure>
-<div class="line-block">
-<div class="line"><br /></div>
 </div>
 </section>
 <section id="report">
-<span id="id6"></span><h2>Report<a class="headerlink" href="#report" title="Link to this heading"></a></h2>
-<p>Generate a consolidated markdown report from an enrichment run.</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>report<span class="w"> </span>--run<span class="w"> </span>results/goea
+<h2>report<a class="headerlink" href="#report" title="Link to this heading"></a></h2>
+<p>The Markdown report summarizes top rows, counts and run metadata.
+A schema 2 run can use TSV, JSONL or Parquet. Use the explanation
+command for a full source replay.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: gokit report [-h] --run RUN [--out OUT] [--top-n TOP_N]
+
+options:
+  -h, --help     show this help message and exit
+  --run RUN      Run directory, prefix, manifest or primary table
+  --out OUT      Markdown path. Defaults to a file beside the results.
+  --top-n TOP_N  Top rows across studies
 </pre></div>
-</div>
-<div class="line-block">
-<div class="line"><br /></div>
 </div>
 </section>
-<section id="semantic-similarity">
-<span id="id7"></span><h2>Semantic Similarity<a class="headerlink" href="#semantic-similarity" title="Link to this heading"></a></h2>
-<p>gokit computes pairwise semantic similarity between study sets using
-several established metrics.</p>
-<p>Available semantic metrics (<code class="docutils literal notranslate"><span class="pre">--semantic-metric</span></code>):</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">jaccard</span></code>: Jaccard index (raw or ancestor-expanded)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">resnik</span></code>: Resnik semantic similarity (information content of MICA)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">lin</span></code>: Lin semantic similarity</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">wang</span></code>: Wang semantic similarity</p></li>
-</ul>
-<p>Additional semantic options:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--semantic-top-k</span></code>: number of top terms to use per study</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--semantic-namespace</span></code>: restrict to a specific GO namespace (<code class="docutils literal notranslate"><span class="pre">all</span></code>, <code class="docutils literal notranslate"><span class="pre">BP</span></code>, <code class="docutils literal notranslate"><span class="pre">MF</span></code>, <code class="docutils literal notranslate"><span class="pre">CC</span></code>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--semantic-min-padjsig</span></code>: minimum adjusted p-value threshold for term inclusion</p></li>
-</ul>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-</section>
-<section id="input-file-formats">
-<span id="id8"></span><h2>Input File Formats<a class="headerlink" href="#input-file-formats" title="Link to this heading"></a></h2>
-<p>gokit requires three input files for enrichment analysis:</p>
-<p><strong>study.txt</strong>: one study gene ID per line.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>geneA
-geneB
+<section id="download">
+<h2>download<a class="headerlink" href="#download" title="Link to this heading"></a></h2>
+<p>Downloads current GO basic and generic slim OBO files. Existing destination
+files are replaced after individual transfers complete. For reproducible
+analysis retain these exact files, source identifiers and checksums.
+Annotation files are obtained separately. See the
+<a class="reference external" href="https://geneontology.org/docs/download-ontology/">GO download page</a>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: gokit download [-h] [--out-dir OUT_DIR]
+
+options:
+  -h, --help         show this help message and exit
+  --out-dir OUT_DIR  Directory where OBO files are downloaded
 </pre></div>
 </div>
-<p><strong>population.txt</strong>: one background gene ID per line.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>geneA
-geneB
-geneC
-geneD
-</pre></div>
-</div>
-<p><strong>assoc.txt</strong>: one gene-to-GO mapping per line. Multiple GO terms on one line
-are supported using semicolons. Tabs are also accepted.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>geneA GO:0008150;GO:0003674
-geneB GO:0008150
-geneC GO:0005575
-</pre></div>
-</div>
-<p><strong>Supported association formats:</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">id2gos</span></code>: simple gene-to-GO ID mapping (default)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">gaf</span></code>: Gene Association File format (GAF 2.x)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">gpad</span></code>: Gene Product Association Data format (GPAD 1.x/2.x)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">gene2go</span></code>: NCBI gene2go format</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">auto</span></code>: automatic format detection (default)</p></li>
-</ul>
-<div class="line-block">
-<div class="line"><br /></div>
-</div>
-</section>
-<section id="all-options">
-<span id="id9"></span><h2>All Options<a class="headerlink" href="#all-options" title="Link to this heading"></a></h2>
-<p><strong>Enrichment options:</strong></p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 28.0%" />
-<col style="width: 72.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Option</p></th>
-<th class="head"><p>Usage and meaning</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-h/--help</span></code></p></td>
-<td><p>Print help message.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--study</span></code></p></td>
-<td><p>Path to study gene set file.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--studies</span></code></p></td>
-<td><p>Path to batch studies manifest (TSV).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--population</span></code></p></td>
-<td><p>Path to population/background gene set file.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--assoc</span></code></p></td>
-<td><p>Path to gene-to-GO association file.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--assoc-format</span></code></p></td>
-<td><p>Association file format. <em>Default: auto</em>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--obo</span></code></p></td>
-<td><p>Path to OBO ontology file. <em>Default: ./go-basic.obo</em>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span></code></p></td>
-<td><p>Output path prefix.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out-formats</span></code></p></td>
-<td><p>Comma-separated output formats (tsv, jsonl, parquet). <em>Default: tsv</em>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--method</span></code></p></td>
-<td><p>Multiple testing correction method: <code class="docutils literal notranslate"><span class="pre">fdr_bh</span></code>, <code class="docutils literal notranslate"><span class="pre">fdr_by</span></code>, <code class="docutils literal notranslate"><span class="pre">bonferroni</span></code>, <code class="docutils literal notranslate"><span class="pre">holm</span></code>, <code class="docutils literal notranslate"><span class="pre">none</span></code>. <em>Default: fdr_bh</em>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--test-direction</span></code></p></td>
-<td><p>Direction of test: <code class="docutils literal notranslate"><span class="pre">both</span></code>, <code class="docutils literal notranslate"><span class="pre">over</span></code>, <code class="docutils literal notranslate"><span class="pre">under</span></code>. <em>Default: both</em>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--id-type</span></code></p></td>
-<td><p>ID normalization mode: <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">int</span></code>. <em>Default: auto</em>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--compare-semantic</span></code></p></td>
-<td><p>Enable cross-study semantic similarity comparison. <em>Default: off</em>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--semantic-metric</span></code></p></td>
-<td><p>Semantic similarity metric: <code class="docutils literal notranslate"><span class="pre">jaccard</span></code>, <code class="docutils literal notranslate"><span class="pre">resnik</span></code>, <code class="docutils literal notranslate"><span class="pre">lin</span></code>, <code class="docutils literal notranslate"><span class="pre">wang</span></code>. <em>Default: jaccard</em>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--semantic-top-k</span></code></p></td>
-<td><p>Number of top terms per study for semantic comparison.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--semantic-namespace</span></code></p></td>
-<td><p>GO namespace filter for semantic comparison: <code class="docutils literal notranslate"><span class="pre">all</span></code>, <code class="docutils literal notranslate"><span class="pre">BP</span></code>, <code class="docutils literal notranslate"><span class="pre">MF</span></code>, <code class="docutils literal notranslate"><span class="pre">CC</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--semantic-min-padjsig</span></code></p></td>
-<td><p>Minimum adjusted p-value threshold for semantic term inclusion.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--emit-plots</span></code></p></td>
-<td><p>Comma-separated plot types to auto-emit: <code class="docutils literal notranslate"><span class="pre">term-bar</span></code>, <code class="docutils literal notranslate"><span class="pre">direction-summary</span></code>, <code class="docutils literal notranslate"><span class="pre">semantic-network</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--plot-format</span></code></p></td>
-<td><p>Format for auto-emitted plots. <em>Default: png</em>.</p></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Command aliases:</strong></p>
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 28.0%" />
-<col style="width: 72.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Alias</p></th>
-<th class="head"><p>Equivalent command</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gk_enrich</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">enrich</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gk_validate</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">validate</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gk_plot</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">plot</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gk_download</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">download</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gk_report</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">report</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gk_explain</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">explain</span></code></p></td>
-</tr>
-</tbody>
-</table>
 </section>
 </section>
 
@@ -454,8 +518,8 @@ geneC GO:0005575
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../about/index.html" class="btn btn-neutral float-left" title="About" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../change_log/index.html" class="btn btn-neutral float-right" title="Change log" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../methods.html" class="btn btn-neutral float-left" title="What is tested" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../api.html" class="btn btn-neutral float-right" title="Python API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

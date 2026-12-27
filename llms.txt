@@ -1,10 +1,14 @@
 # gokit
 
-> gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.
+> gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.
 
 ## Documentation
 
-- [gokit — Gene Ontology enrichment on the command line](https://jlsteenwyk.com/gokit/): gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.
+- [gokit — Gene Ontology enrichment on the command line](https://jlsteenwyk.com/gokit/): gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.
+- [Offline enrichment tutorial](https://jlsteenwyk.com/gokit/tutorial.html): Reproduce a result from 40 synthetic genes.
+- [Statistical and semantic methods](https://jlsteenwyk.com/gokit/methods.html): Explore the sampling frame, Fisher alternatives, adjustment and term comparisons.
+- [Python API](https://jlsteenwyk.com/gokit/api.html): Prepare a population and test multiple study lists in Python.
+- [Migration from 0.1](https://jlsteenwyk.com/gokit/migration.html): Understand changes to inference, annotation and output.
 - [GO enrichment options, input formats and plots — gokit](https://jlsteenwyk.com/gokit/advanced/): Run single or batch GO enrichment with Fisher's exact test, compare studies by semantic similarity, validate inputs, make plots and look up options.
 - [Gene Ontology enrichment FAQ — gokit](https://jlsteenwyk.com/gokit/frequently_asked_questions/): Which test does gokit use, which association files can it read and which multiple testing corrections does it offer? Find answers and install help.
 - [About gokit — GO enrichment and semantic similarity](https://jlsteenwyk.com/gokit/about/): Learn what gokit covers, from overrepresentation analysis and semantic similarity to plots and GAF, GPAD, id2gos and gene2go files.

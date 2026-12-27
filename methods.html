@@ -1,0 +1,815 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Statistical and semantic methods</title>
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=daa968c9" />
+
+  
+    <link rel="canonical" href="https://jlsteenwyk.com/gokit/methods.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=938c9ccc"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Command and file reference" href="advanced/index.html" />
+    <link rel="prev" title="An enrichment analysis you can check" href="tutorial.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="help" type="text/plain" href="llms.txt" title="gokit documentation index">
+
+
+<meta name="description" content="Explore the sampling frame, Fisher alternatives, adjustment and term comparisons.">
+<meta property="og:description" content="Explore the sampling frame, Fisher alternatives, adjustment and term comparisons.">
+
+<meta property="og:title" content="Statistical and semantic methods">
+<meta property="og:site_name" content="gokit">
+<meta property="og:url" content="https://jlsteenwyk.com/gokit/methods.html">
+<meta property="og:type" content="article">
+
+<meta property="og:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
+<meta property="og:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
+
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "description": "Explore the sampling frame, Fisher alternatives, adjustment and term comparisons.", "headline": "Statistical and semantic methods", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/methods.html"}</script>
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            gokit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">An enrichment analysis you can check</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">What is tested</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#sampling-frame-and-table">Sampling frame and table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fisher-alternatives-and-precision">Fisher alternatives and precision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#families-and-multiple-testing">Families and multiple testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ontology-inheritance">Ontology inheritance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#semantic-comparisons">Semantic comparisons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interpretation-and-cost">Interpretation and cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#clustering-study-profiles">Clustering study profiles</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Command and file reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ and troubleshooting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating from 0.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">gokit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">What is tested</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-is-tested">
+<h1>What is tested<a class="headerlink" href="#what-is-tested" title="Link to this heading"></a></h1>
+<section id="sampling-frame-and-table">
+<h2>Sampling frame and table<a class="headerlink" href="#sampling-frame-and-table" title="Link to this heading"></a></h2>
+<p>Let <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>N</mi>
+</math></span> be the number of distinct eligible population IDs after
+normalization, <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>n</mi>
+</math></span> the number of distinct study IDs in that population,
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>K</mi>
+</math></span> the number of population genes assigned a term, and <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>x</mi>
+</math></span>
+its study count. A gene counts at most once for a given term, even when
+there are several evidence codes, paths or direct annotations. Genes lacking
+any annotations contribute to <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>N</mi>
+</math></span> and possibly <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>n</mi>
+</math></span>.</p>
+<table class="term-counts docutils align-default" id="id1">
+<caption><span class="caption-text">Counts for one term</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head stub"><p>Genes</p></th>
+<th class="head"><p>With term</p></th>
+<th class="head"><p>Without term</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p>Study</p></th>
+<td><p><span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>x</mi>
+</math></span></p></td>
+<td><p><span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>n</mi>
+  <mo>−</mo>
+  <mi>x</mi>
+</math></span></p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>Remainder</p></th>
+<td><p><span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>K</mi>
+  <mo>−</mo>
+  <mi>x</mi>
+</math></span></p></td>
+<td><p><span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>N</mi>
+  <mo>−</mo>
+  <mi>K</mi>
+  <mo>−</mo>
+  <mi>n</mi>
+  <mo>+</mo>
+  <mi>x</mi>
+</math></span></p></td>
+</tr>
+</tbody>
+</table>
+<p>The expected count under uniform sampling without replacement is
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>n</mi>
+  <mi>K</mi>
+  <mo stretchy="false">/</mo>
+  <mi>N</mi>
+</math></span>. Fold enrichment is <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">(</mo>
+  <mi>x</mi>
+  <mo stretchy="false">/</mo>
+  <mi>n</mi>
+  <mo stretchy="false">)</mo>
+  <mo stretchy="false">/</mo>
+  <mo stretchy="false">(</mo>
+  <mi>K</mi>
+  <mo stretchy="false">/</mo>
+  <mi>N</mi>
+  <mo stretchy="false">)</mo>
+</math></span>. Direction is
+<code class="docutils literal notranslate"><span class="pre">over</span></code>, <code class="docutils literal notranslate"><span class="pre">under</span></code> or <code class="docutils literal notranslate"><span class="pre">equal</span></code> according to the sign of <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>N</mi>
+  <mi>x</mi>
+  <mo>−</mo>
+  <mi>n</mi>
+  <mi>K</mi>
+</math></span>.
+Under a prespecified one-sided test, nonsignificant rows may point
+the other way.</p>
+<p>Changing coverage, gene length, expression level or unequal detectability
+can make uniform selection implausible. Define eligibility before the
+study list and preserve that rule. Use an analysis that models selection
+probabilities if required. See the
+<a class="reference external" href="https://geneontology.org/docs/go-enrichment-analysis/">GO guide</a>
+and <a class="reference external" href="https://doi.org/10.1186/gb-2010-11-2-r14">Young et al. (2010)</a>.</p>
+</section>
+<section id="fisher-alternatives-and-precision">
+<h2>Fisher alternatives and precision<a class="headerlink" href="#fisher-alternatives-and-precision" title="Link to this heading"></a></h2>
+<p>For feasible integers from <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>max</mo>
+  <mo stretchy="false">(</mo>
+  <mn>0</mn>
+  <mo>,</mo>
+  <mi>n</mi>
+  <mo>+</mo>
+  <mi>K</mi>
+  <mo>−</mo>
+  <mi>N</mi>
+  <mo stretchy="false">)</mo>
+</math></span> to <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>min</mo>
+  <mo stretchy="false">(</mo>
+  <mi>n</mi>
+  <mo>,</mo>
+  <mi>K</mi>
+  <mo stretchy="false">)</mo>
+</math></span>,
+the conditional mass is</p>
+<div class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>f</mi>
+  <mo stretchy="false">(</mo>
+  <mi>k</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mrow class="binom">
+        <mo>(</mo>
+        <mfrac linethickness="0">
+          <mi>K</mi>
+          <mi>k</mi>
+        </mfrac>
+        <mo>)</mo>
+      </mrow>
+      <mrow class="binom">
+        <mo>(</mo>
+        <mfrac linethickness="0">
+          <mrow>
+            <mi>N</mi>
+            <mo>−</mo>
+            <mi>K</mi>
+          </mrow>
+          <mrow>
+            <mi>n</mi>
+            <mo>−</mo>
+            <mi>k</mi>
+          </mrow>
+        </mfrac>
+        <mo>)</mo>
+      </mrow>
+    </mrow>
+    <mrow class="binom">
+      <mo>(</mo>
+      <mfrac linethickness="0">
+        <mi>N</mi>
+        <mi>n</mi>
+      </mfrac>
+      <mo>)</mo>
+    </mrow>
+  </mfrac>
+  <mo>.</mo>
+</math></div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">both</span></code> or <code class="docutils literal notranslate"><span class="pre">two-sided</span></code> sums <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>f</mi>
+  <mo stretchy="false">(</mo>
+  <mi>k</mi>
+  <mo stretchy="false">)</mo>
+</math></span> over outcomes with
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>f</mi>
+  <mo stretchy="false">(</mo>
+  <mi>k</mi>
+  <mo stretchy="false">)</mo>
+  <mo>≤</mo>
+  <mi>f</mi>
+  <mo stretchy="false">(</mo>
+  <mi>x</mi>
+  <mo stretchy="false">)</mo>
+</math></span>. This is the probability ordering used by
+<a class="reference external" href="https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.stats.fisher_exact.html">SciPy</a>
+and <a class="reference external" href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html">R</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">over</span></code> sums the inclusive upper tail. <code class="docutils literal notranslate"><span class="pre">under</span></code> sums the inclusive lower
+tail. Specify a directional question before examining the observations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">legacy</span></code> selects a tail from the effect. <code class="docutils literal notranslate"><span class="pre">legacy-over</span></code> tests only
+positive study counts using an upper tail. Use these for historical
+comparisons. See <a class="reference internal" href="migration.html"><span class="doc">Migrating from 0.1</span></a>.</p></li>
+</ul>
+<p>The implementation canonicalizes margins by exchanging rows or columns
+and transposing the table, reversing a one-sided alternative as needed.
+It uses integer weights with a common denominator. Consecutive weights
+satisfy</p>
+<div class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>w</mi>
+  <mo stretchy="false">(</mo>
+  <mi>k</mi>
+  <mo>+</mo>
+  <mn>1</mn>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>w</mi>
+  <mo stretchy="false">(</mo>
+  <mi>k</mi>
+  <mo stretchy="false">)</mo>
+  <mfrac>
+    <mrow>
+      <mo stretchy="false">(</mo>
+      <mi>K</mi>
+      <mo>−</mo>
+      <mi>k</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">(</mo>
+      <mi>n</mi>
+      <mo>−</mo>
+      <mi>k</mi>
+      <mo stretchy="false">)</mo>
+    </mrow>
+    <mrow>
+      <mo stretchy="false">(</mo>
+      <mi>k</mi>
+      <mo>+</mo>
+      <mn>1</mn>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">(</mo>
+      <mi>N</mi>
+      <mo>−</mo>
+      <mi>K</mi>
+      <mo>−</mo>
+      <mi>n</mi>
+      <mo>+</mo>
+      <mi>k</mi>
+      <mo>+</mo>
+      <mn>1</mn>
+      <mo stretchy="false">)</mo>
+    </mrow>
+  </mfrac>
+  <mo>.</mo>
+</math></div><p>For two-sided inference, unimodality makes the strictly more probable
+outcomes a contiguous interval. The implementation sums that interval
+from the observed count toward and through the mode and subtracts its
+<strong>integer</strong> weight from the denominator. Equal weights remain in the
+p-value. For a one-sided alternative the shorter tail can be summed
+directly or subtracted. The final ratio is a binary64 float. A zero raw
+value indicates underflow, recorded in the run notes. Threshold decisions
+may differ at floating-point boundaries. Keep the original results and
+compare unrounded adjusted values.</p>
+</section>
+<section id="families-and-multiple-testing">
+<h2>Families and multiple testing<a class="headerlink" href="#families-and-multiple-testing" title="Link to this heading"></a></h2>
+<p>A study tests all terms with at least one annotated population member in
+the selected namespace after propagation, including terms without study
+hits. With <code class="docutils literal notranslate"><span class="pre">--namespace</span> <span class="pre">all</span></code>, BP, MF and CC form one family per study.
+A run restricted to BP can yield different adjusted values from a plot
+filtered to BP after testing all aspects.</p>
+<p>For <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>m</mi>
+</math></span> sorted probabilities, Benjamini–Hochberg (BH) uses
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>q</mi>
+    <mi>i</mi>
+  </msub>
+  <mo>=</mo>
+  <mo>min</mo>
+  <mo stretchy="false">(</mo>
+  <mn>1</mn>
+  <mo>,</mo>
+  <munder>
+    <mo movablelimits="true">min</mo>
+    <mrow>
+      <mi>j</mi>
+      <mo>≥</mo>
+      <mi>i</mi>
+    </mrow>
+  </munder>
+  <mi>m</mi>
+  <msub>
+    <mi>p</mi>
+    <mi>j</mi>
+  </msub>
+  <mo stretchy="false">/</mo>
+  <mi>j</mi>
+  <mo stretchy="false">)</mo>
+</math></span>. Benjamini–Yekutieli (BY)
+multiplies the untruncated terms by <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <munderover>
+    <mo movablelimits="true">∑</mo>
+    <mrow>
+      <mi>j</mi>
+      <mo>=</mo>
+      <mn>1</mn>
+    </mrow>
+    <mi>m</mi>
+  </munderover>
+  <mn>1</mn>
+  <mo stretchy="false">/</mo>
+  <mi>j</mi>
+</math></span>.
+Bonferroni uses <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>min</mo>
+  <mo stretchy="false">(</mo>
+  <mn>1</mn>
+  <mo>,</mo>
+  <mi>m</mi>
+  <msub>
+    <mi>p</mi>
+    <mi>i</mi>
+  </msub>
+  <mo stretchy="false">)</mo>
+</math></span> and Holm uses
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo>min</mo>
+  <mo stretchy="false">(</mo>
+  <mn>1</mn>
+  <mo>,</mo>
+  <munder>
+    <mo movablelimits="true">max</mo>
+    <mrow>
+      <mi>j</mi>
+      <mo>≤</mo>
+      <mi>i</mi>
+    </mrow>
+  </munder>
+  <mo stretchy="false">(</mo>
+  <mi>m</mi>
+  <mo>−</mo>
+  <mi>j</mi>
+  <mo>+</mo>
+  <mn>1</mn>
+  <mo stretchy="false">)</mo>
+  <msub>
+    <mi>p</mi>
+    <mi>j</mi>
+  </msub>
+  <mo stretchy="false">)</mo>
+</math></span>. The <code class="docutils literal notranslate"><span class="pre">none</span></code> option preserves
+raw values. Selection uses adjusted p less than or equal to <code class="docutils literal notranslate"><span class="pre">--alpha</span></code>.
+No correction across studies is implied.</p>
+<p>BH is justified under independence and certain positive dependence
+conditions. Overlapping GO annotations need not meet those assumptions.
+BY is more conservative and permits arbitrary dependence with valid
+marginal probabilities. Holm and Bonferroni address familywise error.
+See <a class="reference external" href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini and Hochberg</a>
+and <a class="reference external" href="https://doi.org/10.1214/aos/1013699998">Benjamini and Yekutieli</a>.</p>
+</section>
+<section id="ontology-inheritance">
+<h2>Ontology inheritance<a class="headerlink" href="#ontology-inheritance" title="Link to this heading"></a></h2>
+<p>Use active primary IDs, resolving unambiguous alternate IDs. Obsolete
+and unknown terms are excluded. No automatic <code class="docutils literal notranslate"><span class="pre">replaced_by</span></code> decision
+is made. Propagation adds all reachable parents under the selected
+edges. The default is <code class="docutils literal notranslate"><span class="pre">is_a</span></code>. Request <code class="docutils literal notranslate"><span class="pre">--relationships</span> <span class="pre">is_a,part_of</span></code>
+to add part–whole inheritance. <code class="docutils literal notranslate"><span class="pre">--relationships</span> <span class="pre">part_of</span></code> alone follows
+only part–whole edges. Regulation and <code class="docutils literal notranslate"><span class="pre">has_part</span></code> are excluded. See the
+<a class="reference external" href="https://geneontology.org/docs/ontology-relations/">GO relationship reference</a>.</p>
+<p>A shared ancestor counts once per gene. Missing active parents and cycles
+are errors. Cross-aspect edges are reported for inspection. The tool
+does not infer extra relations from logical definitions. A GO basic
+graph and a projected subset can differ. A GO Slim file does not
+automatically map annotations from a complete ontology.</p>
+</section>
+<section id="semantic-comparisons">
+<h2>Semantic comparisons<a class="headerlink" href="#semantic-comparisons" title="Link to this heading"></a></h2>
+<p>The direction defaults to overrepresentation, or underrepresentation for
+an <code class="docutils literal notranslate"><span class="pre">under</span></code> test. The maximum adjusted p-value defaults to <strong>no cutoff</strong>.
+Use <code class="docutils literal notranslate"><span class="pre">--semantic-min-padjsig</span> <span class="pre">0.05</span></code> to select adjusted p at most 0.05.
+This threshold and the plot threshold can differ from <code class="docutils literal notranslate"><span class="pre">--alpha</span></code>.</p>
+<p>For term <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>t</mi>
+</math></span> let <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>A</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+</math></span> include the term itself and all its
+ancestors. Let <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>E</mi>
+  <mo stretchy="false">(</mo>
+  <mi>S</mi>
+  <mo stretchy="false">)</mo>
+</math></span> be their union for a term set <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>S</mi>
+</math></span>.</p>
+<p><strong>Jaccard</strong> is <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mo stretchy="false">|</mo>
+  <mi>E</mi>
+  <mo stretchy="false">(</mo>
+  <mi>S</mi>
+  <mo stretchy="false">)</mo>
+  <mo>∩</mo>
+  <mi>E</mi>
+  <mo stretchy="false">(</mo>
+  <mi>T</mi>
+  <mo stretchy="false">)</mo>
+  <mo stretchy="false">|</mo>
+  <mo stretchy="false">/</mo>
+  <mo stretchy="false">|</mo>
+  <mi>E</mi>
+  <mo stretchy="false">(</mo>
+  <mi>S</mi>
+  <mo stretchy="false">)</mo>
+  <mo>∪</mo>
+  <mi>E</mi>
+  <mo stretchy="false">(</mo>
+  <mi>T</mi>
+  <mo stretchy="false">)</mo>
+  <mo stretchy="false">|</mo>
+</math></span>.
+The pair summary also gives raw and expanded sizes. The following
+three measures score the original selected terms using their ancestors.</p>
+<p><strong>Resnik</strong> uses natural-log information content <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>I</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mi>log</mi>
+  <mo>&ApplyFunction;</mo>
+  <mo stretchy="false">(</mo>
+  <mi>N</mi>
+  <mo stretchy="false">/</mo>
+  <msub>
+    <mi>K</mi>
+    <mi>t</mi>
+  </msub>
+  <mo stretchy="false">)</mo>
+</math></span>
+with propagated population counts, even for direct-only enrichment.
+The score is the highest information content among common ancestors,
+or zero if there is none. It can exceed one. The root can have positive
+information content when some population members lack annotations to
+that aspect. See <a class="reference external" href="https://ijcai.org/proceedings/1995/59">Resnik (1995)</a>.</p>
+<p><strong>Lin</strong> divides twice the Resnik score by <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>I</mi>
+  <mo stretchy="false">(</mo>
+  <mi>s</mi>
+  <mo stretchy="false">)</mo>
+  <mo>+</mo>
+  <mi>I</mi>
+  <mo stretchy="false">(</mo>
+  <mi>t</mi>
+  <mo stretchy="false">)</mo>
+</math></span>.
+For a zero denominator the score is one for identical terms and zero
+otherwise. Distinct terms can score one when their information content
+equals that of a common ancestor.
+See <a class="reference external" href="https://mlanthology.org/icml/1998/lin1998icml-information/">Lin (1998)</a>.</p>
+<p><strong>Wang</strong> assigns each term a contribution of one to itself. An ancestor’s
+contribution <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <msub>
+    <mi>v</mi>
+    <mi>t</mi>
+  </msub>
+  <mo stretchy="false">(</mo>
+  <mi>a</mi>
+  <mo stretchy="false">)</mo>
+</math></span> is the largest product of edge weights along
+a path from <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>t</mi>
+</math></span>, with 0.8 for <code class="docutils literal notranslate"><span class="pre">is_a</span></code> and 0.6 for <code class="docutils literal notranslate"><span class="pre">part_of</span></code>.
+The numerator is the sum of both contributions over common ancestors.
+Divide by the sum of all contributions in the two profiles.
+See <a class="reference external" href="https://doi.org/10.1093/bioinformatics/btm087">Wang et al.</a>.</p>
+<p>For a termwise score <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>s</mi>
+</math></span> use pooled row and column maxima</p>
+<div class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mfrac>
+    <mrow>
+      <munder>
+        <mo movablelimits="true">∑</mo>
+        <mrow>
+          <mi>a</mi>
+          <mo>∈</mo>
+          <mi>S</mi>
+        </mrow>
+      </munder>
+      <munder>
+        <mo movablelimits="true">max</mo>
+        <mrow>
+          <mi>b</mi>
+          <mo>∈</mo>
+          <mi>T</mi>
+        </mrow>
+      </munder>
+      <mi>s</mi>
+      <mo stretchy="false">(</mo>
+      <mi>a</mi>
+      <mo>,</mo>
+      <mi>b</mi>
+      <mo stretchy="false">)</mo>
+      <mo>+</mo>
+      <munder>
+        <mo movablelimits="true">∑</mo>
+        <mrow>
+          <mi>b</mi>
+          <mo>∈</mo>
+          <mi>T</mi>
+        </mrow>
+      </munder>
+      <munder>
+        <mo movablelimits="true">max</mo>
+        <mrow>
+          <mi>a</mi>
+          <mo>∈</mo>
+          <mi>S</mi>
+        </mrow>
+      </munder>
+      <mi>s</mi>
+      <mo stretchy="false">(</mo>
+      <mi>a</mi>
+      <mo>,</mo>
+      <mi>b</mi>
+      <mo stretchy="false">)</mo>
+    </mrow>
+    <mrow>
+      <mo stretchy="false">|</mo>
+      <mi>S</mi>
+      <mo stretchy="false">|</mo>
+      <mo>+</mo>
+      <mo stretchy="false">|</mo>
+      <mi>T</mi>
+      <mo stretchy="false">|</mo>
+    </mrow>
+  </mfrac>
+  <mo>.</mo>
+</math></div><p>This weights each selected term equally. Tied matches choose the first
+lexical target, with self-pairs used for identical sets. <code class="docutils literal notranslate"><span class="pre">--semantic-top-k</span></code>
+limits displayed matches, leaving the score intact. Jaccard has no
+termwise best matches. Any comparison involving an empty set scores zero,
+including an empty diagonal. If every set is empty, analysis writes the
+enrichment results and skips the similarity files.</p>
+</section>
+<section id="interpretation-and-cost">
+<h2>Interpretation and cost<a class="headerlink" href="#interpretation-and-cost" title="Link to this heading"></a></h2>
+<p>The comparison table flags selections in one, several or all studies,
+preserving direction. Grouping uses exact equality of population member
+sets within an aspect and picks a representative with the most ancestors,
+then the lowest GO ID. This display rule makes no assertion of semantic
+equivalence. Every original term remains in the correction and mapping.</p>
+<p>The algorithms are single-process. The graph cache stores ancestor sets.
+Dense graphs and wide hypergeometric supports require more time or memory.
+A termwise comparison of sets of sizes <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>u</mi>
+</math></span> and <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>v</mi>
+</math></span> may require
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>u</mi>
+  <mi>v</mi>
+</math></span> scores. Limit the semantic input lists intentionally. Item lists
+can dominate storage. The default tables omit them and replay computes
+supporting evidence on request.</p>
+</section>
+<section id="clustering-study-profiles">
+<h2>Clustering study profiles<a class="headerlink" href="#clustering-study-profiles" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--cluster-studies</span></code> with <code class="docutils literal notranslate"><span class="pre">--compare-semantic</span></code> to write
+<code class="docutils literal notranslate"><span class="pre">study_clusters.tsv</span></code>. Specify the subset of terms, direction and
+maximum adjusted probability before interpreting the tree.
+Jaccard, Lin and Wang similarities support dissimilarity
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>d</mi>
+  <mo stretchy="false">(</mo>
+  <mi>i</mi>
+  <mo>,</mo>
+  <mi>j</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mn>1</mn>
+  <mo>−</mo>
+  <mi>s</mi>
+  <mo stretchy="false">(</mo>
+  <mi>i</mi>
+  <mo>,</mo>
+  <mi>j</mi>
+  <mo stretchy="false">)</mo>
+</math></span>. Resnik can exceed one and is excluded.
+Empty profiles provide no evidence of similarity. They are listed
+separately, with status <code class="docutils literal notranslate"><span class="pre">excluded_empty</span></code> and no node index.</p>
+<p>The tree uses average linkage. If <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>A</mi>
+</math></span> and <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>B</mi>
+</math></span> merge,
+the dissimilarity of their union to a third group <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>C</mi>
+</math></span> is</p>
+<div class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+  <mi>d</mi>
+  <mo stretchy="false">(</mo>
+  <mi>A</mi>
+  <mo>∪</mo>
+  <mi>B</mi>
+  <mo>,</mo>
+  <mi>C</mi>
+  <mo stretchy="false">)</mo>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mo stretchy="false">|</mo>
+      <mi>A</mi>
+      <mo stretchy="false">|</mo>
+      <mspace width="0.1667em"></mspace>
+      <mi>d</mi>
+      <mo stretchy="false">(</mo>
+      <mi>A</mi>
+      <mo>,</mo>
+      <mi>C</mi>
+      <mo stretchy="false">)</mo>
+      <mo>+</mo>
+      <mo stretchy="false">|</mo>
+      <mi>B</mi>
+      <mo stretchy="false">|</mo>
+      <mspace width="0.1667em"></mspace>
+      <mi>d</mi>
+      <mo stretchy="false">(</mo>
+      <mi>B</mi>
+      <mo>,</mo>
+      <mi>C</mi>
+      <mo stretchy="false">)</mo>
+    </mrow>
+    <mrow>
+      <mo stretchy="false">|</mo>
+      <mi>A</mi>
+      <mo stretchy="false">|</mo>
+      <mo>+</mo>
+      <mo stretchy="false">|</mo>
+      <mi>B</mi>
+      <mo stretchy="false">|</mo>
+    </mrow>
+  </mfrac>
+  <mo>.</mo>
+</math></div><p>Each pair of original studies therefore contributes equal weight.
+At each step choose the smallest dissimilarity. Equal distances use
+the two groups’ smallest study IDs in lexical order. Tied merges can
+appear in another order in other software. This procedure defines a
+descriptive hierarchy. The heights are dissimilarities and convey
+no uncertainty or significance. A tree with identical profiles may
+have zero-height merges.</p>
+<p>Read the <code class="docutils literal notranslate"><span class="pre">leaf</span></code> rows first. Node numbers start at zero in lexical
+study order. Each subsequent <code class="docutils literal notranslate"><span class="pre">merge</span></code> row points to two existing
+nodes and reports the average dissimilarity and combined study count.
+The last merge spans the nonempty profiles. With fewer than two such
+profiles, no merge is possible. The table uses the full precision of
+the saved similarity matrix, including when a legacy test is requested.
+The priority queue needs quadratic storage and at most
+<span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>O</mi>
+  <mo stretchy="false">(</mo>
+  <msup>
+    <mi>n</mi>
+    <mn>2</mn>
+  </msup>
+  <mi>log</mi>
+  <mo>&ApplyFunction;</mo>
+  <mi>n</mi>
+  <mo stretchy="false">)</mo>
+</math></span> time for <span class="math notranslate"><math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mi>n</mi>
+</math></span> studies after computing
+similarities. See the
+<a class="reference external" href="https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.cluster.hierarchy.linkage.html">SciPy average-linkage specification</a>
+for a comparator.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial.html" class="btn btn-neutral float-left" title="An enrichment analysis you can check" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="advanced/index.html" class="btn btn-neutral float-right" title="Command and file reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

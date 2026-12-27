@@ -4,7 +4,7 @@ div.document {
 }
 
 body {
-    font-family: Oxygen, 'goudy old style', 'minion pro', 'bell mt', Georgia, 'Hiragino Mincho Pro', serif;
+    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
 }
 
 .highlight {
@@ -116,7 +116,7 @@ div.body h4,
 div.body h5,
 div.body h6,
 div.sphinxsidebar h3 {
-    font-family: Oxygen, 'goudy old style', serif;
+    font-family: "Roboto Slab", Georgia, serif;
     font-weight: bold;
     color: #444;
 }
@@ -126,7 +126,7 @@ div.sphinxsidebar h3 {
 }
 
 div.sphinxsidebar h4 {
-    font-family: Oxygen, Garamond, Georgia, serif;
+    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
 }
 
 div.sphinxsidebarwrapper {
@@ -136,7 +136,7 @@ div.sphinxsidebarwrapper {
 div.admonition p.admonition-title {
    display: block;
    line-height: 1.4em;
-   font-family: Oxygen, Garamond, Georgia, serif;
+   font-family: Lato, "Helvetica Neue", Arial, sans-serif;
 }
 
 pre {
@@ -180,7 +180,7 @@ div.admonition {
 div input[type="text"] {
     padding: 5px;
     margin: 0 0 0.5em 0;
-    font-family: Oxygen, Garamond, Georgia, serif;
+    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
 }
 
 div input[type="submit"] {
@@ -188,7 +188,7 @@ div input[type="submit"] {
     width: 72px;
     height: 27px;
     font-weight: 600;
-    font-family: Oxygen, Garamond, Georgia, serif;
+    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
 
     border: 1px solid #d5d5d5;
     border-radius: 3px;
@@ -240,4 +240,23 @@ input[type=text]:focus {
 
 .toggle .header.open:after {
     content: " ▼";
+}
+
+/* The equations are local MathML. Keep full-height fractions clear of prose. */
+.rst-content div.math {
+    margin: 1rem 0 1.5rem;
+    padding: 0.25rem 0;
+    font-size: 1.125rem;
+    overflow-x: auto;
+}
+
+@media screen and (max-width: 480px) {
+    .rst-content div.math {
+        font-size: 1rem;
+    }
+
+    .rst-content .term-counts th,
+    .rst-content .term-counts td {
+        padding: 0.5em;
+    }
 }

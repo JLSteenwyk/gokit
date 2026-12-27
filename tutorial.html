@@ -1,0 +1,304 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Offline enrichment tutorial</title>
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=daa968c9" />
+
+  
+    <link rel="canonical" href="https://jlsteenwyk.com/gokit/tutorial.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=938c9ccc"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="What is tested" href="methods.html" />
+    <link rel="prev" title="gokit" href="index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="help" type="text/plain" href="llms.txt" title="gokit documentation index">
+
+
+<meta name="description" content="Reproduce a result from 40 synthetic genes.">
+<meta property="og:description" content="Reproduce a result from 40 synthetic genes.">
+
+<meta property="og:title" content="Offline enrichment tutorial">
+<meta property="og:site_name" content="gokit">
+<meta property="og:url" content="https://jlsteenwyk.com/gokit/tutorial.html">
+<meta property="og:type" content="article">
+
+<meta property="og:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
+<meta property="og:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
+
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "description": "Reproduce a result from 40 synthetic genes.", "headline": "Offline enrichment tutorial", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/tutorial.html"}</script>
+
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            gokit
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">An enrichment analysis you can check</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-this-checkout">1. Install from this checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-who-could-have-entered-the-study">2. Check who could have entered the study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-a-single-list">3. Test a single list</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#compare-studies">4. Compare studies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plot-and-replay">5. Plot and replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#save-the-run">6. Save the run</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">What is tested</a></li>
+<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Command and file reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ and troubleshooting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating from 0.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">gokit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">An enrichment analysis you can check</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="an-enrichment-analysis-you-can-check">
+<h1>An enrichment analysis you can check<a class="headerlink" href="#an-enrichment-analysis-you-can-check" title="Link to this heading"></a></h1>
+<p>The files in <code class="docutils literal notranslate"><span class="pre">examples/mini/</span></code> use fictional genes, names and GO identifiers.
+The exercise tests whether eight selected genes are enriched for an
+assembly process. It also shows why selection, annotation and statistical
+evidence should be inspected separately.</p>
+<section id="install-from-this-checkout">
+<h2>1. Install from this checkout<a class="headerlink" href="#install-from-this-checkout" title="Link to this heading"></a></h2>
+<p>In a terminal at the project root, create an isolated environment.
+The commands below use Bash. Windows users can run the demonstration
+in WSL or activate the virtual environment in PowerShell using
+<code class="docutils literal notranslate"><span class="pre">.venv\Scripts\Activate.ps1</span></code> and replace shell variables with file paths.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
+gokit<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>The source installation reports 0.2.0. Use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'.[io]'</span></code>
+if you need Parquet. For a single executable walkthrough use
+<code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">examples/mini/run.sh</span></code>. The detailed steps below use a separate
+output directory so you can compare them.</p>
+</section>
+<section id="check-who-could-have-entered-the-study">
+<h2>2. Check who could have entered the study<a class="headerlink" href="#check-who-could-have-entered-the-study" title="Link to this heading"></a></h2>
+<p>The population contains 40 genes. The associations file maps 38 of them
+to one or more terms. The two with no annotation remain eligible. In a real
+experiment define eligibility before looking at GO results, for example by
+assay coverage or a prespecified expression filter. Extra unmeasured genes
+can change both the expected count and the tested family.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">d</span><span class="o">=</span>examples/mini
+<span class="nv">out</span><span class="o">=</span>benchmark_results/walkthrough
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span>
+<span class="nv">common</span><span class="o">=(</span>--population<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">/population.txt"</span><span class="w"> </span>--assoc<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">/positive.tsv"</span>
+<span class="w">        </span>--obo<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">/toy.obo"</span><span class="w"> </span>--relationships<span class="w"> </span>is_a,part_of
+<span class="w">        </span>--cache-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/cache"</span><span class="o">)</span>
+gokit<span class="w"> </span>validate<span class="w"> </span>--studies<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">/studies.tsv"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">common</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--json
+</pre></div>
+</div>
+<p>Expect 40 effective IDs, 38 annotated, seven eligible terms, one resolved
+alternative identifier and no out-of-population study genes. Check the
+same fields on real data, especially for an unexpectedly low mapping
+rate. The option <code class="docutils literal notranslate"><span class="pre">--strict</span></code> turns warnings into errors. An enrichment
+dry run writes a manifest without testing.</p>
+</section>
+<section id="test-a-single-list">
+<h2>3. Test a single list<a class="headerlink" href="#test-a-single-list" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>enrich<span class="w"> </span>--study<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">/a.txt"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">common</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/a"</span>
+head<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/a.tsv"</span>
+gokit<span class="w"> </span>explain<span class="w"> </span>--run<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/a"</span><span class="w"> </span>--go-id<span class="w"> </span>GO:9900001
+</pre></div>
+</div>
+<p>Eight of eight study genes support assembly. In the full population
+eight of 40 have this term, so the expected count is 1.6 and the fold
+enrichment is 5. The table has rows for the study and the remaining
+population and columns for presence and absence of the term.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>With term</p></th>
+<th class="head"><p>Without term</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Study</p></td>
+<td><p>8</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remainder</p></td>
+<td><p>0</p></td>
+<td><p>32</p></td>
+</tr>
+</tbody>
+</table>
+<p>The two-sided p-value is about 1.30 × 10⁻⁸. The adjusted value is
+4.55 × 10⁻⁸ over seven tests. Gene <code class="docutils literal notranslate"><span class="pre">g01</span></code> has the broad annotation
+directly and also carries a child term through an alternate ID. The
+other seven genes reach assembly only through <code class="docutils literal notranslate"><span class="pre">is_a</span></code>. Each gene counts
+once. In contrast, zero study genes have disassembly (<code class="docutils literal notranslate"><span class="pre">GO:9900003</span></code>),
+which occurs in 30 of 40 population genes. Its significant depletion
+would be missed by discarding terms with no study hits.</p>
+</section>
+<section id="compare-studies">
+<h2>4. Compare studies<a class="headerlink" href="#compare-studies" title="Link to this heading"></a></h2>
+<p>Each line of <code class="docutils literal notranslate"><span class="pre">studies.tsv</span></code> contains an ID, a tab and a path relative
+to the list. The file has no header. The common population and ontology
+make the rows comparable. Each study has a separate adjustment.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>set_a	a.txt
+set_b	b.txt
+mixed	mixed.txt
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>enrich<span class="w"> </span>--studies<span class="w"> </span><span class="s2">"</span><span class="nv">$d</span><span class="s2">/studies.tsv"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">common</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch"</span><span class="w"> </span>--compare-terms<span class="w"> </span>--group-identical<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--compare-semantic<span class="w"> </span>--semantic-min-padjsig<span class="w"> </span><span class="m">0</span>.05<span class="w"> </span>--cluster-studies
+cat<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch/term_comparison.tsv"</span>
+cat<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch/semantic_pair_summary.tsv"</span>
+cat<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch/study_clusters.tsv"</span>
+gokit<span class="w"> </span>report<span class="w"> </span>--run<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch"</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Transport (<code class="docutils literal notranslate"><span class="pre">GO:9900005</span></code>) is overrepresented in all three studies.
+Surface patch is shared by set B and the mixed set. A dot means the
+term was tested but unselected. <code class="docutils literal notranslate"><span class="pre">NA</span></code> means no test was available.</p></li>
+<li><p>After propagation, assembly and scaffold assembly have identical
+population members. <code class="docutils literal notranslate"><span class="pre">term_groups.tsv</span></code> chooses scaffold assembly as
+the representative because it has more ancestors. Both rows remain
+among the 21 tests across the three families.</p></li>
+<li><p>The overrepresented profiles of set A and set B share one of five
+terms in their expanded union, giving Jaccard similarity 0.20.
+Set B and the mixed study have identical expanded sets despite
+having different raw selections. See <a class="reference internal" href="methods.html"><span class="doc">What is tested</span></a>.</p></li>
+<li><p>Read the leaf indices in <code class="docutils literal notranslate"><span class="pre">study_clusters.tsv</span></code>. Mixed (0) and set B (2)
+merge at zero dissimilarity. Their group (3) joins set A (1) at 0.8.
+If a study has no selected terms, look for <code class="docutils literal notranslate"><span class="pre">excluded_empty</span></code>.</p></li>
+<li><p>Differences in significant terms can result from unequal sample sizes
+or sampling error. To establish a difference, fit a model or use a
+test designed for the comparison and the dependence between lists.</p></li>
+</ul>
+</section>
+<section id="plot-and-replay">
+<h2>5. Plot and replay<a class="headerlink" href="#plot-and-replay" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gokit<span class="w"> </span>plot<span class="w"> </span>--input<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch/all_studies.tsv"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kind<span class="w"> </span>study-heatmap<span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/studies.pdf"</span>
+gokit<span class="w"> </span>plot<span class="w"> </span>--input<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch/all_studies.tsv"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kind<span class="w"> </span>term-bar<span class="w"> </span>--study-id<span class="w"> </span>set_a<span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/a.svg"</span>
+gokit<span class="w"> </span>plot<span class="w"> </span>--input<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch/semantic_similarity.tsv"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kind<span class="w"> </span>semantic-network<span class="w"> </span>--min-similarity<span class="w"> </span><span class="m">0</span>.1<span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/network.png"</span>
+gokit<span class="w"> </span>explain<span class="w"> </span>--run<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/batch"</span><span class="w"> </span>--study-id<span class="w"> </span>set_a<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--go-id<span class="w"> </span>GO:9900001<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">/evidence.json"</span>
+</pre></div>
+</div>
+<p>The JSON should say <code class="docutils literal notranslate"><span class="pre">&quot;verification&quot;:</span> <span class="pre">&quot;replayed&quot;</span></code>. Read <code class="docutils literal notranslate"><span class="pre">gene_sources</span></code>
+and <code class="docutils literal notranslate"><span class="pre">paths</span></code> together. An empty path denotes a direct association.
+A path is one shortest witness for a source term. Other valid paths
+may exist. The original annotations are needed to inspect references
+and evidence codes.</p>
+</section>
+<section id="save-the-run">
+<h2>6. Save the run<a class="headerlink" href="#save-the-run" title="Link to this heading"></a></h2>
+<p>Keep the inputs, each listed study, the ontology, the output directory,
+the adjacent <code class="docutils literal notranslate"><span class="pre">batch.manifest.json</span></code> and the software revision. Preserve
+their relative locations. Record the source GO DOI and association release
+with <code class="docutils literal notranslate"><span class="pre">--go-doi</span></code> and <code class="docutils literal notranslate"><span class="pre">--association-version</span></code> when available. A table-only
+check with <code class="docutils literal notranslate"><span class="pre">--no-replay</span></code> is labeled <code class="docutils literal notranslate"><span class="pre">output-only</span></code>. The default replay
+also rebuilds the selected study’s statistical results.</p>
+<p>For an application to measured fly expression and plant and yeast gene
+sets, follow <code class="docutils literal notranslate"><span class="pre">benchmarks/DATA.md</span></code> in the checkout.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="gokit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="methods.html" class="btn btn-neutral float-right" title="What is tested" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024 Jacob L. Steenwyk.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

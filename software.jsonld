@@ -7,7 +7,7 @@
   "@id": "https://jlsteenwyk.com/gokit/#software",
   "name": "gokit",
   "url": "https://jlsteenwyk.com/gokit/",
-  "description": "gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Install it with pip, download the ontology and test one or many gene sets.",
+  "description": "gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.",
   "applicationCategory": "ScienceApplication",
   "codeRepository": "https://github.com/JLSteenwyk/gokit",
   "isAccessibleForFree": true,
@@ -21,5 +21,5 @@
   "runtimePlatform": "Python 3.10 or newer",
   "license": "https://github.com/JLSteenwyk/gokit/blob/main/LICENSE.md",
   "downloadUrl": "https://pypi.org/project/gokit/",
-  "image": "https://jlsteenwyk.com/gokit/_static/img/figures/realistic_direction_summary.png"
+  "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png"
 }
