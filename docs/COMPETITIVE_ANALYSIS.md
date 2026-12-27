@@ -12,7 +12,7 @@ The table describes documented capabilities and prerequisites. It is a guide to 
 | [DAVID](https://davidbioinformatics.nih.gov/helps/functional_annotation.html) | Hosted annotation, gene conversion and reports | Modified Fisher EASE score, term clusters by membership | Single-hit terms have a different treatment. Clustering can change display. |
 | [Enrichr](https://doi.org/10.1093/nar/gkw377) | Web, library-based analysis and programmatic access | Fisher and additional ranking scores | Archive library identity and compare the same statistic. |
 | [REVIGO](https://doi.org/10.1371/journal.pone.0021800) | Hosted downstream analysis of GO ID and score lists | Semantic redundancy reduction and visual summaries | Requires upstream term results. Changes in representatives are separate from changes in p-values. |
-| gokit 0.2.0.dev0 | Python CLI, local OBO and association files, batch list, structured outputs | Auditable marginal tests, per-study families and evidence reconstruction | User must specify a defensible population and compatible IDs. Scope excludes ranked tests and automatic orthology inference. |
+| gokit 0.2.0 | Python CLI, local OBO and association files, batch list, structured outputs | Auditable marginal tests, per-study families and evidence reconstruction | User must specify a defensible population and compatible IDs. Scope excludes ranked tests and automatic orthology inference. |
 
 ### Decision
 

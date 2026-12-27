@@ -36,3 +36,8 @@ Use the integer index protocol at the public Fisher boundary. This converts fixe
 ### Reviewing reproducibility
 
 Preserve all unrounded external results. At a fixed Python hash seed, GOATOOLS can sum a shared set in two orders. Confirmed with repeated construction at seed 0. Require exact equality of the primary file, all gokit results and all non-Wang values. Separately verify reference rounding in the auxiliary seeds, with a record of every changed value and an independent reconstruction of summary fields and digests. Avoid assuming the number of changed cells is fixed. Rerun comparison on exact, changed and deliberately corrupted data. Check paired simulation differences using a separate R calculation.
+
+## Preprint milestone
+
+- Prepare a standalone technical note for Preprints.org. Use the exact local version 0.2.0, not the public 0.1.7 package, which implements different inference and has no full replay. Identify the distribution by tag, source filename and SHA-256. Include it with the reproduction materials so the paper has no dependency on a separate repository deposit or software DOI.
+- The earlier research package at e7d088d remains a historical record. Preserve its measurements. Repeat the verification and timing protocol on the package being described. External distribution and posting require explicit authorization.

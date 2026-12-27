@@ -1,4 +1,4 @@
-# Limits of the development version
+# Limits of gokit 0.2.0
 
 The [starting audit](docs/REPOSITORY_AUDIT.md) is historical. The current [migration guide](docs/migration.rst) explains changes to inference, identifier handling, propagation, precision and output. The following limits remain.
 

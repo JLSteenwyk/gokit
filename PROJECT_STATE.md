@@ -1,6 +1,6 @@
 # gokit research branch
 
-All nine phases of the workspace `GOKIT_MASTER_PLAN.md` are complete for local maintainer review. The 16 [completion criteria](docs/COMPLETION.md) link to the evidence. Work is on `research/reproducible-enrichment` based on [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). The local development version is 0.2.0.dev0. The upstream branch has not been changed.
+All nine phases of the workspace `GOKIT_MASTER_PLAN.md` are complete for local maintainer review. The 16 [completion criteria](docs/COMPLETION.md) link to the evidence. Work is on `research/reproducible-enrichment` based on [05ab697](https://github.com/JLSteenwyk/gokit/commit/05ab697d18b13b410a650d895ecebbf68af8f9a3). The original version was 0.2.0.dev0. An additional local preprint milestone now targets v0.2.0. The upstream branch has not been changed.
 
 ## Start here
 

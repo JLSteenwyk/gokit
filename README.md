@@ -2,7 +2,7 @@
 
 Test a list of genes for Gene Ontology (GO) enrichment or depletion, compare several lists against one background, and trace a result back to its genes and ontology edges.
 
-**Development version 0.2.0.dev0.** Install this checkout to use these examples. The published 0.1 series used a different default test. Read the [migration guide](docs/MIGRATION.md) before comparing analyses across versions.
+**gokit v0.2.0.** Install the matching source archive or checkout to use these examples. Confirm that `gokit --version` prints `gokit 0.2.0`. The published 0.1 series used a different default test. Read the [migration guide](docs/MIGRATION.md) before comparing analyses across versions.
 
 [Walkthrough](docs/tutorial.rst) · [Command reference](docs/advanced/index.rst) · [Methods](docs/methods.rst) · [Python API](docs/api.rst) · [FAQ](docs/frequently_asked_questions/index.rst) · [Issues](https://github.com/JLSteenwyk/gokit/issues)
 

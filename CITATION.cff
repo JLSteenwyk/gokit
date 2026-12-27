@@ -5,8 +5,9 @@ type: software
 authors:
   - family-names: Steenwyk
     given-names: Jacob L.
+    orcid: "https://orcid.org/0000-0002-8436-595X"
     website: "https://jlsteenwyk.com"
-version: "0.2.0.dev0"
+version: "0.2.0"
 repository-code: "https://github.com/JLSteenwyk/gokit"
 url: "https://jlsteenwyk.com/gokit/"
 license: MIT

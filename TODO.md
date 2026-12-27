@@ -13,3 +13,9 @@
 - [x] Record final reconstruction hashes and verify the local delivery package.
 
 Scientific follow-ups are listed in the [roadmap](docs/DEVELOPMENT_ROADMAP.md). Human review and authorization for external action remain outside the local milestone.
+
+## Release-specific preprint
+
+- [ ] Verify the package, empirical data and benchmarks on 0.2.0.
+- [ ] Prepare the Technical Note, supplement and a standalone graphical abstract.
+- [ ] Verify the distribution, clean rebuild and local handoff. Keep posting separate.

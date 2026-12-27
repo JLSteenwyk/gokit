@@ -3,8 +3,8 @@
 Change log
 ==========
 
-0.2.0.dev0 (unreleased)
------------------------
+0.2.0
+-----
 
 * Replaced data-dependent tail choice with probability-ordered two-sided
   inference. Defined populations, one-sided families, ties, zero hits and
@@ -24,7 +24,7 @@ Change log
 * Added per-input and per-output checksums, effective settings, a common
   version source and a portable schema 2 manifest. Upgraded the graph cache.
 * Added public and synthetic benchmarks, a reproducible tutorial and API
-  reference. No package release has been made for these changes.
+  reference. Use the source and example distributed with v0.2.0.
 
 0.1.4 through 0.1.7
 --------------------
