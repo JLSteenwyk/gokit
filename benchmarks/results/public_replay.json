@@ -18,7 +18,7 @@
   "family_size": 9274,
   "fold_enrichment": 5.396650425181096,
   "go_id": "GO:0009507",
-  "gokit_version": "0.2.0.dev0",
+  "gokit_version": "0.2.0",
   "inherited_only_hits": 0,
   "method": "fdr_bh",
   "name": "chloroplast",

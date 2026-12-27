@@ -186,3 +186,7 @@ Ruff checked formatting and lint across 95 files. The three reconstruction harne
 ## 2026-12-27 UTC · Release-specific technical note
 
 Checked Git and PyPI. The published package was 0.1.7 and main was 05ab697. No v0.2 tag existed upstream or locally. Set the local package and citation to 0.2.0. No executable behavior changed apart from reporting the version. Specified the release comparisons and a fourth complete timing series before measurement.
+
+The versioned source distribution and wheel were each built twice from clean inputs at `a1f0304`. The bytes were identical within each format. Both passed `twine check --strict` and the citation validated. Separate Python 3.12.14 installations ran the six console entry points and offline tutorial. All example tables and diagnostics matched across installations. On CPython 3.10.13 through 3.14.7 all 172 tests passed per interpreter, with no skips and 94.68% combined line and branch coverage per run.
+
+In a fresh checkout the installed wheel regenerated all 20 scientific records. The two differences were isolated to the reported software version. See [the comparison](benchmarks/replication/v0.2.0/version_check.tsv). All three seed sweeps, public tables, integer audit, substitution records and simulated trials matched exactly. A separate release timing series is underway. The draft uses a single-author byline, the supplied author details and explicit flags for study-specific disclosures pending confirmation. No external action was taken.

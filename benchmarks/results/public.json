@@ -342,7 +342,7 @@
   },
   "versions": {
     "goatools": "1.6.11",
-    "gokit": "0.2.0.dev0",
+    "gokit": "0.2.0",
     "scipy": "1.15.3",
     "statsmodels": "0.15.0"
   }
