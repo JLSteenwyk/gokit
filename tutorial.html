@@ -6,11 +6,11 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Offline enrichment tutorial</title>
+<title>GO enrichment tutorial with example files — gokit</title>
 
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=daa968c9" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=bda08cc0" />
 
   
     <link rel="canonical" href="https://jlsteenwyk.com/gokit/tutorial.html" />
@@ -27,17 +27,25 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="What is tested" href="methods.html" />
-    <link rel="prev" title="gokit" href="index.html" />
+    <link rel="next" title="Migrating from 0.1" href="migration.html" />
+    <link rel="prev" title="Test gene lists for GO enrichment" href="index.html" />
  
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="help" type="text/plain" href="llms.txt" title="gokit documentation index">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/fonts/source-serif-4-latin-600-normal.woff2">
+<link rel="help" type="text/plain" href="llms-full.txt" title="Full gokit manual">
 
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="GO enrichment tutorial with example files — gokit">
+<meta name="twitter:description" content="Run a GO enrichment analysis on 40 synthetic genes, check fold enrichment, compare studies and trace one result back to its annotations.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
+<meta name="twitter:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
 
-<meta name="description" content="Reproduce a result from 40 synthetic genes.">
-<meta property="og:description" content="Reproduce a result from 40 synthetic genes.">
+<meta name="description" content="Run a GO enrichment analysis on 40 synthetic genes, check fold enrichment, compare studies and trace one result back to its annotations.">
+<meta property="og:description" content="Run a GO enrichment analysis on 40 synthetic genes, check fold enrichment, compare studies and trace one result back to its annotations.">
 
-<meta property="og:title" content="Offline enrichment tutorial">
+<meta property="og:title" content="GO enrichment tutorial with example files — gokit">
 <meta property="og:site_name" content="gokit">
 <meta property="og:url" content="https://jlsteenwyk.com/gokit/tutorial.html">
 <meta property="og:type" content="article">
@@ -47,7 +55,7 @@
 
 <meta name="twitter:card" content="summary">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "description": "Reproduce a result from 40 synthetic genes.", "headline": "Offline enrichment tutorial", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/tutorial.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "author": {"@type": "Person", "name": "Jacob L. Steenwyk", "sameAs": "https://orcid.org/0000-0002-8436-595X", "url": "https://jlsteenwyk.com/"}, "description": "Run a GO enrichment analysis on 40 synthetic genes, check fold enrichment, compare studies and trace one result back to its annotations.", "headline": "GO enrichment tutorial with example files \u2014 gokit", "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/tutorial.html"}</script>
 
 
 </head>
@@ -57,12 +65,13 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
+<a class="wordmark" href="index.html" aria-label="gokit documentation home">
+  <svg viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M20 7L7 23l13 16 13-16L20 7v32"/>
+    <g fill="currentColor"><circle cx="20" cy="7" r="4"/><circle cx="7" cy="23" r="4"/><circle cx="33" cy="23" r="4"/></g>
+    <circle cx="20" cy="39" r="5" fill="white"/>
+  </svg>gokit</a>
 
-          
-          
-          <a href="index.html" class="icon icon-home">
-            gokit
-          </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -70,11 +79,12 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">An enrichment analysis you can check</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#install-from-this-checkout">1. Install from this checkout</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation and first analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install-gokit">1. Install gokit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#check-who-could-have-entered-the-study">2. Check who could have entered the study</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#test-a-single-list">3. Test a single list</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#compare-studies">4. Compare studies</a></li>
@@ -82,17 +92,24 @@
 <li class="toctree-l2"><a class="reference internal" href="#save-the-run">6. Save the run</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="methods.html">What is tested</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Command and file reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migration from 0.1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Commands and input files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">Statistical methods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ and troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating from 0.1</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">How to cite gokit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related software</a></li>
 </ul>
 
         </div>
@@ -100,8 +117,9 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">gokit</a>
+<button type="button" data-toggle="wy-nav-top" aria-label="Toggle documentation menu"><span class="fa fa-bars" aria-hidden="true"></span></button>
+<a href="index.html">gokit</a>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -116,6 +134,8 @@
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+
+
            <div itemprop="articleBody">
              
   <section id="an-enrichment-analysis-you-can-check">
@@ -124,19 +144,22 @@
 The exercise tests whether eight selected genes are enriched for an
 assembly process. It also shows why selection, annotation and statistical
 evidence should be inspected separately.</p>
-<section id="install-from-this-checkout">
-<h2>1. Install from this checkout<a class="headerlink" href="#install-from-this-checkout" title="Link to this heading"></a></h2>
-<p>In a terminal at the project root, create an isolated environment.
+<section id="install-gokit">
+<span id="install-from-this-checkout"></span><h2>1. Install gokit<a class="headerlink" href="#install-gokit" title="Link to this heading"></a></h2>
+<p>Download the <a class="reference external" href="gokit-example.zip">example files (ZIP)</a> or use the
+<a class="reference external" href="https://github.com/JLSteenwyk/gokit/tree/v0.2.0">v0.2.0 source tree</a>.
+Open a terminal in the folder containing <code class="docutils literal notranslate"><span class="pre">examples/</span></code> and create an
+isolated environment with Python 3.10 or newer.
 The commands below use Bash. Windows users can run the demonstration
 in WSL or activate the virtual environment in PowerShell using
 <code class="docutils literal notranslate"><span class="pre">.venv\Scripts\Activate.ps1</span></code> and replace shell variables with file paths.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gokit</span><span class="o">==</span><span class="m">0</span>.2.0
 gokit<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>The source installation reports 0.2.0. Use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'.[io]'</span></code>
+<p>The installed version should be 0.2.0. Use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'gokit[io]==0.2.0'</span></code>
 if you need Parquet. For a single executable walkthrough use
 <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">examples/mini/run.sh</span></code>. The detailed steps below use a separate
 output directory so you can compare them.</p>
@@ -273,9 +296,11 @@ sets, follow <code class="docutils literal notranslate"><span class="pre">benchm
 
            </div>
           </div>
+
+
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="index.html" class="btn btn-neutral float-left" title="gokit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="methods.html" class="btn btn-neutral float-right" title="What is tested" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="index.html" class="btn btn-neutral float-left" title="Test gene lists for GO enrichment" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="migration.html" class="btn btn-neutral float-right" title="Migrating from 0.1" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

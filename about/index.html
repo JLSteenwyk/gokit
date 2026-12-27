@@ -10,7 +10,7 @@
 
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=daa968c9" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bda08cc0" />
 
   
     <link rel="canonical" href="https://jlsteenwyk.com/gokit/about/" />
@@ -27,12 +27,20 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Related genomics tools" href="../other_software/index.html" />
-    <link rel="prev" title="Change log" href="../change_log/index.html" />
+    <link rel="next" title="Change log" href="../change_log/index.html" />
+    <link rel="prev" title="How to cite gokit" href="../citation.html" />
  
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
 <link rel="help" type="text/plain" href="../llms.txt" title="gokit documentation index">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/fonts/source-serif-4-latin-600-normal.woff2">
+<link rel="help" type="text/plain" href="../llms-full.txt" title="Full gokit manual">
 
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="About gokit — GO enrichment and semantic similarity">
+<meta name="twitter:description" content="Learn what gokit covers, from overrepresentation analysis and semantic similarity to plots and GAF, GPAD, id2gos and gene2go files.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
+<meta name="twitter:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
 
 <meta name="description" content="Learn what gokit covers, from overrepresentation analysis and semantic similarity to plots and GAF, GPAD, id2gos and gene2go files.">
 <meta property="og:description" content="Learn what gokit covers, from overrepresentation analysis and semantic similarity to plots and GAF, GPAD, id2gos and gene2go files.">
@@ -47,7 +55,7 @@
 
 <meta name="twitter:card" content="summary">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "description": "Learn what gokit covers, from overrepresentation analysis and semantic similarity to plots and GAF, GPAD, id2gos and gene2go files.", "headline": "About gokit \u2014 GO enrichment and semantic similarity", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/about/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "author": {"@type": "Person", "name": "Jacob L. Steenwyk", "sameAs": "https://orcid.org/0000-0002-8436-595X", "url": "https://jlsteenwyk.com/"}, "description": "Learn what gokit covers, from overrepresentation analysis and semantic similarity to plots and GAF, GPAD, id2gos and gene2go files.", "headline": "About gokit \u2014 GO enrichment and semantic similarity", "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/about/"}</script>
 
 
 </head>
@@ -57,12 +65,13 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
+<a class="wordmark" href="../index.html" aria-label="gokit documentation home">
+  <svg viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M20 7L7 23l13 16 13-16L20 7v32"/>
+    <g fill="currentColor"><circle cx="20" cy="7" r="4"/><circle cx="7" cy="23" r="4"/><circle cx="33" cy="23" r="4"/></g>
+    <circle cx="20" cy="39" r="5" fill="white"/>
+  </svg>gokit</a>
 
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            gokit
-          </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -70,24 +79,32 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">An enrichment analysis you can check</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../methods.html">What is tested</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Command and file reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Installation and first analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration.html">Migration from 0.1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Commands and input files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../methods.html">Statistical methods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../frequently_asked_questions/index.html">FAQ and troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../migration.html">Migrating from 0.1</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">How to cite gokit</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">About</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#the-developers">The Developers</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Related genomics tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Related software</a></li>
 </ul>
 
         </div>
@@ -95,8 +112,9 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">gokit</a>
+<button type="button" data-toggle="wy-nav-top" aria-label="Toggle documentation menu"><span class="fa fa-bars" aria-hidden="true"></span></button>
+<a href="../index.html">gokit</a>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -111,6 +129,8 @@
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+
+
            <div itemprop="articleBody">
              
   <section id="about">
@@ -149,9 +169,11 @@ through diverse avenues of community engagement. Find out more information at hi
 
            </div>
           </div>
+
+
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../change_log/index.html" class="btn btn-neutral float-left" title="Change log" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../other_software/index.html" class="btn btn-neutral float-right" title="Related genomics tools" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../citation.html" class="btn btn-neutral float-left" title="How to cite gokit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../change_log/index.html" class="btn btn-neutral float-right" title="Change log" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

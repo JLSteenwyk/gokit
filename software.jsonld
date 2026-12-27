@@ -11,15 +11,28 @@
   "applicationCategory": "ScienceApplication",
   "codeRepository": "https://github.com/JLSteenwyk/gokit",
   "isAccessibleForFree": true,
+  "author": {
+    "@type": "Person",
+    "name": "Jacob L. Steenwyk",
+    "url": "https://jlsteenwyk.com/",
+    "sameAs": "https://orcid.org/0000-0002-8436-595X"
+  },
   "maintainer": {
     "@type": "Person",
-    "@id": "https://jlsteenwyk.com/#person",
     "name": "Jacob L. Steenwyk",
-    "url": "https://jlsteenwyk.com/"
+    "url": "https://jlsteenwyk.com/",
+    "sameAs": "https://orcid.org/0000-0002-8436-595X"
   },
+  "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png",
   "programmingLanguage": "Python",
   "runtimePlatform": "Python 3.10 or newer",
-  "license": "https://github.com/JLSteenwyk/gokit/blob/main/LICENSE.md",
-  "downloadUrl": "https://pypi.org/project/gokit/",
-  "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png"
+  "softwareVersion": "0.2.0",
+  "license": "https://github.com/JLSteenwyk/gokit/blob/v0.2.0/LICENSE.md",
+  "downloadUrl": "https://pypi.org/project/gokit/0.2.0/",
+  "releaseNotes": "https://jlsteenwyk.com/gokit/change_log/",
+  "citation": "https://github.com/JLSteenwyk/gokit/blob/v0.2.0/paper/manuscript.pdf",
+  "sameAs": [
+    "https://github.com/JLSteenwyk/gokit",
+    "https://pypi.org/project/gokit/"
+  ]
 }

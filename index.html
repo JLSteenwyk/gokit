@@ -10,7 +10,7 @@
 
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=daa968c9" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=bda08cc0" />
 
   
     <link rel="canonical" href="https://jlsteenwyk.com/gokit/" />
@@ -31,7 +31,15 @@
  
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="help" type="text/plain" href="llms.txt" title="gokit documentation index">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/fonts/source-serif-4-latin-600-normal.woff2">
+<link rel="help" type="text/plain" href="llms-full.txt" title="Full gokit manual">
 
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="gokit — Gene Ontology enrichment on the command line">
+<meta name="twitter:description" content="gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
+<meta name="twitter:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
 
 <meta name="description" content="gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.">
 <meta property="og:description" content="gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.">
@@ -48,7 +56,7 @@
 
 <link rel="describedby" type="application/ld+json" href="software.jsonld">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://jlsteenwyk.com/gokit/#software", "@type": ["SoftwareApplication", "SoftwareSourceCode"], "applicationCategory": "ScienceApplication", "codeRepository": "https://github.com/JLSteenwyk/gokit", "description": "gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.", "downloadUrl": "https://pypi.org/project/gokit/", "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png", "isAccessibleForFree": true, "license": "https://github.com/JLSteenwyk/gokit/blob/main/LICENSE.md", "maintainer": {"@id": "https://jlsteenwyk.com/#person", "@type": "Person", "name": "Jacob L. Steenwyk", "url": "https://jlsteenwyk.com/"}, "name": "gokit", "programmingLanguage": "Python", "runtimePlatform": "Python 3.10 or newer", "url": "https://jlsteenwyk.com/gokit/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@id": "https://jlsteenwyk.com/gokit/#software", "@type": ["SoftwareApplication", "SoftwareSourceCode"], "applicationCategory": "ScienceApplication", "author": {"@type": "Person", "name": "Jacob L. Steenwyk", "sameAs": "https://orcid.org/0000-0002-8436-595X", "url": "https://jlsteenwyk.com/"}, "citation": "https://github.com/JLSteenwyk/gokit/blob/v0.2.0/paper/manuscript.pdf", "codeRepository": "https://github.com/JLSteenwyk/gokit", "description": "gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis. Test gene lists, compare studies and replay evidence for a selected term.", "downloadUrl": "https://pypi.org/project/gokit/0.2.0/", "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png", "isAccessibleForFree": true, "license": "https://github.com/JLSteenwyk/gokit/blob/v0.2.0/LICENSE.md", "maintainer": {"@type": "Person", "name": "Jacob L. Steenwyk", "sameAs": "https://orcid.org/0000-0002-8436-595X", "url": "https://jlsteenwyk.com/"}, "name": "gokit", "programmingLanguage": "Python", "releaseNotes": "https://jlsteenwyk.com/gokit/change_log/", "runtimePlatform": "Python 3.10 or newer", "sameAs": ["https://github.com/JLSteenwyk/gokit", "https://pypi.org/project/gokit/"], "softwareVersion": "0.2.0", "url": "https://jlsteenwyk.com/gokit/"}</script>
 
 
 </head>
@@ -58,12 +66,13 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
+<a class="wordmark" href="#" aria-label="gokit documentation home">
+  <svg viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M20 7L7 23l13 16 13-16L20 7v32"/>
+    <g fill="currentColor"><circle cx="20" cy="7" r="4"/><circle cx="7" cy="23" r="4"/><circle cx="33" cy="23" r="4"/></g>
+    <circle cx="20" cy="39" r="5" fill="white"/>
+  </svg>gokit</a>
 
-          
-          
-          <a href="#" class="icon icon-home">
-            gokit
-          </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -71,21 +80,29 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="tutorial.html">An enrichment analysis you can check</a></li>
-<li class="toctree-l1"><a class="reference internal" href="methods.html">What is tested</a></li>
-<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Command and file reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Installation and first analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migration from 0.1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Commands and input files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">Statistical methods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ and troubleshooting</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating from 0.1</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citation.html">How to cite gokit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related software</a></li>
 </ul>
 
         </div>
@@ -93,8 +110,9 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">gokit</a>
+<button type="button" data-toggle="wy-nav-top" aria-label="Toggle documentation menu"><span class="fa fa-bars" aria-hidden="true"></span></button>
+<a href="#">gokit</a>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -102,115 +120,91 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">gokit</li>
+      <li class="breadcrumb-item active">Test gene lists for GO enrichment</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+<div class="home">
+
            <div itemprop="articleBody">
              
-  <section id="gokit">
-<h1>gokit<a class="headerlink" href="#gokit" title="Link to this heading"></a></h1>
-<p><strong>Which genes support an enrichment result?</strong> gokit takes one or more lists
-of genes, an eligible population, local Gene Ontology (GO) annotations and
-an OBO file. It tests each term, compares study profiles and can reconstruct
-the genes, paths and correction family behind a result.</p>
-<p>This documentation describes the 0.2.0 source tree used for the gokit preprint.
-The default Fisher test changed after the 0.1 series. Read the
-<a class="reference internal" href="migration.html"><span class="doc">migration guide</span></a> before comparing earlier results.</p>
-<section id="start-with-an-offline-example">
-<h2>Start with an offline example<a class="headerlink" href="#start-with-an-offline-example" title="Link to this heading"></a></h2>
-<p>Use Python 3.10 or newer from the root of this checkout. Install dependencies
-once. The example makes no requests to data services.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
-gokit<span class="w"> </span>--version
-bash<span class="w"> </span>examples/mini/run.sh
+  <section id="test-gene-lists-for-go-enrichment">
+<span id="gokit"></span><h1>Test gene lists for GO enrichment<a class="headerlink" href="#test-gene-lists-for-go-enrichment" title="Link to this heading"></a></h1>
+<div class="intro docutils container">
+<p>Use gokit to find enriched or depleted Gene Ontology (GO) terms,
+compare gene lists and trace each result to the genes behind it.</p>
+</div>
+<div class="action docutils container">
+<p><a class="reference internal" href="advanced/index.html"><span class="doc">Browse commands</span></a></p>
+</div>
+<section id="first-analysis">
+<span id="start-with-an-offline-example"></span><h2>First analysis<a class="headerlink" href="#first-analysis" title="Link to this heading"></a></h2>
+<p>Install <a class="reference external" href="https://pypi.org/project/gokit/0.2.0/">gokit 0.2.0 from PyPI</a>
+with Python 3.10 or newer. Download the <a class="reference external" href="gokit-example.zip">example files (ZIP)</a>,
+extract them and run these Bash commands in the folder containing <code class="docutils literal notranslate"><span class="pre">examples/</span></code>.</p>
+<div class="first-command highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">gokit</span><span class="o">==</span><span class="m">0</span>.2.0
+<span class="nb">cd</span><span class="w"> </span>examples/mini
+gokit<span class="w"> </span>enrich<span class="w"> </span>--study<span class="w"> </span>a.txt<span class="w"> </span>--population<span class="w"> </span>population.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--assoc<span class="w"> </span>positive.tsv<span class="w"> </span>--obo<span class="w"> </span>toy.obo<span class="w"> </span>--out<span class="w"> </span>result
 </pre></div>
 </div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">result.tsv</span></code>. All eight study genes support the fictional assembly term
+(<code class="docutils literal notranslate"><span class="pre">GO:9900001</span></code>). Only eight of the 40 background genes support it, so the
+expected count is 1.6 and the fold enrichment is 5.
+<a class="reference internal" href="tutorial.html"><span class="doc">Follow the tutorial</span></a> to inspect the evidence.</p>
+</section>
+<section id="explore-the-docs">
+<h2>Explore the docs<a class="headerlink" href="#explore-the-docs" title="Link to this heading"></a></h2>
+<div class="paths docutils container">
+<dl class="simple">
+<dt><a class="reference internal" href="advanced/index.html"><span class="doc">Prepare your files</span></a></dt><dd><p>Match gene identifiers, annotations and an OBO graph.</p>
+</dd>
+<dt><a class="reference internal" href="methods.html"><span class="doc">Interpret a result</span></a></dt><dd><p>Understand the background, Fisher’s exact test and adjusted probabilities.</p>
+</dd>
+<dt><a class="reference internal" href="tutorial.html"><span class="doc">Compare gene lists</span></a></dt><dd><p>Run a batch, inspect a heatmap and replay one term.</p>
+</dd>
+<dt><a class="reference internal" href="api.html"><span class="doc">Use the Python API</span></a></dt><dd><p>Reuse a population across studies in Python.</p>
+</dd>
+<dt><a class="reference internal" href="frequently_asked_questions/index.html"><span class="doc">Troubleshoot a run</span></a></dt><dd><p>Investigate missing annotations, zero hits and replay errors.</p>
+</dd>
+<dt><a class="reference internal" href="citation.html"><span class="doc">Cite gokit</span></a></dt><dd><p>Find the software release, methods preprint and study data.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="compare-studies">
+<h2>Compare studies<a class="headerlink" href="#compare-studies" title="Link to this heading"></a></h2>
+<p>The <a class="reference internal" href="tutorial.html"><span class="doc">batch tutorial</span></a> uses three fictional gene lists.
+Transport is enriched in all three. Disassembly is depleted only in set A.</p>
 <figure class="align-default" id="id1">
-<a class="reference internal image-reference" href="_images/tutorial_heatmap.png"><img alt="Six selected terms in three fictional studies. Transport is enriched in all three. Disassembly is depleted only in set A." src="_images/tutorial_heatmap.png" style="width: 95%;" />
+<a class="reference internal image-reference" href="_images/tutorial_heatmap.png"><img alt="Six GO terms across three studies, with transport enriched in all three and disassembly depleted in set A." src="_images/tutorial_heatmap.png" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">The symbol gives the direction of a selected term. Shading gives the
-magnitude of the negative base-ten logarithm of its adjusted p-value.
-A dot indicates a tested row that was not selected.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+<p><span class="caption-text">Arrows show direction. Shading shows the negative base-ten logarithm
+of the adjusted p-value. Dots mark tested rows that were not selected.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
+<p>Upgrading from 0.1? The default Fisher test changed in 0.2.0.
+Read the <a class="reference internal" href="migration.html"><span class="doc">migration guide</span></a> before comparing runs.</p>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="tutorial.html">An enrichment analysis you can check</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#install-from-this-checkout">1. Install from this checkout</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#check-who-could-have-entered-the-study">2. Check who could have entered the study</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#test-a-single-list">3. Test a single list</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#compare-studies">4. Compare studies</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#plot-and-replay">5. Plot and replay</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tutorial.html#save-the-run">6. Save the run</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="methods.html">What is tested</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="methods.html#sampling-frame-and-table">Sampling frame and table</a></li>
-<li class="toctree-l2"><a class="reference internal" href="methods.html#fisher-alternatives-and-precision">Fisher alternatives and precision</a></li>
-<li class="toctree-l2"><a class="reference internal" href="methods.html#families-and-multiple-testing">Families and multiple testing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="methods.html#ontology-inheritance">Ontology inheritance</a></li>
-<li class="toctree-l2"><a class="reference internal" href="methods.html#semantic-comparisons">Semantic comparisons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="methods.html#interpretation-and-cost">Interpretation and cost</a></li>
-<li class="toctree-l2"><a class="reference internal" href="methods.html#clustering-study-profiles">Clustering study profiles</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="advanced/index.html">Command and file reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#input-files">Input files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#association-formats">Association formats</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#validate">validate</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#enrich">enrich</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#explain">explain</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#plot">plot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#report">report</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced/index.html#download">download</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="api.html">Python API</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api.html#preparation">Preparation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#inference">Inference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api.html#comparisons">Comparisons</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="frequently_asked_questions/index.html">FAQ and troubleshooting</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#why-are-few-or-no-genes-annotated">Why are few or no genes annotated?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#why-do-i-see-a-missing-parent-or-cycle-error">Why do I see a missing-parent or cycle error?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-if-no-rows-are-selected">What if no rows are selected?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-can-the-study-have-zero-hits-and-a-small-p-value">How can the study have zero hits and a small p-value?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#why-do-two-tools-disagree">Why do two tools disagree?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#why-did-a-comparison-change-when-i-filtered-the-plot">Why did a comparison change when I filtered the plot?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#what-does-a-replay-error-mean">What does a replay error mean?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-reduce-runtime-and-memory">How do I reduce runtime and memory?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frequently_asked_questions/index.html#how-do-i-install-on-a-machine-without-network-access">How do I install on a machine without network access?</a></li>
-</ul>
-</li>
-</ul>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Project</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating from 0.1</a></li>
-<li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
-<li class="toctree-l1"><a class="reference internal" href="about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Related genomics tools</a></li>
-</ul>
 </div>
-<p>The source checkout also includes a validation protocol, raw comparison
-tables, figures, public input checksums, a preprint, and its supplement.
-See <code class="docutils literal notranslate"><span class="pre">benchmarks/README.md</span></code> and <code class="docutils literal notranslate"><span class="pre">paper/README.md</span></code> locally.</p>
+<div class="toctree-wrapper compound">
+</div>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 </section>
 
 
            </div>
           </div>
+</div>
+
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="tutorial.html" class="btn btn-neutral float-right" title="An enrichment analysis you can check" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>

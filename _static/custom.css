@@ -1,262 +1,128 @@
-div.document {
-    width: 100%;
-    max-width: 1200px;
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('fonts/source-serif-4-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
 }
-
-body {
-    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
+:root {
+  --ink: #282633;
+  --muted: #605970;
+  --accent: #603c78;
+  --line: #e1d9e9;
+  --tint: #f7f4fa;
+  --hover: #ece4f4;
+  --serif: 'Source Serif 4', Georgia, serif;
 }
-
-.highlight {
-    margin-top: 25px;
+body.wy-body-for-nav, .wy-nav-content, .wy-nav-content-wrap {
+  background: white;
+  color: var(--ink);
+  font-family: Lato, system-ui, sans-serif;
 }
-
-.field-name {
-    /* Fix for https://github.com/bitprophet/alabaster/issues/95 */
-    -moz-hyphens: manual;
-    -ms-hyphens: manual;
-    -webkit-hyphens: manual;
-    hyphens: manual;
-
-    width: 110px;  /* Prevent "Return type:" from wrapping. */
+::selection { background: var(--hover); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wy-nav-side, .wy-side-nav-search, .wy-nav-top { background: var(--tint); color: var(--ink); }
+.wy-nav-side { border-right: 1px solid var(--line); }
+.wy-side-nav-search { padding: 1.25rem 1.25rem .75rem; text-align: left; margin-bottom: .75rem; }
+.wy-side-nav-search a.wordmark {
+  color: #15121a;
+  font: 600 2.85rem/1.2 var(--serif);
+  letter-spacing: -.045em;
+  padding: 0 .23rem;
+  display: inline-block;
+  margin-bottom: 1.45rem;
 }
-
-dd ul, dd table {
-    margin-bottom: 1.4em;
+.wordmark svg { height: .95em; width: .83em; margin-right: .12em; vertical-align: -.08em; }
+.wy-side-nav-search input[type=text] {
+  min-height: 40px;
+  box-shadow: none;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: .45rem .7rem;
 }
-
-table.field-list th, table.field-list td {
-    padding-top: 1em;
+.wy-side-nav-search input::placeholder { color: var(--muted); }
+.wy-menu-vertical p.caption { font-size: .75rem; letter-spacing: .06em; padding-left: 1.25rem; color: var(--accent); }
+.wy-nav-side .wy-menu-vertical li a {
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.35;
+  padding-block: .5rem;
+  border: 0;
 }
-
-table.field-list tbody tr:first-child th, table.field-list tbody tr:first-child td {
-    padding-top: 0;
+.wy-menu-vertical li.current { background: transparent; }
+.wy-nav-side .wy-menu-vertical li a:hover, .wy-side-nav-search a.wordmark:hover,
+.wy-nav-side .wy-menu-vertical li.current > a { background: var(--hover); color: var(--accent); }
+.wy-nav-side .wy-menu-vertical li.current > a { font-weight: bold; }
+.wy-menu-vertical a button.toctree-expand { color: var(--accent) !important; }
+.wy-nav-top { border-bottom: 1px solid var(--line); }
+.wy-nav-top a,.wy-nav-top button { color: var(--accent); }
+.wy-nav-top button { background: none; border: 0; float: left; height: 44px; width: 44px; }
+.wy-nav-content { padding: 2rem 3.75rem 3rem; max-width: 62rem; }
+.wy-breadcrumbs { font-size: .875rem; color: var(--muted); }
+.rst-content hr { border-color: var(--line); }
+.rst-content :is(h1,h2,h3,h4) {
+  font-family: Lato,system-ui,sans-serif;
+  letter-spacing: -.015em;
+  color: var(--ink);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
-
-code.docutils.literal {
-    background-color: rgba(0, 0, 0, 0.06);
-    padding: 2px 5px 1px 5px;
-    font-size: 0.88em;
+.rst-content h1 { font-size: 2.35rem; margin-bottom: 1rem; }
+.rst-content h2 { margin: 2rem 0 .8rem; font-size: 1.5rem; }
+.rst-content h3 { margin-top: 1.5rem; font-size: 1.2rem; }
+.rst-content :is(p,li,dd) { line-height: 1.6; overflow-wrap: anywhere; }
+.rst-content [itemprop=articleBody] p { max-width: 73ch; }
+.rst-content .home :is(h1,h2) { font: 600 1.8rem/1.2 var(--serif); text-wrap: balance; margin-top: 2.5rem; }
+.rst-content .home h1 {
+  color: var(--accent);
+  font-size: clamp(2.15rem,4.5vw,3.25rem);
+  line-height: 1.08;
+  margin: 0 0 1.25rem;
+  letter-spacing: -.04em;
+  max-width: 24ch;
 }
-
-code.xref.docutils.literal {
-    background-color: transparent;
-    padding: 0;
-    font-size: 0.9em;
+.rst-content .home .intro p { font-size: 1.2rem; line-height: 1.5; max-width: 54ch; text-wrap: pretty; }
+.rst-content .action p { margin: 0; }
+.rst-content .action a { font-size: .925rem; font-weight: bold; display: inline-flex; align-items: center; min-height: 44px; }
+.rst-content a.reference, .rst-content a.reference:visited, .wy-breadcrumbs a, .rst-content a.headerlink { color: var(--accent); }
+.rst-content a.reference { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .06em; }
+.rst-content a.reference:hover { text-decoration-thickness: .12em; }
+.rst-content .paths dl { display: grid; grid-template-columns: 42% 1fr; border-top: 1px solid var(--line); }
+.rst-content .paths :is(dt,dd) { margin: 0; padding: .7rem 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.rst-content .paths dt { padding-right: 1rem; }
+.rst-content .paths dd p { margin: 0; color: var(--muted); }
+.rst-content :is(pre,code) { font-family: ui-monospace,Consolas,monospace; }
+.rst-content div[class*="highlight-"], .rst-content .highlight, .rst-content code.literal {
+  background: var(--tint); border-color: var(--line);
 }
-
-a:hover, div.sphinxsidebar a:hover, a.reference:hover, a.reference.internal:hover code {
-    color: #0b81d5;
-    border-bottom: 1px solid #0b81d5;
+.rst-content div[class*="highlight-"] { border-radius: 6px; }
+.rst-content div[class*="highlight-"] div.highlight pre { padding: .85rem 1rem; font-size: .875rem; line-height: 1.6; }
+.rst-content div.first-command.highlight-bash div.highlight pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rst-content code.literal { color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+.rst-content .wy-table-responsive { border: 1px solid var(--line); border-radius: 6px; }
+.rst-content .wy-table-responsive table { margin: 0; border: 0; }
+.rst-content .note { background: var(--tint); }
+.rst-content .note .admonition-title { background: var(--accent); max-width: none; }
+.rst-content div.math { padding: .25rem 0; font-size: 1.125rem; overflow-x: auto; margin: 1rem 0 1.5rem; }
+@media (max-width: 900px) { .wy-nav-content { padding-inline: 2rem; } }
+@media (max-width: 768px) {
+  .wy-nav-content { padding: 1.25rem 1.625rem 2rem; }
+  .wy-nav-content-wrap.shift { left: min(300px, calc(100vw - 64px)); }
+  .wy-nav-side.shift, .wy-nav-side .wy-side-nav-search { width: min(300px, calc(100vw - 64px)); }
+  .wy-nav-side .wy-menu { max-width: calc(100vw - 64px); }
+  .rst-content h1 { font-size: 2rem; }
 }
-
-a code.literal {
-    color: #c77c11;
-    border: none;
+@media (max-width: 540px) {
+  .rst-content .paths dl { display: block; }
+  .rst-content .paths dt { border: 0; padding-bottom: 0; }
+  .rst-content .paths dd { padding-top: .22rem; }
+  .rst-content div.math { font-size: 1rem; }
+  .rst-content .term-counts :is(th,td) { padding: .5em; }
 }
-
-.highlight pre span {
-    line-height: 1.5em;
-}
-
-.field-body {
-    width: 100%;
-}
-
-.field-body cite {
-    font-style: normal;
-    font-weight: bold;
-}
-
-/* Hide theme's default logo section */
-.logo a {
-    display: none;
-}
-
-#logo {
-    width: 100%;
-}
-
-#logo a,
-#logo a:hover {
-    border-bottom: none;
-}
-
-#logo img {
-    margin: 0;
-    padding: 0;
-    padding-top: 20px;
-}
-
-#gh-buttons {
-    margin-top: 2em;
-    text-align: center;
-}
-
-#dev-warning {
-    background-color: #ffe;
-    border: 1px solid #ccc;
-    padding: 10px;
-    margin-bottom: 1em;
- }
-
-div.warning {
-    background-color: #ffe;
-    border: 1px solid #ccc;
-}
-
-div.note, div.admonition {
-    background-color: inherit;
-}
-
-div.body h1,
-div.body h2,
-div.body h3,
-div.body h4,
-div.body h5,
-div.body h6,
-div.sphinxsidebar h3 {
-    font-family: "Roboto Slab", Georgia, serif;
-    font-weight: bold;
-    color: #444;
-}
-
-div.sphinxsidebar h3 {
-    margin: 1.5em 0 0 0;
-}
-
-div.sphinxsidebar h4 {
-    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
-}
-
-div.sphinxsidebarwrapper {
-    padding-top: 0;
-}
-
-div.admonition p.admonition-title {
-   display: block;
-   line-height: 1.4em;
-   font-family: Lato, "Helvetica Neue", Arial, sans-serif;
-}
-
-pre {
-    background-color: #EEE;
-    color: #333;
-    padding: 1.25em 30px;
-}
-
-.highlight pre .p, .highlight pre .o {
-    color: #333;
-}
-
-/* Fix notes not aligning with the left side of the property text. */
-dd .highlight pre, dd div.admonition {
-    margin-left: -29px;
-    padding-left: 29px;
-}
-
-.highlight pre {
-    font-size: smaller;
-}
-
-.highlight .nt {
-    color: #4B77BE;
-}
-
-.highlight .s2 {
-    color: #0b81d5;
-}
-
-/* Fix drifting to the left in some parameters lists. */
-li .highlight pre {
-    float: right;
-}
-
-
-div.admonition {
-    padding-bottom: 15px;
-}
-
-div input[type="text"] {
-    padding: 5px;
-    margin: 0 0 0.5em 0;
-    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
-}
-
-div input[type="submit"] {
-    font-size: 14px;
-    width: 72px;
-    height: 27px;
-    font-weight: 600;
-    font-family: Lato, "Helvetica Neue", Arial, sans-serif;
-
-    border: 1px solid #d5d5d5;
-    border-radius: 3px;
-    padding: 0 10px;
-
-    color: #333;
-    background-color: #eee;
-    background-image: linear-gradient(to bottom,#fcfcfc,#eee);
-}
-
-div input[type="submit"]:hover {
-    background-color: #ddd;
-    background-image: linear-gradient(to bottom,#eee,#ddd);
-    border-color: #ccc;
-}
-
-div input[type="submit"]:active, #searchbox input[type="submit"]:active {
-    background-color: #dcdcdc;
-    background-image: none;
-    border-color: #b5b5b5;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,.15);
-}
-
-div input[type="submit"]:focus {
-    outline: none;
-}
-
-input[type=text]:focus {
-    outline: 1px solid #999;
-}
-
-/* Togglable code blocks */
-.toggle .header {
-    clear: both;
-    cursor: pointer;
-    display: inline-block;
-    padding: 0.35em 1.2em;
-    border: 0.1em solid black;
-    border-radius: 0.125em;
-}
-
-.toggle .header:hover {
-    background: #eee;
-}
-
-.toggle .header:after {
-    content: " ▶";
-}
-
-.toggle .header.open:after {
-    content: " ▼";
-}
-
-/* The equations are local MathML. Keep full-height fractions clear of prose. */
-.rst-content div.math {
-    margin: 1rem 0 1.5rem;
-    padding: 0.25rem 0;
-    font-size: 1.125rem;
-    overflow-x: auto;
-}
-
-@media screen and (max-width: 480px) {
-    .rst-content div.math {
-        font-size: 1rem;
-    }
-
-    .rst-content .term-counts th,
-    .rst-content .term-counts td {
-        padding: 0.5em;
-    }
+@media (max-width: 768px) {
+  .rst-content dl.py dt.sig, .rst-content dl.py dt.sig * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
 }

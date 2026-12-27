@@ -10,7 +10,7 @@
 
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=daa968c9" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bda08cc0" />
 
   
     <link rel="canonical" href="https://jlsteenwyk.com/gokit/frequently_asked_questions/" />
@@ -27,15 +27,23 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Migrating from 0.1" href="../migration.html" />
+    <link rel="next" title="How to cite gokit" href="../citation.html" />
     <link rel="prev" title="Python API" href="../api.html" />
  
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
 <link rel="help" type="text/plain" href="../llms.txt" title="gokit documentation index">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/fonts/source-serif-4-latin-600-normal.woff2">
+<link rel="help" type="text/plain" href="../llms-full.txt" title="Full gokit manual">
 
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Gene Ontology enrichment FAQ — gokit">
+<meta name="twitter:description" content="Choose a background population for GO enrichment, check annotation coverage, interpret zero hits and troubleshoot differences between tools.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png">
+<meta name="twitter:image:alt" content="gokit plot summarizing enriched and depleted Gene Ontology terms across studies">
 
-<meta name="description" content="Which test does gokit use, which association files can it read and which multiple testing corrections does it offer? Find answers and install help.">
-<meta property="og:description" content="Which test does gokit use, which association files can it read and which multiple testing corrections does it offer? Find answers and install help.">
+<meta name="description" content="Choose a background population for GO enrichment, check annotation coverage, interpret zero hits and troubleshoot differences between tools.">
+<meta property="og:description" content="Choose a background population for GO enrichment, check annotation coverage, interpret zero hits and troubleshoot differences between tools.">
 
 <meta property="og:title" content="Gene Ontology enrichment FAQ — gokit">
 <meta property="og:site_name" content="gokit">
@@ -47,7 +55,7 @@
 
 <meta name="twitter:card" content="summary">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "description": "Which test does gokit use, which association files can it read and which multiple testing corrections does it offer? Find answers and install help.", "headline": "Gene Ontology enrichment FAQ \u2014 gokit", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "url": "https://jlsteenwyk.com/gokit/frequently_asked_questions/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "about": {"@id": "https://jlsteenwyk.com/gokit/#software", "name": "gokit", "url": "https://jlsteenwyk.com/gokit/"}, "author": {"@type": "Person", "name": "Jacob L. Steenwyk", "sameAs": "https://orcid.org/0000-0002-8436-595X", "url": "https://jlsteenwyk.com/"}, "description": "Choose a background population for GO enrichment, check annotation coverage, interpret zero hits and troubleshoot differences between tools.", "headline": "Gene Ontology enrichment FAQ \u2014 gokit", "image": "https://jlsteenwyk.com/gokit/_static/img/figures/tutorial_heatmap.png", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "gokit documentation", "url": "https://jlsteenwyk.com/gokit/"}, "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "gokit tests whether a study list has more or fewer genes assigned to a\nGene Ontology term than expected under uniform sampling from the supplied\npopulation. Version 0.2.0 uses a two-sided Fisher test and Benjamini\u2013Hochberg\nadjustment by default. Each study has its own family of tests, including\nterms present in the population with zero study hits. See What is tested."}, "name": "What does gokit test?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Supply a gene list, an eligible background population, a gene-to-GO\nassociation file and an ontology in OBO format. gokit reads GAF, GPAD,\ngene2go and ID-to-GO mappings. Run gokit validate with the same inputs\nto check identifier overlap before testing. See the\ncommand reference for format details."}, "name": "Which files do I need for GO enrichment?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Include the genes that could have entered the study list. For example,\nif a screen tested only expressed genes, use the genes that passed the\nexpression filter. Adding untested genes can change the expected count\nand which terms enter correction. The tutorial\nshows why eligible genes without annotations stay in the denominator."}, "name": "How should I choose a background population?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Compare the IDs in the population, study and mapping files literally.\nCheck the database, taxon, feature level, prefixes and leading zeros.\nGPAD 2 uses qualified object IDs, while GAF defaults to local IDs.\nChoose an explicit --assoc-format or --assoc-id if needed.\nLook at gokit validate --json for normalization losses, malformed\nrows, excluded annotations, coverage and obsolete IDs. Avoid deleting\nunannotated genes just to increase significance."}, "name": "Why are few or no genes annotated?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "A truncated export can reference terms outside its subset. Download\na matching GO basic file, check the release metadata, and review the\nselected edges. A hand-edited graph may contain a cycle. A cache is\nkeyed by source content and relationship policy. An unreadable cache\ncan be discarded and rebuilt in a writable --cache-dir."}, "name": "Why do I see a missing-parent or cycle error?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Inspect the full table and effective family size. A small study may\nhave little power. A directional plot or semantic output may be skipped\nwhen there are no selected terms. Keep the original threshold and explain\nthe finding. If you explore a different cutoff, label it exploratory.\nUse the manifest\u2019s output list to distinguish the current artifacts\nfrom files left by a previous run."}, "name": "What if no rows are selected?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "If a term is common in the eligible population, observing none can be\nunexpected under random sampling. Two-sided and lower-tail tests can\ndetect this. The direction is relative to the supplied population,\nwithout implying evolutionary loss or transcriptional repression."}, "name": "How can the study have zero hits and a small p-value?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Start with one term. Compare the four cells, mapping vocabulary, evidence\nexclusions, graph release and propagation. Then compare the exact\nalternative, number of tests, correction and threshold. A count difference\ncannot be repaired by changing a p-value adjustment. A displayed 0.05 can\nlie just above or below the cutoff. See Migrating from 0.1."}, "name": "Why do two tools disagree?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Plot filters affect presentation. --namespace at enrichment time\nchanges which tests enter adjustment. --semantic-namespace and\n--semantic-min-padjsig select rows for similarity after adjustment.\nFor a study heatmap give the full batch table to gokit plot and keep\n--direction both. All selected rows can still have the same sign.\nA term selected in one study and unselected in another does not prove\na difference between the studies."}, "name": "Why did a comparison change when I filtered the plot?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "First confirm the manifest belongs to the output and all paths are still\nvalid relative to it. Reload the original files including the original\nbatch list. A changed newline can change the checksum. Preserve changed\ndata separately and create a fresh run for those inputs. Use\n--no-replay only for a verified table without evidence reconstruction."}, "name": "What does a replay error mean?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Reuse a cache on local disk. Use a batch for a shared background. Omit\ngene lists unless needed and use replay for individual terms. For large\nsimilarity analyses, choose an aspect and threshold before comparing\nterm pairs. A warm cache still parses associations and counts genes.\nThe size and structure of the graph influence whether it saves time."}, "name": "How do I reduce runtime and memory?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "On a connected machine with matching Python and platform, prepare a\nwheel directory with python -m pip wheel . --wheel-dir wheelhouse.\nTransfer it, the example files and the exact input data. Install with\npython -m pip install --no-index --find-links wheelhouse gokit\nin an empty environment. Use python -m gokit --version to confirm\nthe active interpreter and package."}, "name": "How do I install on a machine without network access?"}], "url": "https://jlsteenwyk.com/gokit/frequently_asked_questions/"}</script>
 
 
 </head>
@@ -57,12 +65,13 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
+<a class="wordmark" href="../index.html" aria-label="gokit documentation home">
+  <svg viewBox="0 0 40 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6">
+    <path d="M20 7L7 23l13 16 13-16L20 7v32"/>
+    <g fill="currentColor"><circle cx="20" cy="7" r="4"/><circle cx="7" cy="23" r="4"/><circle cx="33" cy="23" r="4"/></g>
+    <circle cx="20" cy="39" r="5" fill="white"/>
+  </svg>gokit</a>
 
-          
-          
-          <a href="../index.html" class="icon icon-home">
-            gokit
-          </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -70,14 +79,25 @@
     <input type="hidden" name="area" value="default" />
   </form>
 </div>
+
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Analysis</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">An enrichment analysis you can check</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../methods.html">What is tested</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Command and file reference</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial.html">Installation and first analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../migration.html">Migration from 0.1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Commands and input files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../methods.html">Statistical methods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../api.html">Python API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">FAQ and troubleshooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-does-gokit-test">What does gokit test?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#which-files-do-i-need-for-go-enrichment">Which files do I need for GO enrichment?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-should-i-choose-a-background-population">How should I choose a background population?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#why-are-few-or-no-genes-annotated">Why are few or no genes annotated?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#why-do-i-see-a-missing-parent-or-cycle-error">Why do I see a missing-parent or cycle error?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#what-if-no-rows-are-selected">What if no rows are selected?</a></li>
@@ -92,10 +112,10 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Project</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../migration.html">Migrating from 0.1</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">How to cite gokit</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../about/index.html">About</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Related genomics tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Related software</a></li>
 </ul>
 
         </div>
@@ -103,8 +123,9 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">gokit</a>
+<button type="button" data-toggle="wy-nav-top" aria-label="Toggle documentation menu"><span class="fa fa-bars" aria-hidden="true"></span></button>
+<a href="../index.html">gokit</a>
+
       </nav>
 
       <div class="wy-nav-content">
@@ -119,10 +140,36 @@
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+
+
            <div itemprop="articleBody">
              
   <section id="faq-and-troubleshooting">
 <h1>FAQ and troubleshooting<a class="headerlink" href="#faq-and-troubleshooting" title="Link to this heading"></a></h1>
+<section id="what-does-gokit-test">
+<h2>What does gokit test?<a class="headerlink" href="#what-does-gokit-test" title="Link to this heading"></a></h2>
+<p>gokit tests whether a study list has more or fewer genes assigned to a
+Gene Ontology term than expected under uniform sampling from the supplied
+population. Version 0.2.0 uses a two-sided Fisher test and Benjamini–Hochberg
+adjustment by default. Each study has its own family of tests, including
+terms present in the population with zero study hits. See <a class="reference internal" href="../methods.html"><span class="doc">What is tested</span></a>.</p>
+</section>
+<section id="which-files-do-i-need-for-go-enrichment">
+<h2>Which files do I need for GO enrichment?<a class="headerlink" href="#which-files-do-i-need-for-go-enrichment" title="Link to this heading"></a></h2>
+<p>Supply a gene list, an eligible background population, a gene-to-GO
+association file and an ontology in OBO format. gokit reads GAF, GPAD,
+gene2go and ID-to-GO mappings. Run <code class="docutils literal notranslate"><span class="pre">gokit</span> <span class="pre">validate</span></code> with the same inputs
+to check identifier overlap before testing. See the
+<a class="reference internal" href="../advanced/index.html"><span class="doc">command reference</span></a> for format details.</p>
+</section>
+<section id="how-should-i-choose-a-background-population">
+<h2>How should I choose a background population?<a class="headerlink" href="#how-should-i-choose-a-background-population" title="Link to this heading"></a></h2>
+<p>Include the genes that could have entered the study list. For example,
+if a screen tested only expressed genes, use the genes that passed the
+expression filter. Adding untested genes can change the expected count
+and which terms enter correction. The <a class="reference internal" href="../tutorial.html"><span class="doc">tutorial</span></a>
+shows why eligible genes without annotations stay in the denominator.</p>
+</section>
 <section id="why-are-few-or-no-genes-annotated">
 <h2>Why are few or no genes annotated?<a class="headerlink" href="#why-are-few-or-no-genes-annotated" title="Link to this heading"></a></h2>
 <p>Compare the IDs in the population, study and mapping files literally.
@@ -205,9 +252,11 @@ the active interpreter and package.</p>
 
            </div>
           </div>
+
+
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../api.html" class="btn btn-neutral float-left" title="Python API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../migration.html" class="btn btn-neutral float-right" title="Migrating from 0.1" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../citation.html" class="btn btn-neutral float-right" title="How to cite gokit" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

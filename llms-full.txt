@@ -1,0 +1,1234 @@
+# gokit 0.2.0
+
+https://jlsteenwyk.com/gokit/
+
+## Test gene lists for GO enrichment
+
+Use gokit to find enriched or depleted Gene Ontology (GO) terms,
+compare gene lists and trace each result to the genes behind it.
+
+Browse commands (https://jlsteenwyk.com/gokit/advanced/index.html)
+
+## First analysis
+
+Install gokit 0.2.0 from PyPI (https://pypi.org/project/gokit/0.2.0/)
+with Python 3.10 or newer. Download the example files (ZIP) (https://jlsteenwyk.com/gokit/gokit-example.zip),
+extract them and run these Bash commands in the folder containing examples/.
+
+```bash
+python -m pip install gokit==0.2.0
+cd examples/mini
+gokit enrich --study a.txt --population population.txt \
+  --assoc positive.tsv --obo toy.obo --out result
+```
+
+Open result.tsv. All eight study genes support the fictional assembly term
+(GO:9900001). Only eight of the 40 background genes support it, so the
+expected count is 1.6 and the fold enrichment is 5.
+Follow the tutorial (https://jlsteenwyk.com/gokit/tutorial.html) to inspect the evidence.
+
+## Explore the docs
+
+Prepare your files (https://jlsteenwyk.com/gokit/advanced/index.html)
+
+Match gene identifiers, annotations and an OBO graph.
+
+Interpret a result (https://jlsteenwyk.com/gokit/methods.html)
+
+Understand the background, Fisher’s exact test and adjusted probabilities.
+
+Compare gene lists (https://jlsteenwyk.com/gokit/tutorial.html)
+
+Run a batch, inspect a heatmap and replay one term.
+
+Use the Python API (https://jlsteenwyk.com/gokit/api.html)
+
+Reuse a population across studies in Python.
+
+Troubleshoot a run (https://jlsteenwyk.com/gokit/frequently_asked_questions/index.html)
+
+Investigate missing annotations, zero hits and replay errors.
+
+Cite gokit (https://jlsteenwyk.com/gokit/citation.html)
+
+Find the software release, methods preprint and study data.
+
+## Compare studies
+
+The batch tutorial (https://jlsteenwyk.com/gokit/tutorial.html) uses three fictional gene lists.
+Transport is enriched in all three. Disassembly is depleted only in set A.
+
+Arrows show direction. Shading shows the negative base-ten logarithm
+of the adjusted p-value. Dots mark tested rows that were not selected.
+
+Upgrading from 0.1? The default Fisher test changed in 0.2.0.
+Read the migration guide (https://jlsteenwyk.com/gokit/migration.html) before comparing runs.
+
+https://jlsteenwyk.com/gokit/tutorial.html
+
+## An enrichment analysis you can check
+
+The files in examples/mini/ use fictional genes, names and GO identifiers.
+The exercise tests whether eight selected genes are enriched for an
+assembly process. It also shows why selection, annotation and statistical
+evidence should be inspected separately.
+
+## 1. Install gokit
+
+Download the example files (ZIP) (https://jlsteenwyk.com/gokit/gokit-example.zip) or use the
+v0.2.0 source tree (https://github.com/JLSteenwyk/gokit/tree/v0.2.0).
+Open a terminal in the folder containing examples/ and create an
+isolated environment with Python 3.10 or newer.
+The commands below use Bash. Windows users can run the demonstration
+in WSL or activate the virtual environment in PowerShell using
+.venv\Scripts\Activate.ps1 and replace shell variables with file paths.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install gokit==0.2.0
+gokit --version
+```
+
+The installed version should be 0.2.0. Use python -m pip install 'gokit[io]==0.2.0'
+if you need Parquet. For a single executable walkthrough use
+bash examples/mini/run.sh. The detailed steps below use a separate
+output directory so you can compare them.
+
+## 2. Check who could have entered the study
+
+The population contains 40 genes. The associations file maps 38 of them
+to one or more terms. The two with no annotation remain eligible. In a real
+experiment define eligibility before looking at GO results, for example by
+assay coverage or a prespecified expression filter. Extra unmeasured genes
+can change both the expected count and the tested family.
+
+```bash
+d=examples/mini
+out=benchmark_results/walkthrough
+mkdir -p "$out"
+common=(--population "$d/population.txt" --assoc "$d/positive.tsv"
+        --obo "$d/toy.obo" --relationships is_a,part_of
+        --cache-dir "$out/cache")
+gokit validate --studies "$d/studies.tsv" "${common[@]}" --json
+```
+
+Expect 40 effective IDs, 38 annotated, seven eligible terms, one resolved
+alternative identifier and no out-of-population study genes. Check the
+same fields on real data, especially for an unexpectedly low mapping
+rate. The option --strict turns warnings into errors. An enrichment
+dry run writes a manifest without testing.
+
+## 3. Test a single list
+
+```bash
+gokit enrich --study "$d/a.txt" "${common[@]}" --out "$out/a"
+head "$out/a.tsv"
+gokit explain --run "$out/a" --go-id GO:9900001
+```
+
+Eight of eight study genes support assembly. In the full population
+eight of 40 have this term, so the expected count is 1.6 and the fold
+enrichment is 5. The table has rows for the study and the remaining
+population and columns for presence and absence of the term.
+
+Group | With term | Without term
+
+Study | 8 | 0
+
+Remainder | 0 | 32
+
+The two-sided p-value is about 1.30 × 10⁻⁸. The adjusted value is
+4.55 × 10⁻⁸ over seven tests. Gene g01 has the broad annotation
+directly and also carries a child term through an alternate ID. The
+other seven genes reach assembly only through is_a. Each gene counts
+once. In contrast, zero study genes have disassembly (GO:9900003),
+which occurs in 30 of 40 population genes. Its significant depletion
+would be missed by discarding terms with no study hits.
+
+## 4. Compare studies
+
+Each line of studies.tsv contains an ID, a tab and a path relative
+to the list. The file has no header. The common population and ontology
+make the rows comparable. Each study has a separate adjustment.
+
+```text
+set_a	a.txt
+set_b	b.txt
+mixed	mixed.txt
+
+```
+
+```bash
+gokit enrich --studies "$d/studies.tsv" "${common[@]}" \
+  --out "$out/batch" --compare-terms --group-identical \
+  --compare-semantic --semantic-min-padjsig 0.05 --cluster-studies
+cat "$out/batch/term_comparison.tsv"
+cat "$out/batch/semantic_pair_summary.tsv"
+cat "$out/batch/study_clusters.tsv"
+gokit report --run "$out/batch"
+```
+
+Transport (GO:9900005) is overrepresented in all three studies.
+Surface patch is shared by set B and the mixed set. A dot means the
+term was tested but unselected. NA means no test was available.
+
+After propagation, assembly and scaffold assembly have identical
+population members. term_groups.tsv chooses scaffold assembly as
+the representative because it has more ancestors. Both rows remain
+among the 21 tests across the three families.
+
+The overrepresented profiles of set A and set B share one of five
+terms in their expanded union, giving Jaccard similarity 0.20.
+Set B and the mixed study have identical expanded sets despite
+having different raw selections. See What is tested (https://jlsteenwyk.com/gokit/methods.html).
+
+Read the leaf indices in study_clusters.tsv. Mixed (0) and set B (2)
+merge at zero dissimilarity. Their group (3) joins set A (1) at 0.8.
+If a study has no selected terms, look for excluded_empty.
+
+Differences in significant terms can result from unequal sample sizes
+or sampling error. To establish a difference, fit a model or use a
+test designed for the comparison and the dependence between lists.
+
+## 5. Plot and replay
+
+```bash
+gokit plot --input "$out/batch/all_studies.tsv" \
+  --kind study-heatmap --out "$out/studies.pdf"
+gokit plot --input "$out/batch/all_studies.tsv" \
+  --kind term-bar --study-id set_a --out "$out/a.svg"
+gokit plot --input "$out/batch/semantic_similarity.tsv" \
+  --kind semantic-network --min-similarity 0.1 --out "$out/network.png"
+gokit explain --run "$out/batch" --study-id set_a \
+  --go-id GO:9900001 --json > "$out/evidence.json"
+```
+
+The JSON should say "verification": "replayed". Read gene_sources
+and paths together. An empty path denotes a direct association.
+A path is one shortest witness for a source term. Other valid paths
+may exist. The original annotations are needed to inspect references
+and evidence codes.
+
+## 6. Save the run
+
+Keep the inputs, each listed study, the ontology, the output directory,
+the adjacent batch.manifest.json and the software revision. Preserve
+their relative locations. Record the source GO DOI and association release
+with --go-doi and --association-version when available. A table-only
+check with --no-replay is labeled output-only. The default replay
+also rebuilds the selected study’s statistical results.
+
+For an application to measured fly expression and plant and yeast gene
+sets, follow benchmarks/DATA.md in the checkout.
+
+https://jlsteenwyk.com/gokit/methods.html
+
+## What is tested
+
+## Sampling frame and table
+
+Let N be the number of distinct eligible population IDs after
+normalization, n the number of distinct study IDs in that population,
+K the number of population genes assigned a term, and x
+its study count. A gene counts at most once for a given term, even when
+there are several evidence codes, paths or direct annotations. Genes lacking
+any annotations contribute to N and possibly n.
+
+## Counts for one term
+
+Genes | With term | Without term
+
+Study | x | n-x
+
+Remainder | K-x | N-K-n+x
+
+The expected count under uniform sampling without replacement is
+nK/N. Fold enrichment is (x/n)/(K/N). Direction is
+over, under or equal according to the sign of Nx-nK.
+Under a prespecified one-sided test, nonsignificant rows may point
+the other way.
+
+Changing coverage, gene length, expression level or unequal detectability
+can make uniform selection implausible. Define eligibility before the
+study list and preserve that rule. Use an analysis that models selection
+probabilities if required. See the
+GO guide (https://geneontology.org/docs/go-enrichment-analysis/)
+and Young et al. (2010) (https://doi.org/10.1186/gb-2010-11-2-r14).
+
+## Fisher alternatives and precision
+
+For feasible integers from \max(0,n+K-N) to \min(n,K),
+the conditional mass is
+
+f(k) = \frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}.
+
+both or two-sided sums f(k) over outcomes with
+f(k)\leq f(x). This is the probability ordering used by
+SciPy (https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.stats.fisher_exact.html)
+and R (https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fisher.test.html).
+
+over sums the inclusive upper tail. under sums the inclusive lower
+tail. Specify a directional question before examining the observations.
+
+legacy selects a tail from the effect. legacy-over tests only
+positive study counts using an upper tail. Use these for historical
+comparisons. See Migrating from 0.1 (https://jlsteenwyk.com/gokit/migration.html).
+
+The implementation canonicalizes margins by exchanging rows or columns
+and transposing the table, reversing a one-sided alternative as needed.
+It uses integer weights with a common denominator. Consecutive weights
+satisfy
+
+w(k+1) = w(k)\frac{(K-k)(n-k)}{(k+1)(N-K-n+k+1)}.
+
+For two-sided inference, unimodality makes the strictly more probable
+outcomes a contiguous interval. The implementation sums that interval
+from the observed count toward and through the mode and subtracts its
+integer weight from the denominator. Equal weights remain in the
+p-value. For a one-sided alternative the shorter tail can be summed
+directly or subtracted. The final ratio is a binary64 float. A zero raw
+value indicates underflow, recorded in the run notes. Threshold decisions
+may differ at floating-point boundaries. Keep the original results and
+compare unrounded adjusted values.
+
+## Families and multiple testing
+
+A study tests all terms with at least one annotated population member in
+the selected namespace after propagation, including terms without study
+hits. With --namespace all, BP, MF and CC form one family per study.
+A run restricted to BP can yield different adjusted values from a plot
+filtered to BP after testing all aspects.
+
+For m sorted probabilities, Benjamini–Hochberg (BH) uses
+q_i=\min(1,\min_{j\ge i}mp_j/j). Benjamini–Yekutieli (BY)
+multiplies the untruncated terms by \sum_{j=1}^m 1/j.
+Bonferroni uses \min(1,mp_i) and Holm uses
+\min(1,\max_{j\le i}(m-j+1)p_j). The none option preserves
+raw values. Selection uses adjusted p less than or equal to --alpha.
+No correction across studies is implied.
+
+BH is justified under independence and certain positive dependence
+conditions. Overlapping GO annotations need not meet those assumptions.
+BY is more conservative and permits arbitrary dependence with valid
+marginal probabilities. Holm and Bonferroni address familywise error.
+See Benjamini and Hochberg (https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)
+and Benjamini and Yekutieli (https://doi.org/10.1214/aos/1013699998).
+
+## Ontology inheritance
+
+Use active primary IDs, resolving unambiguous alternate IDs. Obsolete
+and unknown terms are excluded. No automatic replaced_by decision
+is made. Propagation adds all reachable parents under the selected
+edges. The default is is_a. Request --relationships is_a,part_of
+to add part–whole inheritance. --relationships part_of alone follows
+only part–whole edges. Regulation and has_part are excluded. See the
+GO relationship reference (https://geneontology.org/docs/ontology-relations/).
+
+A shared ancestor counts once per gene. Missing active parents and cycles
+are errors. Cross-aspect edges are reported for inspection. The tool
+does not infer extra relations from logical definitions. A GO basic
+graph and a projected subset can differ. A GO Slim file does not
+automatically map annotations from a complete ontology.
+
+## Semantic comparisons
+
+The direction defaults to overrepresentation, or underrepresentation for
+an under test. The maximum adjusted p-value defaults to no cutoff.
+Use --semantic-min-padjsig 0.05 to select adjusted p at most 0.05.
+This threshold and the plot threshold can differ from --alpha.
+
+For term t let A(t) include the term itself and all its
+ancestors. Let E(S) be their union for a term set S.
+
+Jaccard is |E(S)\cap E(T)|/|E(S)\cup E(T)|.
+The pair summary also gives raw and expanded sizes. The following
+three measures score the original selected terms using their ancestors.
+
+Resnik uses natural-log information content I(t)=\log(N/K_t)
+with propagated population counts, even for direct-only enrichment.
+The score is the highest information content among common ancestors,
+or zero if there is none. It can exceed one. The root can have positive
+information content when some population members lack annotations to
+that aspect. See Resnik (1995) (https://ijcai.org/proceedings/1995/59).
+
+Lin divides twice the Resnik score by I(s)+I(t).
+For a zero denominator the score is one for identical terms and zero
+otherwise. Distinct terms can score one when their information content
+equals that of a common ancestor.
+See Lin (1998) (https://mlanthology.org/icml/1998/lin1998icml-information/).
+
+Wang assigns each term a contribution of one to itself. An ancestor’s
+contribution v_t(a) is the largest product of edge weights along
+a path from t, with 0.8 for is_a and 0.6 for part_of.
+The numerator is the sum of both contributions over common ancestors.
+Divide by the sum of all contributions in the two profiles.
+See Wang et al. (https://doi.org/10.1093/bioinformatics/btm087).
+
+For a termwise score s use pooled row and column maxima
+
+\frac{\sum_{a\in S}\max_{b\in T} s(a,b)
+    + \sum_{b\in T}\max_{a\in S} s(a,b)}{|S|+|T|}.
+
+This weights each selected term equally. Tied matches choose the first
+lexical target, with self-pairs used for identical sets. --semantic-top-k
+limits displayed matches, leaving the score intact. Jaccard has no
+termwise best matches. Any comparison involving an empty set scores zero,
+including an empty diagonal. If every set is empty, analysis writes the
+enrichment results and skips the similarity files.
+
+## Interpretation and cost
+
+The comparison table flags selections in one, several or all studies,
+preserving direction. Grouping uses exact equality of population member
+sets within an aspect and picks a representative with the most ancestors,
+then the lowest GO ID. This display rule makes no assertion of semantic
+equivalence. Every original term remains in the correction and mapping.
+
+The algorithms are single-process. The graph cache stores ancestor sets.
+Dense graphs and wide hypergeometric supports require more time or memory.
+A termwise comparison of sets of sizes u and v may require
+uv scores. Limit the semantic input lists intentionally. Item lists
+can dominate storage. The default tables omit them and replay computes
+supporting evidence on request.
+
+## Clustering study profiles
+
+Use --cluster-studies with --compare-semantic to write
+study_clusters.tsv. Specify the subset of terms, direction and
+maximum adjusted probability before interpreting the tree.
+Jaccard, Lin and Wang similarities support dissimilarity
+d(i,j)=1-s(i,j). Resnik can exceed one and is excluded.
+Empty profiles provide no evidence of similarity. They are listed
+separately, with status excluded_empty and no node index.
+
+The tree uses average linkage. If A and B merge,
+the dissimilarity of their union to a third group C is
+
+d(A\cup B,C) =
+\frac{|A|\,d(A,C) + |B|\,d(B,C)}{|A|+|B|}.
+
+Each pair of original studies therefore contributes equal weight.
+At each step choose the smallest dissimilarity. Equal distances use
+the two groups’ smallest study IDs in lexical order. Tied merges can
+appear in another order in other software. This procedure defines a
+descriptive hierarchy. The heights are dissimilarities and convey
+no uncertainty or significance. A tree with identical profiles may
+have zero-height merges.
+
+Read the leaf rows first. Node numbers start at zero in lexical
+study order. Each subsequent merge row points to two existing
+nodes and reports the average dissimilarity and combined study count.
+The last merge spans the nonempty profiles. With fewer than two such
+profiles, no merge is possible. The table uses the full precision of
+the saved similarity matrix, including when a legacy test is requested.
+The priority queue needs quadratic storage and at most
+O(n^2\log n) time for n studies after computing
+similarities. See the
+SciPy average-linkage specification (https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.cluster.hierarchy.linkage.html)
+for a comparator.
+
+https://jlsteenwyk.com/gokit/api.html
+
+## Python API
+
+The CLI writes manifests and verifies original sources. The in-process API
+below is useful for repeated analyses with a fixed sampling frame. Preserve
+input versions and parameters yourself when using it directly.
+
+```python
+from pathlib import Path
+from gokit.core.inputs import InputSettings, prepare_inputs
+
+d = Path("examples/mini")
+run = prepare_inputs(
+    {"population": d / "population.txt",
+     "association": d / "positive.tsv",
+     "obo": d / "toy.obo",
+     "study:a": d / "a.txt",
+     "study:b": d / "b.txt"},
+    InputSettings(relationships=("is_a", "part_of")),
+    cache_dir=Path("benchmark_results/api-cache"),
+)
+for name, genes in run.studies.items():
+    rows = run.runner.run_study(
+        study_genes=genes, namespace_filter="all",
+        test_direction="both", method="fdr_bh", store_items=True,
+    )
+    assert len(rows) == 7
+    print(name, rows[0].go_id, rows[0].p_adjusted)
+```
+
+## Preparation
+
+Use a mapping containing population, association, obo, and
+study for a single study or study:<id> keys for a batch.
+Inspect run.diagnostics, run.direct and run.graph.
+Treat the prepared mapping and gene sets as read-only. Rebuild if the
+background, relations or associations change.
+
+class gokit.core.inputs.InputSettings(assoc_format: 'str' = 'auto', assoc_id: 'str' = 'default', id_type: 'str' = 'auto', namespace: 'str' = 'all', relationships: 'tuple[str, ...]' = ('is_a',), propagate: 'bool' = True, include_evidence: 'tuple[str, ...]' = (), exclude_evidence: 'tuple[str, ...]' = (), strict: 'bool' = False)
+
+gokit.core.inputs.prepare_inputs(files: dict[str, Path], settings: InputSettings, cache_dir: Path | None = None) -> PreparedRun
+
+Use supplied population members as denominators, even those without an annotation.
+
+## Inference
+
+The low-level runner uses exactly the supplied mapping. It performs no
+additional propagation or alias resolution. It intersects a study with
+the supplied population. An empty intersection raises ValueError.
+
+class gokit.core.enrichment.OraRunner(*, population_genes: set[str], gene_to_go: dict[str, set[str]], go_to_namespace: dict[str, str])
+
+Reusable ORA runner that caches population term counts.
+
+run_study(*, study_genes: set[str], namespace_filter: str, method: str = 'fdr_bh', test_direction: str = 'both', store_items: bool = False) -> list[EnrichmentResult]
+
+gokit.core.enrichment.run_ora(*, study_genes: set[str], population_genes: set[str], gene_to_go: dict[str, set[str]], go_to_namespace: dict[str, str], namespace_filter: str, method: str = 'fdr_bh', test_direction: str = 'both', store_items: bool = False) -> list[EnrichmentResult]
+
+Convenience wrapper for one-off runs.
+
+Pass integer counts, including NumPy integer scalars. Keep original
+probabilities at full precision before adjusting them. Rounding or using
+reduced-precision input can change decisions near an inclusive cutoff.
+
+gokit.core.stats.fisher_probability(*, pop_n: int, pop_count: int, study_n: int, study_count: int, alternative: str) -> float
+
+Fixed-margin Fisher test with inclusive tails and probability ordering.
+
+Counts must implement the integer index protocol. Convert them to Python
+integers before any arithmetic to avoid overflow with fixed-width types.
+
+gokit.core.stats.adjust_pvalues(pvalues: list[float], method: str) -> list[float]
+
+Adjust finite probabilities using binary64 arithmetic.
+
+Conversion precedes multiplication so fixed-width scalars cannot narrow
+intermediate products. Input precision already lost cannot be recovered.
+
+## Comparisons
+
+Input terms are the selected original terms for each study. For information
+content measures pass propagated counts, even when the enrichment used
+direct annotations. Supply typed parents and the subset of part_of edges
+for Wang similarity.
+
+class gokit.core.semantic.StudyTermSet(study_id: 'str', go_ids: 'set[str]')
+
+gokit.core.semantic.pairwise_semantic_similarity(studies: list[StudyTermSet], go_to_ancestors: dict[str, set[str]], *, metric: str = 'jaccard', go_to_pop_count: dict[str, int] | None = None, pop_n: int | None = None, go_to_parents: dict[str, set[str]] | None = None, part_of: dict[str, set[str]] | None = None, top_k: int = 5) -> tuple[dict[tuple[str, str], float], dict[tuple[str, str], list[tuple[str, str, float]]]]
+
+Ancestor Jaccard or best-match aggregation of the actual input terms.
+
+class gokit.core.clustering.Merge(left: int, right: int, distance: float, size: int)
+
+One internal node. Children refer to leaf or earlier merge indices.
+
+gokit.core.clustering.average_linkage(study_ids: Sequence[str], similarities: Mapping[tuple[str, str], float]) -> tuple[list[str], list[Merge]]
+
+Return sorted leaves and a merge history from a symmetric, bounded matrix.
+
+Supply only studies with nonempty term sets and unit self-similarity.
+Each merge minimizes average pairwise dissimilarity (one minus similarity).
+Ties use the smallest original study ID in each cluster. For n sorted
+leaves numbered 0 through n-1, merge i creates node n+i.
+
+https://jlsteenwyk.com/gokit/migration.html
+
+## Migrating from 0.1
+
+Preserve the old results, inputs, environment and command. Record the
+installed distribution version with python -m pip show gokit. The
+audited 0.1.7 distribution wrote 0.1.5 into manifests. Use the package
+record or a source revision to disambiguate old runs.
+
+## Default inference has changed
+
+With 6 annotated genes among 12, a study of 4 can contain 0 to 4 hits.
+The numbers of subsets with each possible count are 15, 120, 225, 120
+and 15. With four hits, the old choice of an upper tail was 15/495,
+about 0.030303. The probability-ordered two-sided test includes both
+extremes and gives 30/495, about 0.060606. At 0.05, a post hoc choice
+would reject 30 of 495 equally likely subsets under this null.
+
+Old setting | New analysis | Historical comparison
+
+both (default) | both or two-sided, fixed probability ordering | legacy, observed-direction tail
+
+over | over, all population terms | legacy-over, only terms hit in the study
+
+under | under, all population terms | Same tail. The direction label now describes the observed effect.
+
+One-sided alternatives require a prespecified question. Recalculate
+each complete family from the original data. Do not double a historical
+one-sided p-value to reconstruct two-sided significance. Legacy modes
+retain six-significant-digit TSV formatting. The annotation corrections
+still apply, so exact replication of older errors may require the
+old release itself.
+
+## Other changes that can affect conclusions
+
+GAF, GPAD and gene2go negations are excluded. GPAD 2 uses a qualified
+first-column ID. Choose --assoc-id local for a local population
+only after checking identifier collisions.
+
+Alternative IDs resolve to active primaries. Unknown and obsolete
+assignments are excluded and reported. --relationships now controls
+the graph used in both counting and similarity. Regenerate caches.
+
+Invalid and disjoint studies fail. Study paths resolve relative to the
+list. Conflicting current-directory paths must be made unambiguous.
+
+Overlap Jaccard expands the selected terms. Resnik, Lin and Wang compare
+original terms with pooled best matches. Empty comparisons score zero.
+Information content always uses propagated population frequencies.
+Set --semantic-min-padjsig deliberately.
+
+Use new output prefixes. Modern TSV retains unrounded values, and
+equal frequencies have their own label. Store the schema 2 manifest
+with all inputs. Older JSONL results support standalone inspection
+only. Old metadata do not identify all inputs or permit verified replay.
+
+For a legacy script that took study, population and associations as
+positional arguments, name the files and ontology explicitly.
+
+```bash
+gokit enrich --study study.txt --population population.txt \
+  --assoc association.txt --assoc-format id2gos \
+  --obo go-basic.obo --out results/current
+```
+
+https://jlsteenwyk.com/gokit/citation.html
+
+## How to cite gokit
+
+For the analysis described here, cite Jacob L. Steenwyk, gokit, version
+0.2.0, GitHub release v0.2.0 (https://github.com/JLSteenwyk/gokit/releases/tag/v0.2.0).
+The citation file (https://github.com/JLSteenwyk/gokit/blob/v0.2.0/CITATION.cff)
+provides the author, ORCID, version and license.
+
+## Methods and supporting data
+
+Steenwyk JL. gokit: A reproducible command-line toolkit for Gene Ontology enrichment analysis and comparative functional profiling (https://github.com/JLSteenwyk/gokit/blob/v0.2.0/paper/manuscript.pdf).
+Methods preprint distributed with v0.2.0. It has not been peer reviewed.
+
+Supplementary methods and tables (https://github.com/JLSteenwyk/gokit/blob/v0.2.0/paper/supplementary/Supplementary_material.pdf)
+describe statistical validation, reference comparisons and performance measurements.
+
+Reproduction instructions (https://github.com/JLSteenwyk/gokit/tree/v0.2.0/paper)
+cover the environment, analysis scripts and figure generation.
+
+Data sources and transformations (https://github.com/JLSteenwyk/gokit/blob/v0.2.0/benchmarks/DATA.md)
+identify the fly, plant and yeast inputs.
+
+## What should I report?
+
+Report the installed version from gokit --version, the selection rule
+for the study and background, and the identifiers used to join the files.
+Cite the Gene Ontology Consortium (https://geneontology.org/docs/go-citation-policy/)
+and the annotation provider. Record the release and filters for each input.
+
+Specify the propagation edges, GO aspects, test alternative, correction
+method and threshold. Keep the run manifest with the original files so a
+collaborator can replay the result (https://jlsteenwyk.com/gokit/tutorial.html). See the
+statistical methods (https://jlsteenwyk.com/gokit/methods.html) for the definitions.
+
+## Which release was tested?
+
+The v0.2.0 tag (https://github.com/JLSteenwyk/gokit/tree/v0.2.0)
+points to ad4b2784dd267490e2107def67b69979da072f01.
+The PyPI distributions (https://pypi.org/project/gokit/0.2.0/#files)
+match the release checksums (https://github.com/JLSteenwyk/gokit/blob/v0.2.0/paper/results/release.json).
+The migration guide (https://jlsteenwyk.com/gokit/migration.html) explains the change in default inference.
+
+https://jlsteenwyk.com/gokit/advanced/
+
+## Command and file reference
+
+Run gokit --help or python -m gokit --help. The argument summaries
+below come from the installed source parser at documentation build time.
+The equivalent console aliases are gk_validate, gk_enrich,
+gk_explain, gk_plot, gk_report and gk_download.
+
+## Input files
+
+Use one identifier per non-comment line in UTF-8 population and study
+files. Empty lines and lines beginning with # are skipped. Use the same
+identifier system throughout. Duplicates collapse into sets. A study is
+intersected with the effective population. A disjoint study is an error.
+Every remaining gene belongs to its denominator whether or not annotated.
+
+Batch lists have one path per line or a unique study ID, tab, and path.
+There is no header. Missing IDs default to the filename stem. Keep IDs
+short and avoid path separators. Relative paths are resolved beside the
+list with a fallback to the working directory for old lists. If two
+different files would match, provide an absolute path.
+
+The automatic ID mode uses integers only when that increases overlap
+without dropping or merging population or association IDs. Use
+--id-type str to preserve significant leading zeros. Explicit
+--id-type int normalizes signed decimal strings and can merge IDs
+or remove nonnumeric IDs. Check the normalization losses in validation.
+
+## Association formats
+
+Plain text and gzip-compressed association files are supported. Set
+--assoc-format explicitly for ambiguous or headerless files. The reader
+checks the fields required for enrichment. It is not a full validator of
+every field in the upstream interchange specifications.
+
+Format | Identifier and GO field | Positive membership rule
+
+id2gos | First token and remaining GO IDs | Whitespace, comma or semicolon separation. No evidence or negation fields.
+
+GAF 2.x | Local ID in column 2, term in 5 | Exclude NOT in column 4. Evidence in 7.
+
+GPAD 1.x | Database and local ID in columns 1–2, term in 4 | Exclude NOT in column 3. Evidence in 6.
+
+GPAD 2.0 | Qualified object in column 1, term in 4 | Negation in 2 and relation in 3. Evidence in 6.
+
+NCBI gene2go | GeneID in column 2, term in 3 | Exclude NOT in qualifier column 5. Evidence in 4. Supply the correct taxon and population.
+
+Use --assoc-id local or --assoc-id qualified to override GAF/GPAD
+ID style. If a retained local population ID occurs under more than one
+database prefix, validation reports the number and up to five examples.
+Strict mode rejects this merge. Use matching qualified IDs in the study,
+population and associations to keep them separate, or first reconcile
+them using a curated mapping. For GAF, qualified means the literal database
+and object ID joined by one colon. For example, database MGI and
+object ID MGI:101757 give MGI:MGI:101757 in qualified mode and
+MGI:101757 in local mode. In GPAD 2.0 the first colon separates the
+database from the remainder. Check these strings against your lists.
+
+GO identifiers use
+GO: followed by seven digits. Repeat annotations or multiple references
+never multiply a gene’s contribution to one term.
+
+--include-evidence EXP,IDA restricts a GAF to those codes.
+--exclude-evidence IEA,ND removes both codes. GPAD normally uses ECO
+identifiers, which must be supplied literally. No evidence filtering is
+applied by default. Removing a negated record does not erase independent
+positive evidence for the same gene and term. An old split GPAD layout
+with the header !gpa-version: 2.0 is accepted with diagnostics. Prefer a
+correct source header.
+
+Source references include the GAF specification (https://geneontology.org/docs/go-annotation-file-gaf-format-2.2/),
+GPAD specification (https://geneontology.org/docs/gene-product-association-data-gpad-format/)
+and NCBI gene file descriptions (https://ftp.ncbi.nlm.nih.gov/gene/DATA/README).
+
+## validate
+
+Use --json for counts, detected schemas, resolved aliases, losses,
+malformed line numbers and warnings. Inspect coverage independently for
+the population and each study. Treat unexpected low coverage as a reason
+to investigate the input vocabulary.
+
+```text
+usage: gokit validate [-h] (--study STUDY | --studies STUDIES) --population
+                      POPULATION --assoc ASSOC
+                      [--assoc-format {auto,gaf,gpad,gene2go,id2gos}]
+                      [--assoc-id {default,local,qualified}]
+                      [--id-type {auto,str,int}]
+                      [--include-evidence INCLUDE_EVIDENCE]
+                      [--exclude-evidence EXCLUDE_EVIDENCE] [--obo OBO]
+                      [--namespace {all,BP,MF,CC}]
+                      [--relationships RELATIONSHIPS] [--cache-dir CACHE_DIR]
+                      [--no-propagate-counts] [--strict] [--json]
+
+options:
+  -h, --help            show this help message and exit
+  --study STUDY         One gene ID per line
+  --studies STUDIES     Batch list of paths with optional study ID and tab
+  --population POPULATION
+                        All eligible genes, one ID per line
+  --assoc ASSOC         Positive annotations, optionally gzip compressed
+  --assoc-format {auto,gaf,gpad,gene2go,id2gos}
+  --assoc-id {default,local,qualified}
+                        GAF and GPAD ID style. GPAD 2 defaults to qualified,
+                        other layouts to local.
+  --id-type {auto,str,int}
+  --include-evidence INCLUDE_EVIDENCE
+                        Comma-separated source codes to keep
+  --exclude-evidence EXCLUDE_EVIDENCE
+                        Comma-separated source codes to omit
+  --obo OBO             GO OBO ontology (default: go-basic.obo)
+  --namespace {all,BP,MF,CC}
+  --relationships RELATIONSHIPS
+                        Comma-separated GO edges: is_a (default), part_of
+  --cache-dir CACHE_DIR
+                        Parsed ontology cache
+  --no-propagate-counts
+                        Use only directly assigned terms in the enrichment
+                        table
+  --strict              Treat input warnings as errors
+  --json                Emit machine-readable diagnostics
+
+```
+
+## enrich
+
+Set --namespace to choose the family before testing. Inspect the
+statistical definitions (https://jlsteenwyk.com/gokit/methods.html) before choosing a direction.
+The procedure is deterministic. --seed is metadata for compatibility.
+Nonzero --fdr-resamples is rejected.
+
+```text
+usage: gokit enrich [-h] (--study STUDY | --studies STUDIES) --population
+                    POPULATION --assoc ASSOC
+                    [--assoc-format {auto,gaf,gpad,gene2go,id2gos}]
+                    [--assoc-id {default,local,qualified}]
+                    [--id-type {auto,str,int}]
+                    [--include-evidence INCLUDE_EVIDENCE]
+                    [--exclude-evidence EXCLUDE_EVIDENCE] [--obo OBO]
+                    [--namespace {all,BP,MF,CC}]
+                    [--relationships RELATIONSHIPS] [--cache-dir CACHE_DIR]
+                    [--no-propagate-counts] [--strict]
+                    [--method {fdr_bh,fdr_by,bonferroni,holm,none}]
+                    [--test-direction {both,two-sided,over,under,legacy,legacy-over}]
+                    [--alpha ALPHA] [--seed SEED]
+                    [--fdr-resamples FDR_RESAMPLES] [--go-doi GO_DOI]
+                    [--association-version ASSOCIATION_VERSION]
+                    [--store-items {auto,always,never}] --out OUT
+                    [--out-formats OUT_FORMATS] [--compare-terms]
+                    [--group-identical] [--compare-semantic]
+                    [--cluster-studies] [--semantic-direction {over,under}]
+                    [--semantic-metric {jaccard,resnik,lin,wang}]
+                    [--semantic-top-k SEMANTIC_TOP_K]
+                    [--semantic-min-padjsig SEMANTIC_MIN_PADJSIG]
+                    [--semantic-namespace {BP,MF,CC,all}]
+                    [--manifest MANIFEST] [--emit-plots EMIT_PLOTS]
+                    [--plot-dir PLOT_DIR] [--plot-format {png,svg,pdf}]
+                    [--plot-top-n PLOT_TOP_N] [--plot-alpha PLOT_ALPHA]
+                    [--plot-min-similarity PLOT_MIN_SIMILARITY]
+                    [--plot-max-edges PLOT_MAX_EDGES] [--dry-run]
+
+options:
+  -h, --help            show this help message and exit
+  --study STUDY         One gene ID per line
+  --studies STUDIES     Batch list of paths with optional study ID and tab
+  --population POPULATION
+                        All eligible genes, one ID per line
+  --assoc ASSOC         Positive annotations, optionally gzip compressed
+  --assoc-format {auto,gaf,gpad,gene2go,id2gos}
+  --assoc-id {default,local,qualified}
+                        GAF and GPAD ID style. GPAD 2 defaults to qualified,
+                        other layouts to local.
+  --id-type {auto,str,int}
+  --include-evidence INCLUDE_EVIDENCE
+                        Comma-separated source codes to keep
+  --exclude-evidence EXCLUDE_EVIDENCE
+                        Comma-separated source codes to omit
+  --obo OBO             GO OBO ontology (default: go-basic.obo)
+  --namespace {all,BP,MF,CC}
+  --relationships RELATIONSHIPS
+                        Comma-separated GO edges: is_a (default), part_of
+  --cache-dir CACHE_DIR
+                        Parsed ontology cache
+  --no-propagate-counts
+                        Use only directly assigned terms in the enrichment
+                        table
+  --strict              Treat input warnings as errors
+  --method {fdr_bh,fdr_by,bonferroni,holm,none}
+                        Multiple-testing correction method
+  --test-direction {both,two-sided,over,under,legacy,legacy-over}
+                        Fisher alternative: both (default) or two-sided uses
+                        probability ordering. Use over or under for a
+                        prespecified tail. Legacy modes reproduce old
+                        policies.
+  --alpha ALPHA
+  --seed SEED
+  --fdr-resamples FDR_RESAMPLES
+  --go-doi GO_DOI       Release DOI supplied by the data provider
+  --association-version ASSOCIATION_VERSION
+                        Release identifier for the association data
+  --store-items {auto,always,never}
+  --out OUT             Output prefix path
+  --out-formats OUT_FORMATS
+                        Comma-separated output formats
+  --compare-terms       Write a descriptive direction matrix for significant
+                        terms, batch only
+  --group-identical     Group terms with exactly matching population
+                        membership for display
+  --compare-semantic    In batch mode, compute ontology-aware pairwise
+                        similarity between enriched term sets
+  --cluster-studies     Write average-linkage merges for nonempty profiles
+                        with --compare-semantic
+  --semantic-direction {over,under}
+                        Effect direction for similarity (default over, under
+                        for under tests)
+  --semantic-metric {jaccard,resnik,lin,wang}
+                        Semantic metric for --compare-semantic
+  --semantic-top-k SEMANTIC_TOP_K
+                        Top contributing GO term pairs to emit per study pair
+  --semantic-min-padjsig SEMANTIC_MIN_PADJSIG
+                        Only include enriched terms with p_adjusted <=
+                        threshold in semantic comparison
+  --semantic-namespace {BP,MF,CC,all}
+                        Namespace filter applied before semantic comparison
+  --manifest MANIFEST   Optional manifest output path
+  --emit-plots EMIT_PLOTS
+                        Comma-separated plot kinds to emit after enrichment
+                        (term-bar,direction-summary,semantic-network,study-
+                        heatmap)
+  --plot-dir PLOT_DIR   Optional output directory for emitted plots
+  --plot-format {png,svg,pdf}
+  --plot-top-n PLOT_TOP_N
+  --plot-alpha PLOT_ALPHA
+                        Plot threshold (default: --alpha)
+  --plot-min-similarity PLOT_MIN_SIMILARITY
+  --plot-max-edges PLOT_MAX_EDGES
+  --dry-run             Validate and emit manifest only
+
+```
+
+## Output layout
+
+For one study, --out path/run is a prefix. The default outputs are
+run.tsv, run.summary.tsv, run.jsonl and run.manifest.json.
+For a batch, --out path/run is a directory with studies/,
+all_studies.tsv, all_studies.jsonl and grouped_summary.tsv.
+The manifest is adjacent to the directory. A custom manifest path
+overrides the default.
+
+Primary rows contain the GO ID, aspect, effect direction, study
+numerator and denominator, population numerator and denominator,
+raw p and adjusted p. TSV uses GO and NS where JSONL and
+Parquet use go_id and namespace. Combined tables add
+study_id. Sorted results use adjusted p, raw p, direction and GO ID.
+
+Choose --out-formats tsv,jsonl,parquet as needed. Summary tables
+accompany TSV. --store-items always adds sorted gene lists to
+JSONL and Parquet. The current auto and never omit them.
+
+--compare-terms writes term_comparison.tsv. Selection counts
+either direction. Scope is unique for one study, shared for several,
+or all when every study selects the term. The signs need not agree.
+
+--group-identical writes term_groups.tsv or
+<prefix>.term_groups.tsv for a single study. All tests remain.
+
+--cluster-studies with --compare-semantic adds average-linkage
+merges in study_clusters.tsv for Jaccard, Lin and Wang. Empty
+profiles are excluded explicitly. See What is tested (https://jlsteenwyk.com/gokit/methods.html).
+
+--compare-semantic writes semantic_similarity.tsv,
+semantic_pair_summary.tsv and semantic_top_pairs.tsv if any
+terms pass. The last file is header-only for Jaccard. The display
+files round similarity scores to six decimals.
+
+The schema 2 manifest records checksums, software and dependency
+versions, source revision when available, CLI arguments, ontology
+metadata, effective policies, coverage and family sizes. Provenance
+fields such as time can differ even for identical numeric tables.
+Use a new prefix per analysis. Files left over from older runs are
+outside the new manifest.
+
+## explain
+
+Pass a prefix, batch directory, primary table or explicit manifest.
+Specify --study-id for batch results. Replay checks the selected
+output and every original input by hash before recomputing the selected
+family. It checks a witness path from each contributing direct annotation
+to the selected term. --no-replay checks only the selected output.
+Standalone JSON and JSONL support row inspection with --result-json.
+These checks depend on a trusted manifest, which is not digitally signed.
+
+```text
+usage: gokit explain [-h] (--run RUN | --result-json RESULT_JSON)
+                     [--go-id GO_ID] [--study-id STUDY_ID] [--json]
+                     [--no-replay]
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Run prefix, directory, primary table or schema 2
+                        manifest
+  --result-json RESULT_JSON
+                        Standalone result object or JSONL file (no replay)
+  --go-id GO_ID         GO ID, required for multi-row results
+  --study-id STUDY_ID   Study ID for a batch
+  --json                Write machine-readable output
+  --no-replay           Check only the result digest. Useful if inputs have
+                        moved.
+
+```
+
+## plot
+
+Use enrichment TSV for bar, direction summary and study heatmap plots.
+Use the similarity TSV for networks. A heatmap needs at least two studies
+and displays selected rows with signs. A network labels weights for
+up to 12 displayed edges. Larger graphs are filtered by minimum weight
+and maximum edge count. Line width is relative to the largest displayed
+weight when scores exceed one. Resnik has no fixed upper bound. Plot
+scores floor adjusted p at 10^{-300} for display. PNGs use
+320 dpi. PDF and SVG retain vector labels. Image cells are rasterized.
+
+```text
+usage: gokit plot [-h] --input INPUT --out OUT [--format {png,svg,pdf}]
+                  [--kind {term-bar,direction-summary,semantic-network,study-heatmap}]
+                  [--top-n TOP_N] [--alpha ALPHA] [--namespace {BP,MF,CC,all}]
+                  [--direction {over,under,both}] [--study-id STUDY_ID]
+                  [--min-similarity MIN_SIMILARITY] [--max-edges MAX_EDGES]
+                  [--title TITLE]
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT         Input enrichment TSV path
+  --out OUT             Output figure path or prefix
+  --format {png,svg,pdf}
+  --kind {term-bar,direction-summary,semantic-network,study-heatmap}
+  --top-n TOP_N         Top terms to plot for term-bar
+  --alpha ALPHA         Significance threshold for summary plots
+  --namespace {BP,MF,CC,all}
+  --direction {over,under,both}
+  --study-id STUDY_ID   Optional study ID filter for batch tables
+  --min-similarity MIN_SIMILARITY
+                        Minimum edge weight for semantic-network plots
+  --max-edges MAX_EDGES
+                        Maximum number of edges to draw in semantic-network
+                        plots
+  --title TITLE         Optional custom figure title
+
+```
+
+## report
+
+The Markdown report summarizes top rows, counts and run metadata.
+A schema 2 run can use TSV, JSONL or Parquet. Use the explanation
+command for a full source replay.
+
+```text
+usage: gokit report [-h] --run RUN [--out OUT] [--top-n TOP_N]
+
+options:
+  -h, --help     show this help message and exit
+  --run RUN      Run directory, prefix, manifest or primary table
+  --out OUT      Markdown path. Defaults to a file beside the results.
+  --top-n TOP_N  Top rows across studies
+
+```
+
+## download
+
+Downloads current GO basic and generic slim OBO files. Existing destination
+files are replaced after individual transfers complete. For reproducible
+analysis retain these exact files, source identifiers and checksums.
+Annotation files are obtained separately. See the
+GO download page (https://geneontology.org/docs/download-ontology/).
+
+```text
+usage: gokit download [-h] [--out-dir OUT_DIR]
+
+options:
+  -h, --help         show this help message and exit
+  --out-dir OUT_DIR  Directory where OBO files are downloaded
+
+```
+
+https://jlsteenwyk.com/gokit/frequently_asked_questions/
+
+## FAQ and troubleshooting
+
+## What does gokit test?
+
+gokit tests whether a study list has more or fewer genes assigned to a
+Gene Ontology term than expected under uniform sampling from the supplied
+population. Version 0.2.0 uses a two-sided Fisher test and Benjamini–Hochberg
+adjustment by default. Each study has its own family of tests, including
+terms present in the population with zero study hits. See What is tested (https://jlsteenwyk.com/gokit/methods.html).
+
+## Which files do I need for GO enrichment?
+
+Supply a gene list, an eligible background population, a gene-to-GO
+association file and an ontology in OBO format. gokit reads GAF, GPAD,
+gene2go and ID-to-GO mappings. Run gokit validate with the same inputs
+to check identifier overlap before testing. See the
+command reference (https://jlsteenwyk.com/gokit/advanced/index.html) for format details.
+
+## How should I choose a background population?
+
+Include the genes that could have entered the study list. For example,
+if a screen tested only expressed genes, use the genes that passed the
+expression filter. Adding untested genes can change the expected count
+and which terms enter correction. The tutorial (https://jlsteenwyk.com/gokit/tutorial.html)
+shows why eligible genes without annotations stay in the denominator.
+
+## Why are few or no genes annotated?
+
+Compare the IDs in the population, study and mapping files literally.
+Check the database, taxon, feature level, prefixes and leading zeros.
+GPAD 2 uses qualified object IDs, while GAF defaults to local IDs.
+Choose an explicit --assoc-format or --assoc-id if needed.
+Look at gokit validate --json for normalization losses, malformed
+rows, excluded annotations, coverage and obsolete IDs. Avoid deleting
+unannotated genes just to increase significance.
+
+## Why do I see a missing-parent or cycle error?
+
+A truncated export can reference terms outside its subset. Download
+a matching GO basic file, check the release metadata, and review the
+selected edges. A hand-edited graph may contain a cycle. A cache is
+keyed by source content and relationship policy. An unreadable cache
+can be discarded and rebuilt in a writable --cache-dir.
+
+## What if no rows are selected?
+
+Inspect the full table and effective family size. A small study may
+have little power. A directional plot or semantic output may be skipped
+when there are no selected terms. Keep the original threshold and explain
+the finding. If you explore a different cutoff, label it exploratory.
+Use the manifest’s output list to distinguish the current artifacts
+from files left by a previous run.
+
+## How can the study have zero hits and a small p-value?
+
+If a term is common in the eligible population, observing none can be
+unexpected under random sampling. Two-sided and lower-tail tests can
+detect this. The direction is relative to the supplied population,
+without implying evolutionary loss or transcriptional repression.
+
+## Why do two tools disagree?
+
+Start with one term. Compare the four cells, mapping vocabulary, evidence
+exclusions, graph release and propagation. Then compare the exact
+alternative, number of tests, correction and threshold. A count difference
+cannot be repaired by changing a p-value adjustment. A displayed 0.05 can
+lie just above or below the cutoff. See Migrating from 0.1 (https://jlsteenwyk.com/gokit/migration.html).
+
+## Why did a comparison change when I filtered the plot?
+
+Plot filters affect presentation. --namespace at enrichment time
+changes which tests enter adjustment. --semantic-namespace and
+--semantic-min-padjsig select rows for similarity after adjustment.
+For a study heatmap give the full batch table to gokit plot and keep
+--direction both. All selected rows can still have the same sign.
+A term selected in one study and unselected in another does not prove
+a difference between the studies.
+
+## What does a replay error mean?
+
+First confirm the manifest belongs to the output and all paths are still
+valid relative to it. Reload the original files including the original
+batch list. A changed newline can change the checksum. Preserve changed
+data separately and create a fresh run for those inputs. Use
+--no-replay only for a verified table without evidence reconstruction.
+
+## How do I reduce runtime and memory?
+
+Reuse a cache on local disk. Use a batch for a shared background. Omit
+gene lists unless needed and use replay for individual terms. For large
+similarity analyses, choose an aspect and threshold before comparing
+term pairs. A warm cache still parses associations and counts genes.
+The size and structure of the graph influence whether it saves time.
+
+## How do I install on a machine without network access?
+
+On a connected machine with matching Python and platform, prepare a
+wheel directory with python -m pip wheel . --wheel-dir wheelhouse.
+Transfer it, the example files and the exact input data. Install with
+python -m pip install --no-index --find-links wheelhouse gokit
+in an empty environment. Use python -m gokit --version to confirm
+the active interpreter and package.
+
+https://jlsteenwyk.com/gokit/about/
+
+## About
+
+GO enrichment analysis toolKIT (gokit) was developed as
+part of Jacob L. Steenwyk (https://jlsteenwyk.com/)’s
+software portfolio for computational biology.
+
+gokit is a command-line toolkit for Gene Ontology (GO) enrichment analysis.
+It tests for enrichment and depletion using Fisher’s exact test
+and compares GO profiles across studies in a batch. It can reconstruct
+the contributing genes and annotation paths for single or batch results.
+
+gokit ships plotting support as a core feature (matplotlib, pypubfigs, and networkx)
+and supports multiple association file formats including id2gos, GAF,
+GPAD, and NCBI gene2go with automatic format detection.
+
+## The Developers
+
+gokit is developed and maintained by Jacob L. Steenwyk (https://jlsteenwyk.com/).
+
+JLSteenwyk
+
+Jacob L. Steenwyk (https://jlsteenwyk.com/) is a researcher
+whose work focuses on computational biology, genomics, and evolutionary biology.
+Beyond research, Steenwyk aims to make education more accessible
+through diverse avenues of community engagement. Find out more information at his
+personal website (https://jlsteenwyk.com/).
+
+JLSteenwyk
+
+https://jlsteenwyk.com/gokit/change_log/
+
+## Change log
+
+## 0.2.0
+
+Replaced data-dependent tail choice with probability-ordered two-sided
+inference. Defined populations, one-sided families, ties, zero hits and
+compatibility modes. See Migrating from 0.1 (https://jlsteenwyk.com/gokit/migration.html).
+
+Converted fixed-width integer counts before Fisher computations and
+used binary64 arithmetic for adjustments in the Python interface.
+
+Warned about population IDs shared by several annotation databases
+when dropping the database prefix. Strict validation rejects them.
+
+Corrected GAF/GPAD and gene2go membership handling, normalized alternative
+GO IDs, added evidence filters and honored typed inheritance options.
+
+Added shared diagnostics, full-family explanation, directional comparison
+tables, identical-member mappings and a signed heatmap.
+
+Defined semantic set aggregation, propagated information content and
+handling of empty sets. Added independent reference checks.
+
+Added optional average-linkage clustering of nonempty studies and
+full-precision similarity tables for current workflows.
+
+Added per-input and per-output checksums, effective settings, a common
+version source and a portable schema 2 manifest. Upgraded the graph cache.
+
+Added public and synthetic benchmarks, a reproducible tutorial and API
+reference. Use the source and example distributed with v0.2.0.
+
+## 0.1.4 through 0.1.7
+
+Packaging metadata, Python 3.10 compatibility, installation instructions
+and badges changed. The software version embedded in some 0.1.6 and
+0.1.7 runs may differ from the installed distribution.
+
+## 0.1.1 through 0.1.3
+
+Early releases implemented single and batch enrichment, multiple-testing
+adjustment, semantic comparisons, caching, manifests, reports, file
+readers and plotting. The 0.1.3 release made plotting dependencies
+part of the core installation and added example figures.
+
+https://jlsteenwyk.com/gokit/other_software/
+
+## Related genomics tools
+
+gokit tests a set of genes for enriched Gene Ontology terms. These tools can help you
+define gene sets or study how the genes evolved.
+
+OrthoHMM (https://jlsteenwyk.com/orthohmm/)
+
+Infers orthogroups from protein sequences with hidden Markov models.
+
+ClustKIT (https://jlsteenwyk.com/clustkit/)
+
+Clusters protein sequences and selects a representative for each cluster.
+
+PhyKIT (https://jlsteenwyk.com/PhyKIT/)
+
+Analyzes alignments, phylogenetic trees and trait evolution.
+
+pypubfigs (https://github.com/JLSteenwyk/pypubfigs)
+
+Provides the plotting styles and colorblind-friendly palettes used by gokit.
+
+Browse the full software directory (https://jlsteenwyk.com/software.html).

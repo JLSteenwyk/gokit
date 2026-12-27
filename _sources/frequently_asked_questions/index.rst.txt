@@ -1,6 +1,33 @@
 FAQ and troubleshooting
 =======================
 
+What does gokit test?
+---------------------
+
+gokit tests whether a study list has more or fewer genes assigned to a
+Gene Ontology term than expected under uniform sampling from the supplied
+population. Version 0.2.0 uses a two-sided Fisher test and Benjamini–Hochberg
+adjustment by default. Each study has its own family of tests, including
+terms present in the population with zero study hits. See :doc:`../methods`.
+
+Which files do I need for GO enrichment?
+----------------------------------------
+
+Supply a gene list, an eligible background population, a gene-to-GO
+association file and an ontology in OBO format. gokit reads GAF, GPAD,
+gene2go and ID-to-GO mappings. Run ``gokit validate`` with the same inputs
+to check identifier overlap before testing. See the
+:doc:`command reference <../advanced/index>` for format details.
+
+How should I choose a background population?
+--------------------------------------------
+
+Include the genes that could have entered the study list. For example,
+if a screen tested only expressed genes, use the genes that passed the
+expression filter. Adding untested genes can change the expected count
+and which terms enter correction. The :doc:`tutorial <../tutorial>`
+shows why eligible genes without annotations stay in the denominator.
+
 Why are few or no genes annotated?
 ----------------------------------
 
